@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
+         xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+         xmlns:uap18="http://schemas.microsoft.com/appx/manifest/uap/windows10/18"
+         xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
+         xmlns:iot2="http://schemas.microsoft.com/appx/manifest/iot/windows10/2"
+         IgnorableNamespaces="uap mp uap5 uap10 uap18 desktop4 iot2">
+
+  <Identity Name="39517AlexisGross.AlStack.UnitTests" Publisher="CN=Alexis Gross, C=AR" Version="1.0.0.0" />
+
+  <mp:PhoneIdentity PhoneProductId="ba53f300-076a-414b-89a3-f4a62f8376fb" PhonePublisherId="0b452d8f-9312-4342-9262-d8adffb4a249"/>
+
+  <Properties>
+    <DisplayName>ms-resource:AppDisplayName</DisplayName>
+    <PublisherDisplayName>Alexis Gross</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.0.0" MaxVersionTested="10.0.0.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="x-generate"/>
+  </Resources>
+
+  <Applications>
+    <Application Id="vstest.executionengine.universal.App"
+                 Executable="$targetnametoken$.exe"
+                 EntryPoint="AlStack_UnitTests.App"
+                 uap10:SupportsMultipleInstances="true"
+                 uap18:RuntimeBehavior="windowsApp"
+                 uap18:TrustLevel="appContainer"
+                 desktop4:SupportsMultipleInstances="true"
+                 iot2:SupportsMultipleInstances="true">
+      <uap:VisualElements DisplayName="ms-resource:AppDisplayName"
+                          Square150x150Logo="Assets\Square150x150Logo.png"
+                          Square44x44Logo="Assets\Square44x44Logo.png"
+                          Description="ms-resource:AppDescription"
+                          BackgroundColor="transparent">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png"/>
+        <uap:SplashScreen Image="Assets\SplashScreen.png" uap5:Optional="true"/>
+        <uap:InitialRotationPreference>
+          <uap:Rotation Preference="landscape"/>
+          <uap:Rotation Preference="portrait"/>
+          <uap:Rotation Preference="landscapeFlipped"/>
+          <uap:Rotation Preference="portraitFlipped"/></uap:InitialRotationPreference>
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+</Package>
