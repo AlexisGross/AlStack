@@ -1,15 +1,67 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Resources">
+    <Filter Include="Common">
       <UniqueIdentifier>27594ab0-7752-4afd-a444-afdaa06bfa41</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tga;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Themes">
+      <UniqueIdentifier>{5141cdf3-ca81-4f12-844e-a8249df8bbc5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Strings">
+      <UniqueIdentifier>{30338538-6d19-4dd5-89ab-131c4dc2b8b1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Strings\es-AR">
+      <UniqueIdentifier>{3c10e49f-ce01-47ab-ba77-d9780aefd2eb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TextBox">
+      <UniqueIdentifier>{abe76f8b-9885-4288-861f-80c9ca32b3c0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TextBlock">
+      <UniqueIdentifier>{675ff9f4-cfff-4429-adf9-7e32ff899413}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp" />
+    <ClCompile Include="Common\TextRenderer.cpp">
+      <Filter>Common</Filter>
+    </ClCompile>
+    <ClCompile Include="TextBox\TextBox.cpp">
+      <Filter>TextBox</Filter>
+    </ClCompile>
+    <ClCompile Include="TextBlock\TextBlock.cpp">
+      <Filter>TextBlock</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
+    <ClInclude Include="Common\TextRenderer.h">
+      <Filter>Common</Filter>
+    </ClInclude>
+    <ClInclude Include="TextBox\TextBox.h">
+      <Filter>TextBox</Filter>
+    </ClInclude>
+    <ClInclude Include="TextBlock\TextBlock.h">
+      <Filter>TextBlock</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Themes\Generic.xaml">
+      <Filter>Themes</Filter>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <PRIResource Include="Strings\es-AR\SharedResources.resw">
+      <Filter>Strings\es-AR</Filter>
+    </PRIResource>
+    <PRIResource Include="Strings\es-AR\TextBlock.resw">
+      <Filter>Strings\es-AR</Filter>
+    </PRIResource>
+    <PRIResource Include="TextBox.resw">
+      <Filter>Strings\es-AR</Filter>
+    </PRIResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
   </ItemGroup>
 </Project>

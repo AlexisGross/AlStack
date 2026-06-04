@@ -1,4 +1,5 @@
 #include "pch.h"
+#include "MainPage.xaml.h"
 
 using namespace AlStack_UnitTests;
 
@@ -50,7 +51,20 @@ void App::OnLaunched(LaunchActivatedEventArgs^ e)
 		
 	UnitTestClient::CreateDefaultUI();
 
-	Window::Current->Activate();
+	if (e->PrelaunchActivated == false)
+	{
+		if (rootFrame->Content == nullptr)
+		{
+			// Cuando no se restaura la pila de navegación, navegar a la primera página,
+			// configurando la nueva página pasándole la información requerida como
+			//parámetro de navegación
+			rootFrame->Navigate(TypeName(MainPage::typeid), e->Arguments);
+		}
+		// Place the frame in the current Window
+		Window::Current->Content = rootFrame;
+		// Asegurarse de que la ventana actual está activa.
+		Window::Current->Activate();
+	}
 
 	UnitTestClient::Run(e->Arguments);
 }

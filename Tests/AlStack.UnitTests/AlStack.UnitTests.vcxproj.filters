@@ -59,4 +59,7 @@
       <Filter>Strings\es-AR</Filter>
     </PRIResource>
   </ItemGroup>
+  <ItemGroup>
+    <Page Include="MainPage.xaml" />
+  </ItemGroup>
 </Project>

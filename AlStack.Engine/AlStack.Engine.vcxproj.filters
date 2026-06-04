@@ -2,9 +2,44 @@
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <ClCompile Include="pch.cpp" />
+    <ClCompile Include="Core\TextModel.cpp">
+      <Filter>Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Operations\EditCommand.cpp">
+      <Filter>Operations</Filter>
+    </ClCompile>
+    <ClCompile Include="Operations\SelectionMath.cpp">
+      <Filter>Operations</Filter>
+    </ClCompile>
+    <ClCompile Include="Utils\UnicodeHelpers.cpp">
+      <Filter>Utils</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
     <ClInclude Include="targetver.h" />
+    <ClInclude Include="Core\TextModel.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Operations\EditCommand.h">
+      <Filter>Operations</Filter>
+    </ClInclude>
+    <ClInclude Include="Operations\SelectionMath.h">
+      <Filter>Operations</Filter>
+    </ClInclude>
+    <ClInclude Include="Utils\UnicodeHelpers.h">
+      <Filter>Utils</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Core">
+      <UniqueIdentifier>{25f81d5c-55ab-4478-a7fa-452d69bbd507}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Operations">
+      <UniqueIdentifier>{3e40bc39-74ef-4c90-ad69-10c99205b7d2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utils">
+      <UniqueIdentifier>{1ee90d2b-411c-4f67-a8a9-14c5282e13e0}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
 </Project>
