@@ -1,4 +1,4 @@
-<!--
+﻿<!--
     Este archivo contiene directivas de tiempo de ejecución que utiliza .NET Native. Los valores predeterminados son válidos
     para la mayoría de los desarrolladores. Sin embargo, puede modificar estos parámetros para cambiar el comportamiento del optimizador de
     .NET Native.

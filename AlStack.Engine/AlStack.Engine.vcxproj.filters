@@ -2,44 +2,76 @@
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <ClCompile Include="pch.cpp" />
-    <ClCompile Include="Core\TextModel.cpp">
-      <Filter>Core</Filter>
+    <ClCompile Include="Document\EditorState.cpp">
+      <Filter>Document</Filter>
     </ClCompile>
-    <ClCompile Include="Operations\EditCommand.cpp">
-      <Filter>Operations</Filter>
+    <ClCompile Include="Document\TextModel.cpp">
+      <Filter>Document</Filter>
     </ClCompile>
-    <ClCompile Include="Operations\SelectionMath.cpp">
-      <Filter>Operations</Filter>
+    <ClCompile Include="Commands\EditCommand.cpp">
+      <Filter>Commands</Filter>
     </ClCompile>
-    <ClCompile Include="Utils\UnicodeHelpers.cpp">
-      <Filter>Utils</Filter>
+    <ClCompile Include="Document\LineOffsetIndexer.cpp">
+      <Filter>Document</Filter>
+    </ClCompile>
+    <ClCompile Include="TextAnalysis\UnicodeAnalyzer.cpp">
+      <Filter>TextAnalysis</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
     <ClInclude Include="targetver.h" />
-    <ClInclude Include="Core\TextModel.h">
-      <Filter>Core</Filter>
+    <ClInclude Include="Document\EditorState.h">
+      <Filter>Document</Filter>
     </ClInclude>
-    <ClInclude Include="Operations\EditCommand.h">
-      <Filter>Operations</Filter>
+    <ClInclude Include="TextAnalysis\IGraphemeProvider.h">
+      <Filter>TextAnalysis</Filter>
     </ClInclude>
-    <ClInclude Include="Operations\SelectionMath.h">
-      <Filter>Operations</Filter>
+    <ClInclude Include="Document\TextModel.h">
+      <Filter>Document</Filter>
     </ClInclude>
-    <ClInclude Include="Utils\UnicodeHelpers.h">
-      <Filter>Utils</Filter>
+    <ClInclude Include="Commands\EditCommand.h">
+      <Filter>Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="Document\LineOffsetIndexer.h">
+      <Filter>Document</Filter>
+    </ClInclude>
+    <ClInclude Include="TextAnalysis\UnicodeAnalyzer.h">
+      <Filter>TextAnalysis</Filter>
+    </ClInclude>
+    <ClInclude Include="TextAnalysis\CharacterCategory.h">
+      <Filter>TextAnalysis</Filter>
+    </ClInclude>
+    <ClInclude Include="TextAnalysis\WordNavigationOptions.h">
+      <Filter>TextAnalysis</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <Filter Include="Core">
+    <Filter Include="Document">
       <UniqueIdentifier>{25f81d5c-55ab-4478-a7fa-452d69bbd507}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Operations">
+    <Filter Include="Commands">
       <UniqueIdentifier>{3e40bc39-74ef-4c90-ad69-10c99205b7d2}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Utils">
+    <Filter Include="TextAnalysis">
       <UniqueIdentifier>{1ee90d2b-411c-4f67-a8a9-14c5282e13e0}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Docs">
+      <UniqueIdentifier>{91bb3e59-a0a7-420c-b36f-6e475385e82c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs\en-US">
+      <UniqueIdentifier>{30863cf8-f24a-4d92-8720-5d222e9b5d79}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs\es-AR">
+      <UniqueIdentifier>{b8177793-a8c7-4231-af2f-d78f54809cbc}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Xml Include="Docs\en-US\AlStack.Engine.xml">
+      <Filter>Docs\en-US</Filter>
+    </Xml>
+    <Xml Include="Docs\es-AR\AlStack.Engine.xml">
+      <Filter>Docs\es-AR</Filter>
+    </Xml>
   </ItemGroup>
 </Project>

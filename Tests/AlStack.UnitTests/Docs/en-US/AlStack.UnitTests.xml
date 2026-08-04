@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>AlStack.UnitTests</name>
+  </assembly>
+  <members>
+    <!-- Utilities -->
+    <member name="T:AlStack.UnitTests.Utilities.AsyncState">
+      <summary>Encapsulates state and exception information for asynchronous test operations executed on the UI thread.</summary>
+    </member>
+    <member name="F:AlStack.UnitTests.Utilities.AsyncState.dispatchException">
+      <summary>Stores any Platform::Exception thrown during the asynchronous dispatch.</summary>
+    </member>
+    <member name="F:AlStack.UnitTests.Utilities.AsyncState.cppException">
+      <summary>Stores the message of any standard C++ exception (std::exception) thrown during the asynchronous dispatch.</summary>
+    </member>
+
+    <!-- Methods (Note: standard C++ functions outside a class are not typically documented in .NET XML in a way that Visual Studio C# IntelliSense sees them easily, but we follow the structure) -->
+    <member name="M:AlStack.UnitTests.Utilities.GetLoc(System.Char*)">
+      <summary>Resolves localized strings using a thread-local COM cache to prevent MRT deadlocks and avoid cross-apartment COM violations.</summary>
+      <param name="resourceKey">The key of the resource to look up.</param>
+      <returns>The localized string.</returns>
+    </member>
+
+    <member name="M:AlStack.UnitTests.Utilities.RunOnUIThread(std.function{System.Void()})">
+      <summary>Orchestrates synchronous task execution on the XAML CoreDispatcher, implementing hardware shielding and watchdog timers to prevent deadlocks.</summary>
+      <param name="testCode">The lambda or function containing the test code to execute on the UI thread.</param>
+    </member>
+
+    <member name="M:AlStack.UnitTests.Utilities.AssertLatencyWithRetry(System.Int32,System.Int64,std.function{System.Int64()},System.Char*)">
+      <summary>Bypasses erratic VM scheduler delays by re-evaluating hardware-bound time measurements up to a designated retry limit.</summary>
+      <param name="maxRetries">The maximum number of times to retry the action if latency exceeds the allowed maximum.</param>
+      <param name="maxAllowedMs">The maximum allowed latency in milliseconds.</param>
+      <param name="testAction">The action to perform and measure.</param>
+      <param name="errorLocKey">The localization key for the error message if all retries fail.</param>
+    </member>
+  </members>
+</doc>

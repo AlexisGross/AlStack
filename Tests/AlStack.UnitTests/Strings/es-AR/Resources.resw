@@ -1,64 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
-  <!-- 
-    Microsoft ResX Schema 
-    
-    Version 2.0
-    
-    The primary goals of this format is to allow a simple XML format 
-    that is mostly human readable. The generation and parsing of the 
-    various data types are done through the TypeConverter classes 
-    associated with the data types.
-    
-    Example:
-    
-    ... ado.net/XML headers & schema ...
-    <resheader name="resmimetype">text/microsoft-resx</resheader>
-    <resheader name="version">2.0</resheader>
-    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
-    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
-    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
-    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
-    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
-        <value>[base64 mime encoded serialized .NET Framework object]</value>
-    </data>
-    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
-        <comment>This is a comment</comment>
-    </data>
-                
-    There are any number of "resheader" rows that contain simple 
-    name/value pairs.
-    
-    Each data row contains a name, and value. The row also contains a 
-    type or mimetype. Type corresponds to a .NET class that support 
-    text/value conversion through the TypeConverter architecture. 
-    Classes that don't support this are serialized and stored with the 
-    mimetype set.
-    
-    The mimetype is used for serialized objects, and tells the 
-    ResXResourceReader how to depersist the object. This is currently not 
-    extensible. For a given mimetype the value must be set accordingly:
-    
-    Note - application/x-microsoft.net.object.binary.base64 is the format 
-    that the ResXResourceWriter will generate, however the reader can 
-    read any of the formats listed below.
-    
-    mimetype: application/x-microsoft.net.object.binary.base64
-    value   : The object must be serialized with 
-            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
-            : and then encoded with base64 encoding.
-    
-    mimetype: application/x-microsoft.net.object.soap.base64
-    value   : The object must be serialized with 
-            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
-            : and then encoded with base64 encoding.
-
-    mimetype: application/x-microsoft.net.object.bytearray.base64
-    value   : The object must be serialized into a byte array 
-            : using a System.ComponentModel.TypeConverter
-            : and then encoded with base64 encoding.
-    -->
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
     <xsd:element name="root" msdata:IsDataSet="true">
@@ -117,10 +58,334 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="AppDescription" xml:space="preserve">
-    <value>Una aplicación para realizar pruebas unitarias a la librería AlStack.</value>
+  <data name="TestErr_UniFam_AtomicBackwardBroken" xml:space="preserve">
+    <value>La navegación hacia atrás no logró procesar la secuencia ZWJ (Zero Width Joiner) como un único clúster atómico.</value>
+  </data>
+  <data name="TestErr_Boundary_ClampOverflowChar" xml:space="preserve">
+    <value>El desbordamiento superior del carácter del cursor no se restringió al límite máximo.</value>
+  </data>
+  <data name="TestErr_Boundary_ClampOverflowLine" xml:space="preserve">
+    <value>El desbordamiento superior de la línea del cursor no se restringió al límite máximo.</value>
+  </data>
+  <data name="TestErr_Boundary_ClampUnderflowChar" xml:space="preserve">
+    <value>El subdesbordamiento (underflow) del carácter del cursor no se restringió a 0.</value>
+  </data>
+  <data name="TestErr_Boundary_ClampUnderflowLine" xml:space="preserve">
+    <value>El subdesbordamiento de la línea del cursor no se restringió a 0.</value>
+  </data>
+  <data name="TestErr_Delete_EmptyModelContent" xml:space="preserve">
+    <value>El contenido del buffer se alteró al eliminar una selección vacía.</value>
+  </data>
+  <data name="TestErr_Delete_EmptyModelSize" xml:space="preserve">
+    <value>La cantidad de líneas se alteró al eliminar una selección vacía.</value>
+  </data>
+  <data name="TestErr_Norm_EndChar" xml:space="preserve">
+    <value>El carácter de fin normalizado no coincide con el límite inferior esperado.</value>
+  </data>
+  <data name="TestErr_Norm_EndLine" xml:space="preserve">
+    <value>La línea de fin normalizada no coincide con el límite inferior esperado.</value>
+  </data>
+  <data name="TestErr_Norm_StartChar" xml:space="preserve">
+    <value>El carácter de inicio normalizado no coincide con el límite superior esperado.</value>
+  </data>
+  <data name="TestErr_Norm_StartLine" xml:space="preserve">
+    <value>La línea de inicio normalizada no coincide con el límite superior esperado.</value>
+  </data>
+  <data name="TestErr_State_MassiveClearCaretLine" xml:space="preserve">
+    <value>La línea del cursor no se restableció a 0 tras una limpieza masiva.</value>
+  </data>
+  <data name="TestErr_State_MassiveClearContent" xml:space="preserve">
+    <value>El búfer del documento no está vacío tras un borrado masivo.</value>
+  </data>
+  <data name="TestErr_State_MassiveClearLineCount" xml:space="preserve">
+    <value>El documento no colapsó a 1 línea tras un borrado masivo.</value>
+  </data>
+  <data name="TestErr_State_MassiveClearSelectionState" xml:space="preserve">
+    <value>El estado de selección sigue activo después de borrar.</value>
+  </data>
+  <data name="TestErr_UniFam_AtomicForwardBroken" xml:space="preserve">
+    <value>La navegación hacia adelante no trató la secuencia ZWJ (Zero Width Joiner) como un único clúster atómico.</value>
+  </data>
+  <data name="TestErr_UniFam_LengthMismatch" xml:space="preserve">
+    <value>Falló el cálculo de longitud UTF-16 para la secuencia compleja ZWJ (Zero Width Joiner).</value>
+  </data>
+  <data name="TestErr_UniLimit_EmptyNext" xml:space="preserve">
+    <value>El próximo límite de grafema en una cadena vacía debe devolver 0.</value>
+  </data>
+  <data name="TestErr_UniLimit_EmptyPrev" xml:space="preserve">
+    <value>El límite de grafema anterior en una cadena vacía debe devolver 0.</value>
+  </data>
+  <data name="TestErr_UniLimit_OOBNext" xml:space="preserve">
+    <value>El próximo límite de grafema fuera de límites debe ajustarse a la longitud de la cadena.</value>
+  </data>
+  <data name="TestErr_UniLimit_OOBPrev" xml:space="preserve">
+    <value>El límite de grafema anterior fuera de límites debe ajustarse a 0.</value>
+  </data>
+  <data name="TestErr_UniVS_BackwardBroken" xml:space="preserve">
+    <value>Los selectores de variación no se absorbieron correctamente durante la navegación hacia atrás.</value>
+  </data>
+  <data name="TestErr_UniVS_ForwardBroken" xml:space="preserve">
+    <value>Los selectores de variación no se absorbieron correctamente durante la navegación hacia adelante.</value>
+  </data>
+  <data name="TestErr_Perf_InsertLatencyExceeded" xml:space="preserve">
+    <value>El tiempo de inserción superó los 500ms (Posible degradación a O(N^2) o copias profundas).</value>
+  </data>
+  <data name="CustomTextBox.Header" xml:space="preserve">
+    <value>TextBox de Alto Rendimiento (AlStack):</value>
+  </data>
+  <data name="NativeTextBox.Header" xml:space="preserve">
+    <value>TextBox Estándar (UWP Framework):</value>
+  </data>
+  <data name="NativeTextBox.PlaceholderText" xml:space="preserve">
+    <value>Ingrese texto para probar los límites de la caja de texto nativa de UWP...</value>
+  </data>
+  <data name="CustomTextBox.PlaceholderText" xml:space="preserve">
+    <value>Ingrese texto para probar los límites de la caja de texto de alto rendimiento de AlStack...</value>
+  </data>
+  <data name="CustomTextBox.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Control virtualizado acelerado por hardware (Win2D). Mantiene ciclos de renderizado independientes y un rendimiento estructural O(1) constante, evitando congelamientos de la UI y degradación de formato sin importar la escala del documento.</value>
+  </data>
+  <data name="NativeTextBox.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Control estándar del framework. Carece de virtualización de layout; el rendimiento cae notablemente pasando las 2k líneas al cambiar el foco, congelando el hilo de la UI. El motor gráfico colapsa por completo a partir de la línea 12108, provocando que todo el texto posterior pierda el color.</value>
+  </data>
+  <data name="TestErr_Delete_MultiCrossLineCount" xml:space="preserve">
+    <value>El conteo de líneas falló tras borrar una selección multilínea cruzada.</value>
+  </data>
+  <data name="TestErr_Delete_MultiCrossContent" xml:space="preserve">
+    <value>El empalme de cadenas falló al borrar entre dos líneas contiguas.</value>
+  </data>
+  <data name="TestErr_Insert_MultiMidLineCount" xml:space="preserve">
+    <value>El conteo de líneas es incorrecto tras insertar texto multilínea fragmentado.</value>
+  </data>
+  <data name="TestErr_Insert_MultiMidContent0" xml:space="preserve">
+    <value>La cabeza de la línea dividida no coincide con la expectativa.</value>
+  </data>
+  <data name="TestErr_Insert_MultiMidContent1" xml:space="preserve">
+    <value>El cuerpo interno de la inserción multilínea está corrupto.</value>
+  </data>
+  <data name="TestErr_Insert_MultiMidContent2" xml:space="preserve">
+    <value>La cola movida (iterator move) de la línea dividida se perdió o corrompió.</value>
+  </data>
+  <data name="TestErr_NullChar_LineCount" xml:space="preserve">
+    <value>Carácter nulo causó terminación prematura de cadena.</value>
+  </data>
+  <data name="TestErr_NullChar_Length" xml:space="preserve">
+    <value>La longitud de la cadena no contabiliza los nulos incrustados.</value>
+  </data>
+  <data name="TestErr_HybridLine_Count" xml:space="preserve">
+    <value>Saltos de línea híbridos analizados incorrectamente.</value>
+  </data>
+  <data name="TestErr_HybridLine_C0" xml:space="preserve">
+    <value>Línea 0 corrupta en análisis híbrido CRLF.</value>
+  </data>
+  <data name="TestErr_HybridLine_C1" xml:space="preserve">
+    <value>Línea 1 corrupta en análisis híbrido CRLF.</value>
+  </data>
+  <data name="TestErr_HybridLine_C2" xml:space="preserve">
+    <value>Línea 2 corrupta en análisis híbrido CRLF.</value>
+  </data>
+  <data name="TestErr_HybridLine_C3" xml:space="preserve">
+    <value>Línea 3 corrupta en análisis híbrido CRLF.</value>
+  </data>
+  <data name="TestErr_Drift_Validation" xml:space="preserve">
+    <value>Desfase de caché detectado entre longitud del modelo y rastreo de offsets.</value>
+  </data>
+  <data name="TestErr_Fuzz_LineCount" xml:space="preserve">
+    <value>El fuzzing resultó en cero líneas, lo cual es inválido.</value>
+  </data>
+  <data name="TestErr_UniBroken_HighSurrogate" xml:space="preserve">
+    <value>Falló el análisis de un carácter de subrogación alto (High Surrogate) suelto o no emparejado.</value>
+  </data>
+  <data name="TestErr_UniBroken_LowSurrogate" xml:space="preserve">
+    <value>Falló el análisis de un carácter de subrogación bajo (Low Surrogate) suelto o no emparejado.</value>
+  </data>
+  <data name="TestErr_UniBroken_OrphanZWJ" xml:space="preserve">
+    <value>Falló el cruce de límite de ZWJ (Zero Width Joiner) huérfano.</value>
+  </data>
+  <data name="TestErr_CJK_Length" xml:space="preserve">
+    <value>Falló el cálculo de longitud de caracteres CJK.</value>
+  </data>
+  <data name="TestErr_CJK_CaretNavigation" xml:space="preserve">
+    <value>Falló la navegación del cursor a través de caracteres CJK.</value>
+  </data>
+  <data name="TestErr_RTL_Length" xml:space="preserve">
+    <value>Falló el cálculo de longitud de almacenamiento lógico RTL.</value>
+  </data>
+  <data name="TestErr_RTL_LogicalDeletion" xml:space="preserve">
+    <value>La eliminación lógica RTL devolvió un estado de cadena inesperado.</value>
+  </data>
+  <data name="TestErr_Uni_VariationSelectorMiddle" xml:space="preserve">
+    <value>El cursor aterrizó en medio de un carácter base y su selector de variación.</value>
+  </data>
+  <data name="TestErr_Uni_SkinToneModifierSplit" xml:space="preserve">
+    <value>Los emojis con modificadores de tono de piel fallaron la navegación atómica.</value>
+  </data>
+  <data name="TestErr_Uni_RegionalIndicatorPair" xml:space="preserve">
+    <value>Los emojis de banderas (Indicadores Regionales) se dividieron incorrectamente.</value>
+  </data>
+  <data name="TestErr_Uni_CombiningDiacritics" xml:space="preserve">
+    <value>Las marcas diacríticas combinadas (Combining Diacritics) se trataron erróneamente como caracteres independientes.</value>
+  </data>
+  <data name="TestErr_Delete_ContiguousSplicing" xml:space="preserve">
+    <value>Memoria de cadena corrupta tras eliminar entre líneas contiguas.</value>
+  </data>
+  <data name="TestErr_Delete_LineReallocation" xml:space="preserve">
+    <value>La reasignación del vector de líneas falló o dejó referencias colgantes.</value>
+  </data>
+  <data name="TestErr_Bijective_OffsetDrift" xml:space="preserve">
+    <value>Fallo estructural en el mapeo biyectivo entre las coordenadas de la grilla 2D (Línea/Carácter) y el desplazamiento lineal 1D (Linear Offset).</value>
+  </data>
+  <data name="TestErr_Perf_SingleLinePathology" xml:space="preserve">
+    <value>El procesamiento de una línea única masiva superó el presupuesto de rendimiento.</value>
+  </data>
+  <data name="TestErr_CacheDrift_SurgicalInsert" xml:space="preserve">
+    <value>Deriva de offset en inserción quirúrgica detectada en la jerarquía de caché de líneas.</value>
+  </data>
+  <data name="TestErr_Uni_OrphanSurrogateSplit" xml:space="preserve">
+    <value>La navegación dividió incorrectamente un punto de código de subrogación huérfano (Orphan Surrogate) en UTF-16.</value>
+  </data>
+  <data name="TestErr_Watchdog_InfiniteLoop" xml:space="preserve">
+    <value>La ejecución superó el límite de instrucciones. Bucle infinito detectado en el recorrido del motor.</value>
+  </data>
+  <data name="TestErr_Surrogate_SplitAcrossLines" xml:space="preserve">
+    <value>Un par subrogado (Surrogate Pair) dividido a través de un salto de línea corrompió la geometría del modelo del documento.</value>
+  </data>
+  <data name="TestErr_Adversarial_SelfInsertion" xml:space="preserve">
+    <value>Insertar una vista del propio búfer interno del modelo provocó la invalidación del iterador.</value>
+  </data>
+  <data name="TestErr_LOI_PrefixSum0" xml:space="preserve">
+    <value>LineOffsetIndexer falló en la suma de prefijo en el índice 0.</value>
+  </data>
+  <data name="TestErr_LOI_PrefixSum1" xml:space="preserve">
+    <value>LineOffsetIndexer falló en la suma de prefijo en el índice 1.</value>
+  </data>
+  <data name="TestErr_LOI_PrefixSum2" xml:space="preserve">
+    <value>LineOffsetIndexer falló en la suma de prefijo en el índice 2.</value>
+  </data>
+  <data name="TestErr_LOI_PrefixSum3" xml:space="preserve">
+    <value>LineOffsetIndexer falló en la suma de prefijo en el índice 3.</value>
+  </data>
+  <data name="TestErr_LOI_IndexLookup_Start" xml:space="preserve">
+    <value>LineOffsetIndexer falló al resolver el índice de línea al inicio del documento.</value>
+  </data>
+  <data name="TestErr_LOI_IndexLookup_Line0End" xml:space="preserve">
+    <value>LineOffsetIndexer falló al resolver el índice de línea al final de la línea 0.</value>
+  </data>
+  <data name="TestErr_LOI_IndexLookup_Line1Start" xml:space="preserve">
+    <value>LineOffsetIndexer falló al resolver el índice de línea al inicio de la línea 1.</value>
+  </data>
+  <data name="TestErr_LOI_IndexLookup_Line1End" xml:space="preserve">
+    <value>LineOffsetIndexer falló al resolver el índice de línea al final de la línea 1.</value>
+  </data>
+  <data name="TestErr_LOI_IndexLookup_Line2Start" xml:space="preserve">
+    <value>LineOffsetIndexer falló al resolver el índice de línea al inicio de la línea 2.</value>
+  </data>
+  <data name="TestErr_LOI_IndexLookup_Line2End" xml:space="preserve">
+    <value>LineOffsetIndexer falló al resolver el índice de línea al final de la línea 2.</value>
+  </data>
+  <data name="TestErr_LOI_IndexLookup_OOB" xml:space="preserve">
+    <value>LineOffsetIndexer falló al limitar el offset fuera de rango a la última línea.</value>
+  </data>
+  <data name="TestErr_LOI_DeltaSum0" xml:space="preserve">
+    <value>LineOffsetIndexer falló en la actualización dinámica de suma en el índice 0.</value>
+  </data>
+  <data name="TestErr_LOI_DeltaSum1" xml:space="preserve">
+    <value>LineOffsetIndexer falló en la actualización dinámica de suma en el índice 1.</value>
+  </data>
+  <data name="TestErr_LOI_DeltaSum2" xml:space="preserve">
+    <value>LineOffsetIndexer falló en la actualización dinámica de suma en el índice 2.</value>
+  </data>
+  <data name="TestErr_LOI_DeltaSum3" xml:space="preserve">
+    <value>LineOffsetIndexer falló en la actualización dinámica de suma en el índice 3.</value>
+  </data>
+  <data name="TestErr_TextRenderer_AllocationFailed" xml:space="preserve">
+    <value>Falló la asignación de memoria subyacente para el TextRenderer (Direct2D/Win2D) o devolvió un puntero nulo.</value>
   </data>
   <data name="AppDisplayName" xml:space="preserve">
     <value>AlStack (Pruebas Unitarias)</value>
+  </data>
+  <data name="AppDescription" xml:space="preserve">
+    <value>Aplicación de Pruebas Unitarias de la biblioteca AlStack</value>
+  </data>
+  <data name="TestErr_FatalDeadlock" xml:space="preserve">
+    <value>FATAL: La tarea del hilo de UI superó el tiempo máximo (Deadlock o inanición &gt;60s).</value>
+  </data>
+  <data name="TestErr_FatalAccessViolation" xml:space="preserve">
+    <value>FATAL: EXCEPTION_ACCESS_VIOLATION (0xC0000005) en hilo de UI. Corrupción de memoria bloqueada.</value>
+  </data>
+  <data name="TestErr_UnknownCppException" xml:space="preserve">
+    <value>Se detectó una excepción estándar de C++ desconocida.</value>
+  </data>
+  <data name="TestErr_RetryLimitExceeded" xml:space="preserve">
+    <value>Falló después de alcanzar el límite máximo de reintentos.</value>
+  </data>
+  <data name="TestErr_Clipboard_MassiveCopyFailed" xml:space="preserve">
+    <value>La copia masiva al portapapeles arrojó una excepción.</value>
+  </data>
+  <data name="TestErr_WordNav_StopAtPunctuation" xml:space="preserve">
+    <value>La navegación por palabras (Word Navigation) ignoró o falló al detenerse en los límites lógicos de puntuación.</value>
+  </data>
+  <data name="TestErr_WordNav_SkipWhitespace" xml:space="preserve">
+    <value>La navegación por palabras falló al omitir los espacios en blanco finales correctamente.</value>
+  </data>
+  <data name="TestErr_WordNav_OOBNext" xml:space="preserve">
+    <value>La navegación de palabras hacia adelante fuera de los límites debe limitarse a la longitud de la cadena.</value>
+  </data>
+  <data name="TestErr_WordNav_OOBPrev" xml:space="preserve">
+    <value>La navegación de palabras hacia atrás fuera de los límites debe limitarse a 0.</value>
+  </data>
+  <data name="TestErr_Pointer_TripleClickCyclic" xml:space="preserve">
+    <value>La máquina de estado cíclico de clics múltiples (Click Cycle State) falló al alternar correctamente entre selección de palabra, línea y documento.</value>
+  </data>
+  <data name="TestErr_Pointer_DoubleClickSelection" xml:space="preserve">
+    <value>El doble clic falló al seleccionar los límites correctos de la palabra.</value>
+  </data>
+  <data name="TestErr_BigO_O1" xml:space="preserve">
+    <value>El algoritmo excedió el límite de Tiempo Constante O(1).</value>
+  </data>
+  <data name="TestErr_BigO_OLogN" xml:space="preserve">
+    <value>El algoritmo excedió el límite de Tiempo Logarítmico O(log N).</value>
+  </data>
+  <data name="TestErr_BigO_ON" xml:space="preserve">
+    <value>El algoritmo excedió el límite de Tiempo Lineal O(N).</value>
+  </data>
+  <data name="TestErr_BigO_ON2" xml:space="preserve">
+    <value>El algoritmo excedió el límite de Tiempo Cuadrático O(N²).</value>
+  </data>
+  <data name="TestErr_WordBoundary_Standard" xml:space="preserve">
+    <value>La selección de palabra completa falló al aislar los límites de texto estándar o signos de puntuación (Punctuation Boundaries).</value>
+  </data>
+  <data name="TestErr_WordBoundary_Complex" xml:space="preserve">
+    <value>La selección de palabra completa no logró abarcar de forma continua un emoji compuesto o secuencia compleja (Ej. Surrogate Pairs, secuencias ZWJ).</value>
+  </data>
+  <data name="TestErr_Selection_DoubleTapEmoji" xml:space="preserve">
+    <value>El doble clic no abarcó los límites lógicos del emoji completo, provocando una selección asimétrica o un desfasaje hacia grafemas adyacentes.</value>
+  </data>
+  <data name="TestErr_WordBoundary_TrailingWhitespace" xml:space="preserve">
+    <value>El cálculo del límite de la palabra falló al evaluar la absorción del espacio en blanco posterior (Trailing Whitespace). Verifica si el motor léxico respeta correctamente la opción (AbsorbTrailingWhitespace).</value>
+  </data>
+  <data name="TestErr_WordBoundary_PrecedingWhitespace" xml:space="preserve">
+    <value>El cálculo del límite de la palabra falló al procesar el salto del espacio en blanco previo (Preceding Whitespace). Verifica si el motor léxico respeta correctamente la opción (SkipPrecedingWhitespace).</value>
+  </data>
+  <data name="TestErr_DP_AcceptsReturnSync" xml:space="preserve">
+    <value>La propiedad de dependencia AcceptsReturn falló al sincronizarse con el controlador subyacente del motor.</value>
+  </data>
+  <data name="TestErr_Interface_CutFailed" xml:space="preserve">
+    <value>El comando ExecuteCut falló al mutar el modelo del documento o actualizar el portapapeles.</value>
+  </data>
+  <data name="TestErr_Interface_PasteFailed" xml:space="preserve">
+    <value>El comando ExecutePaste falló al inyectar el contenido del portapapeles en el modelo del documento.</value>
+  </data>
+  <data name="TestErr_HitTest_Mismatch" xml:space="preserve">
+    <value>La traducción física de coordenadas (Hit-Test) falló al resolver el índice lógico correcto de línea y carácter del documento (Coordinate Mismatch).</value>
+  </data>
+  <data name="TestErr_DP_UpdateCycle" xml:space="preserve">
+    <value>El modificador de la propiedad de dependencia desencadenó un ciclo de actualización recursivo incontrolado (Prevención de Stack Overflow).</value>
+  </data>
+  <data name="TestErr_Unicode_NonBreakingSpace_NotRecognized" xml:space="preserve">
+    <value>El analizador léxico falló al clasificar el espacio duro (Non-Breaking Space, U+00A0) como un carácter de espaciado. El enrutamiento de configuración regional del UCRT o las reglas de evaluación explícitas de C++ podrían estar fallando al procesar delimitadores Unicode avanzados.</value>
+  </data>
+  <data name="TestErr_Unicode_IdeographicSpace_NotRecognized" xml:space="preserve">
+    <value>El analizador léxico falló al clasificar el espacio ideográfico (Ideographic Space, U+3000) como un carácter de espaciado. El enrutamiento de configuración regional del UCRT o las reglas de evaluación explícitas de C++ podrían estar fallando al procesar delimitadores Unicode avanzados.</value>
   </data>
 </root>

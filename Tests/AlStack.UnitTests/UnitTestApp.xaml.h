@@ -1,5 +1,6 @@
 ﻿#pragma once
 
+// 2. Project Includes
 #include "UnitTestApp.g.h"
 
 namespace AlStack_UnitTests
@@ -9,6 +10,11 @@ namespace AlStack_UnitTests
 	/// </summary>
 	ref class App sealed
 	{
+	// ==========================================
+	// 1. Application Lifecycle
+	// ==========================================
+	#pragma region 1. Application Lifecycle
+
 	protected:
 		/// <summary>
 		/// Invoked when the application is launched normally by the end user.	Other entry points
@@ -35,10 +41,12 @@ namespace AlStack_UnitTests
 		void OnSuspending(Platform::Object^ sender, Windows::ApplicationModel::SuspendingEventArgs^ e);
 
 		/// <summary>
-		/// Invoked when Navigation to a certain page fails
+		/// Invoked when Navigation to a certain page fails.
 		/// </summary>
-		/// <param name="sender">The Frame which failed navigation</param>
-		/// <param name="e">Details about the navigation failure</param>
+		/// <param name="sender">The Frame which failed navigation.</param>
+		/// <param name="e">Details about the navigation failure.</param>
 		void OnNavigationFailed(Platform::Object ^sender, Windows::UI::Xaml::Navigation::NavigationFailedEventArgs ^e);
+
+	#pragma endregion
 	};
 }

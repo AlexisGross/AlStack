@@ -1,603 +1,192 @@
-#include "pch.h"
+﻿#include "pch.h"
+
+// 1. Project Includes
 #include "TextBox.h"
+#include "Primitives/TextEditorController.h"
+#include "Primitives/TsfManager.h"
 
-#include <ppltasks.h>
-
-using namespace AlStack::Engine::Core;
+using namespace AlStack::Engine::Document;
 using namespace AlStack::UI::Xaml::Controls;
+using namespace AlStack::UI::Xaml::Controls::Events;
+using namespace AlStack::UI::Xaml::Controls::Primitives;
 using namespace Microsoft::Graphics::Canvas;
-using namespace Microsoft::Graphics::Canvas::Brushes;
-using namespace Microsoft::Graphics::Canvas::Text;
 using namespace Microsoft::Graphics::Canvas::UI::Xaml;
 using namespace Platform;
-using namespace std;
 using namespace Windows::ApplicationModel::DataTransfer;
 using namespace Windows::ApplicationModel::Resources;
+using namespace Windows::Devices::Input;
 using namespace Windows::Foundation;
-using namespace Windows::System;
 using namespace Windows::UI;
 using namespace Windows::UI::Core;
-using namespace Windows::UI::Input;
-using namespace Windows::UI::Xaml;
+using namespace Windows::UI::Xaml::Controls::Primitives;
 using namespace Windows::UI::Xaml::Input;
-using namespace Windows::UI::Xaml::Interop;
 using namespace Windows::UI::Xaml::Media;
+using namespace Windows::UI::Xaml;
 
-DependencyProperty^ TextBox::_PlaceholderTextProperty = DependencyProperty::Register("PlaceholderText", String::typeid, TextBox::typeid, ref new PropertyMetadata(nullptr));
 
-DependencyProperty^ TextBox::PlaceholderTextProperty::get() { return _PlaceholderTextProperty; }
-
-DependencyProperty^ TextBox::_HeaderProperty = DependencyProperty::Register("Header", Object::typeid, TextBox::typeid, ref new PropertyMetadata(nullptr));
-
-DependencyProperty^ TextBox::HeaderProperty::get() { return _HeaderProperty; }
-
-DependencyProperty^ TextBox::_SelectionHighlightColorProperty = DependencyProperty::Register("SelectionHighlightColor", SolidColorBrush::typeid, TextBox::typeid, ref new PropertyMetadata(nullptr));
-
-DependencyProperty^ TextBox::SelectionHighlightColorProperty::get() { return _SelectionHighlightColorProperty; }
+// ==========================================
+// 3. Lifecycle
+// ==========================================
+#pragma region 3. Lifecycle
 
 TextBox::TextBox() :
-    textModel(new TextModel()),
-    isSelecting(false), isCaretVisible(true), isContextMenuOpen(false),
-    lineHeight(22.0f), maxLineWidth(10.0f)
+    _controller(ref new TextEditorController()),
+    _isInternalTextChange(false)
 {
-    this->DefaultStyleKey = TypeName(TextBox::typeid);
-
-    selectionColor = GetResourceColor("SystemControlHighlightAccentBrush", Colors::Blue);
-
-    caretTimer = ref new DispatcherTimer();
-    TimeSpan timerInterval;
-    timerInterval.Duration = 5000000;
-    caretTimer->Interval = timerInterval;
-    caretTimer->Tick += ref new EventHandler<Object^>(this, &TextBox::OnCaretTimerTick);
-
-    CoreWindow::GetForCurrentThread()->KeyDown += ref new TypedEventHandler<CoreWindow^, KeyEventArgs^>(this, &TextBox::OnCoreKeyDown);
-    CoreWindow::GetForCurrentThread()->CharacterReceived += ref new TypedEventHandler<CoreWindow^, CharacterReceivedEventArgs^>(this, &TextBox::OnCharacterReceived);
-
-    this->Loaded += ref new RoutedEventHandler(this, &TextBox::OnLoaded);
-    LoadDemoData();
-
-    BuildDefaultContextMenu();
+    // Configure default properties for a focusable control.
+    IsTabStop = true;
+    XYFocusKeyboardNavigation = Windows::UI::Xaml::Input::XYFocusKeyboardNavigationMode::Disabled;
+    DefaultStyleKey = "AlStack.UI.Xaml.Controls.TextBox";
+    // Hook into fundamental framework lifecycle and theme events.
+    _loadedToken = Loaded += ref new RoutedEventHandler(this, &TextBox::OnLoaded);
+    _unloadedToken = Unloaded += ref new RoutedEventHandler(this, &TextBox::OnUnloaded);
+    _actualThemeChangedToken = ActualThemeChanged += ref new TypedEventHandler<FrameworkElement^, Object^>(this, &TextBox::OnActualThemeChanged);
+    
+    // Delegate state change notifications to the internal controller using WeakReference to prevent cyclic memory leaks.
+    WeakReference weakThis(this);
+    _controller->RegisterLifecycleCallbacks(
+        [weakThis]() 
+        { 
+            auto strongThis = weakThis.Resolve<TextBox>();
+            if (strongThis != nullptr) strongThis->RaiseTextChanging(); 
+        },
+        [weakThis]() 
+        { 
+            auto strongThis = weakThis.Resolve<TextBox>();
+            if (strongThis != nullptr) strongThis->RaiseTextChanged(); 
+        }
+    );
 }
 
 TextBox::~TextBox()
 {
-    delete textModel;
-}
-
-void TextBox::OnLoaded(Object^ sender, RoutedEventArgs^ arguments)
-{
-    FullLayoutRecalculation();
-}
-
-void TextBox::LoadDemoData()
-{
-    textModel->LoadTestData();
-}
-
-Color TextBox::GetResourceColor(String^ resourceKey, Color defaultColor)
-{
-    if (Application::Current->Resources->HasKey(resourceKey))
+    // Detach from the rendering surface.
+    if (_uiCanvasControl != nullptr)
     {
-        SolidColorBrush^ solidBrush = static_cast<SolidColorBrush^>(Application::Current->Resources->Lookup(resourceKey));
-        if (solidBrush != nullptr) return solidBrush->Color;
+        _uiCanvasControl->RegionsInvalidated -= _regionsInvalidatedToken;
     }
-    return defaultColor;
-}
-
-void TextBox::FullLayoutRecalculation()
-{
-    if (textModel->GetLineCount() == 0) return;
-
-    size_t longestLineIndex = 0;
-    for (size_t index = 0; index < textModel->GetLineCount(); ++index)
+    
+    // Release context menu subscriptions.
+    if (_isContextMenuSubscribed && _contextMenu != nullptr)
     {
-        if (textModel->GetLine(index).length() > textModel->GetLine(longestLineIndex).length())
-        {
-            longestLineIndex = index;
-        }
-    }
-
-    CanvasDevice^ renderDevice = CanvasDevice::GetSharedDevice();
-    CanvasTextFormat^ format = CreateTextFormatFromSystem();
-
-    String^ longestStringNative = ref new String(textModel->GetLine(longestLineIndex).c_str());
-    CanvasTextLayout^ layoutMax = ref new CanvasTextLayout(renderDevice, longestStringNative, format, 30000.0f, 1000.0f);
-
-    lineHeight = layoutMax->LineMetrics[0].Height;
-    maxLineWidth = layoutMax->LayoutBounds.Width;
-
-    if (uiCanvasControl != nullptr)
-    {
-        uiCanvasControl->Width = maxLineWidth + 12.0f;
-        uiCanvasControl->Height = textModel->GetLineCount() * lineHeight;
-        uiCanvasControl->Invalidate();
+        _contextMenu->Opening -= _menuOpeningToken;
+        if (_menuCutItem != nullptr) _menuCutItem->Click -= _menuCutToken;
+        if (_menuCopyItem != nullptr) _menuCopyItem->Click -= _menuCopyToken;
+        if (_menuPasteItem != nullptr) _menuPasteItem->Click -= _menuPasteToken;
+        if (_menuSelectAllItem != nullptr) _menuSelectAllItem->Click -= _menuSelectAllToken;
+        _isContextMenuSubscribed = false;
     }
 }
+#pragma endregion
 
-void TextBox::FastLayoutUpdate(const wstring& modifiedLine)
-{
-    String^ nativeLine = ref new String(modifiedLine.c_str());
-    CanvasTextLayout^ layout = ref new CanvasTextLayout(CanvasDevice::GetSharedDevice(), nativeLine, CreateTextFormatFromSystem(), 30000.0f, 1000.0f);
+// ==========================================
+// 4. Dependency Properties
+// ==========================================
+#pragma region 4. Dependency Properties
 
-    if (layout->LayoutBounds.Width > maxLineWidth)
+DependencyProperty^ TextBox::_acceptsReturnProperty = DependencyProperty::Register("AcceptsReturn", bool::typeid, TextBox::typeid, ref new PropertyMetadata(false, ref new PropertyChangedCallback(&TextBox::OnAcceptsReturnPropertyChanged)));
+DependencyProperty^ TextBox::_textProperty = DependencyProperty::Register("Text", String::typeid, TextBox::typeid, ref new PropertyMetadata(L"", ref new PropertyChangedCallback(&TextBox::OnTextPropertyChanged)));
+DependencyProperty^ TextBox::_placeholderTextProperty = DependencyProperty::Register("PlaceholderText", String::typeid, TextBox::typeid, ref new PropertyMetadata(nullptr, ref new PropertyChangedCallback(&TextBox::OnPlaceholderTextPropertyChanged)));
+DependencyProperty^ TextBox::_placeholderForegroundProperty = DependencyProperty::Register("PlaceholderForeground", Brush::typeid, TextBox::typeid, ref new PropertyMetadata(nullptr));
+DependencyProperty^ TextBox::_headerProperty = DependencyProperty::Register("Header", Object::typeid, TextBox::typeid, ref new PropertyMetadata(nullptr));
+DependencyProperty^ TextBox::_selectionHighlightColorProperty = DependencyProperty::Register("SelectionHighlightColor", SolidColorBrush::typeid, TextBox::typeid, ref new PropertyMetadata(nullptr, ref new PropertyChangedCallback(&TextBox::OnSelectionHighlightColorPropertyChanged)));
+
+DependencyProperty^ TextBox::AcceptsReturnProperty::get() { return _acceptsReturnProperty; }
+bool TextBox::AcceptsReturn::get() { return (bool)GetValue(AcceptsReturnProperty); }
+void TextBox::AcceptsReturn::set(bool value) { SetValue(AcceptsReturnProperty, value); }
+
+DependencyProperty^ TextBox::TextProperty::get() { return _textProperty; }
+String^ TextBox::Text::get()
+{ 
+    if (_controller != nullptr && _controller->GetTextLength() > 0)
     {
-        maxLineWidth = layout->LayoutBounds.Width;
-        uiCanvasControl->Width = maxLineWidth + 12.0f;
+        // [ASSUMED RISK]: size_t is cast to int because GetTextRange() must comply with the public 
+        // interoperability signature for COM/Windows interfaces. We assume that the text length will never exceed INT_MAX (2GB), 
+        // which is a reasonable physical limit for a TextBox in UI.
+        return _controller->GetTextRange(0, static_cast<int>(_controller->GetTextLength()));
     }
-    uiCanvasControl->Height = textModel->GetLineCount() * lineHeight;
-    uiCanvasControl->Invalidate();
+    return (String^)GetValue(TextProperty); 
 }
+void TextBox::Text::set(String^ value)
+{ 
+    SetValue(TextProperty, value); 
+}
+
+DependencyProperty^ TextBox::PlaceholderTextProperty::get() { return _placeholderTextProperty; }
+String^ TextBox::PlaceholderText::get() { return (String^)GetValue(PlaceholderTextProperty); }
+void TextBox::PlaceholderText::set(String^ value) { SetValue(PlaceholderTextProperty, value); }
+
+DependencyProperty^ TextBox::PlaceholderForegroundProperty::get() { return _placeholderForegroundProperty; }
+Brush^ TextBox::PlaceholderForeground::get() { return (Brush^)GetValue(PlaceholderForegroundProperty); }
+void TextBox::PlaceholderForeground::set(Brush^ value) { SetValue(PlaceholderForegroundProperty, value); }
+
+DependencyProperty^ TextBox::HeaderProperty::get() { return _headerProperty; }
+Object^ TextBox::Header::get() { return GetValue(HeaderProperty); }
+void TextBox::Header::set(Object^ value) { SetValue(HeaderProperty, value); }
+
+DependencyProperty^ TextBox::SelectionHighlightColorProperty::get() { return _selectionHighlightColorProperty; }
+SolidColorBrush^ TextBox::SelectionHighlightColor::get() { return (SolidColorBrush^)GetValue(SelectionHighlightColorProperty); }
+void TextBox::SelectionHighlightColor::set(SolidColorBrush^ value) { SetValue(SelectionHighlightColorProperty, value); }
+
+#pragma endregion
+
+// ==========================================
+// 6. Explicit Interface Implementations
+// ==========================================
+#pragma region 6. Explicit Interface Implementations
+
+void TextBox::ExecuteCut() { if (_controller != nullptr) _controller->ExecuteCut(); }
+void TextBox::ExecuteCopy() { if (_controller != nullptr) _controller->ExecuteCopy(); }
+void TextBox::ExecutePaste() { if (_controller != nullptr) _controller->ExecutePaste(); }
+void TextBox::ExecuteSelectAll() { if (_controller != nullptr) _controller->ExecuteSelectAll(); }
+bool TextBox::HasSelection() { return _controller != nullptr ? _controller->HasSelection() : false; }
+
+String^ TextBox::GetTextRange(int startOffset, int length) { return _controller != nullptr ? _controller->GetTextRange(startOffset, length) : ref new String(); }
+void TextBox::GetSelectionRange(int* startOffset, int* endOffset) { if (_controller != nullptr) _controller->GetSelectionRange(startOffset, endOffset); }
+void TextBox::SetSelectionRange(int startOffset, int endOffset) { if (_controller != nullptr) _controller->SetSelectionRange(startOffset, endOffset); }
+void TextBox::InsertTextAtSelection(String^ text) { if (_controller != nullptr) _controller->InsertTextAtSelection(text); }
+Rect TextBox::GetCaretScreenBounds() { return _controller != nullptr ? _controller->GetCaretScreenBounds() : Rect(0, 0, 0, 0); }
+
+#pragma endregion
+
+// ==========================================
+// 7. Protected Overrides
+// ==========================================
+#pragma region 7. Protected Overrides
 
 void TextBox::OnApplyTemplate()
 {
-    Windows::UI::Xaml::Controls::Control::OnApplyTemplate();
+    using namespace Windows::UI::Xaml::Controls;
+    Control::OnApplyTemplate();
 
-    uiScrollViewer = static_cast<Windows::UI::Xaml::Controls::ScrollViewer^>(GetTemplateChild("PART_ScrollViewer"));
-    uiCanvasControl = static_cast<CanvasVirtualControl^>(GetTemplateChild("PART_CanvasControl"));
-
-    if (uiCanvasControl != nullptr)
+    if (_uiCanvasControl != nullptr)
     {
-        uiCanvasControl->RegionsInvalidated += ref new TypedEventHandler<CanvasVirtualControl^, CanvasRegionsInvalidatedEventArgs^>(this, &TextBox::OnRegionsInvalidated);
-        uiCanvasControl->PointerPressed += ref new PointerEventHandler(this, &TextBox::OnPointerPressed);
-        uiCanvasControl->PointerMoved += ref new PointerEventHandler(this, &TextBox::OnPointerMoved);
-        uiCanvasControl->PointerReleased += ref new PointerEventHandler(this, &TextBox::OnPointerReleased);
-
-        uiCanvasControl->PointerCanceled += ref new PointerEventHandler(this, &TextBox::OnPointerCanceled);
-        uiCanvasControl->PointerCaptureLost += ref new PointerEventHandler(this, &TextBox::OnPointerCaptureLost);
+        _uiCanvasControl->RegionsInvalidated -= _regionsInvalidatedToken;
     }
-}
+    
+    _uiScrollViewer = dynamic_cast<ScrollViewer^>(GetTemplateChild("PART_ScrollViewer"));
+    _uiCanvasControl = dynamic_cast<CanvasVirtualControl^>(GetTemplateChild("PART_CanvasControl"));
 
-void TextBox::CopySelectedTextToClipboard()
-{
-    if (!textModel->HasSelection()) return;
-
-    int startLine, startChar, endLine, endChar;
-    textModel->GetNormalizedSelection(startLine, startChar, endLine, endChar);
-
-    wstring selectedText = L"";
-    for (uint32 index = startLine; index <= endLine; index++)
+    if (_uiCanvasControl != nullptr)
     {
-        wstring lineData = textModel->GetLine(index);
-        uint32 segmentStart = index == startLine ? startChar : 0;
-        uint32 segmentEnd = index == endLine ? endChar : static_cast<uint32>(lineData.length());
-
-        if (segmentEnd > segmentStart)
-        {
-            selectedText += lineData.substr(segmentStart, segmentEnd - segmentStart);
-        }
-        if (index < endLine)
-        {
-            selectedText += L"\r\n";
-        }
+        _regionsInvalidatedToken = _uiCanvasControl->RegionsInvalidated += ref new TypedEventHandler<CanvasVirtualControl^, CanvasRegionsInvalidatedEventArgs^>(this, &TextBox::OnRegionsInvalidated);
     }
 
-    DataPackage^ dataPackage = ref new DataPackage();
-    dataPackage->SetText(ref new String(selectedText.c_str()));
-    Clipboard::SetContent(dataPackage);
-}
-
-void TextBox::CutSelectedTextToClipboard()
-{
-    CopySelectedTextToClipboard();
-    textModel->DeleteSelection();
-    FullLayoutRecalculation();
-}
-
-void TextBox::PasteFromClipboard()
-{
-    DataPackageView^ dataPackageView = Clipboard::GetContent();
-    if (dataPackageView->Contains(StandardDataFormats::Text))
-    {
-        TextBox^ selfInstance = this;
-        concurrency::create_task(dataPackageView->GetTextAsync()).then([selfInstance](String^ text)
-            {
-                selfInstance->Dispatcher->RunAsync(CoreDispatcherPriority::Normal, ref new DispatchedHandler([selfInstance, text]()
-                    {
-                        selfInstance->textModel->InsertText(text->Data());
-                        selfInstance->FullLayoutRecalculation();
-                    }));
-            });
-    }
-}
-
-void TextBox::OnCoreKeyDown(CoreWindow^ sender, KeyEventArgs^ arguments)
-{
-    if (this->FocusState == Windows::UI::Xaml::FocusState::Unfocused) return;
-
-    CoreVirtualKeyStates controlKey = sender->GetKeyState(VirtualKey::Control);
-    CoreVirtualKeyStates shiftKey = sender->GetKeyState(VirtualKey::Shift);
-    bool isCtrlActive = (controlKey & CoreVirtualKeyStates::Down) == CoreVirtualKeyStates::Down;
-    bool isShiftActive = (shiftKey & CoreVirtualKeyStates::Down) == CoreVirtualKeyStates::Down;
-
-    if (isCtrlActive)
-    {
-        if (arguments->VirtualKey == VirtualKey::C) { CopySelectedTextToClipboard(); arguments->Handled = true; return; }
-        if (arguments->VirtualKey == VirtualKey::X) { CutSelectedTextToClipboard(); arguments->Handled = true; return; }
-        if (arguments->VirtualKey == VirtualKey::V) { PasteFromClipboard(); arguments->Handled = true; return; }
-        if (arguments->VirtualKey == VirtualKey::A) { textModel->SelectAll(); uiCanvasControl->Invalidate(); arguments->Handled = true; return; }
-    }
-
-    int verticalMove = 0;
-    int horizontalMove = 0;
-
-    switch (arguments->VirtualKey)
-    {
-    case VirtualKey::Left:   horizontalMove = -1; break;
-    case VirtualKey::Right:  horizontalMove = 1;  break;
-    case VirtualKey::Up:     verticalMove = -1;   break;
-    case VirtualKey::Down:   verticalMove = 1;    break;
-
-    case VirtualKey::Back:
-        if (textModel->HasSelection()) { textModel->DeleteSelection(); }
-        else if (textModel->GetCaretChar() > 0 || textModel->GetCaretLine() > 0)
-        {
-            textModel->MoveCaret(0, -1, true);
-            textModel->DeleteSelection();
-        }
-        FastLayoutUpdate(textModel->GetLine(textModel->GetCaretLine()));
-        arguments->Handled = true;
-        return;
-
-    case VirtualKey::Delete:
-        if (textModel->HasSelection()) { textModel->DeleteSelection(); }
-        else
-        {
-            textModel->MoveCaret(0, 1, true);
-            textModel->DeleteSelection();
-        }
-        FastLayoutUpdate(textModel->GetLine(textModel->GetCaretLine()));
-        arguments->Handled = true;
-        return;
-
-    case VirtualKey::Enter:
-        textModel->InsertText(L"\n");
-        FullLayoutRecalculation();
-        arguments->Handled = true;
-        return;
-    default:
-        return;
-    }
-
-    if (verticalMove != 0 || horizontalMove != 0)
-    {
-        textModel->MoveCaret(verticalMove, horizontalMove, isShiftActive);
-
-        float targetY = textModel->GetCaretLine() * lineHeight;
-        if (uiScrollViewer != nullptr)
-        {
-            if (targetY < uiScrollViewer->VerticalOffset || targetY > uiScrollViewer->VerticalOffset + uiScrollViewer->ViewportHeight)
-            {
-                uiScrollViewer->ChangeView(nullptr, ref new Box<double>(static_cast<double>(targetY)), nullptr);
-            }
-        }
-        uiCanvasControl->Invalidate();
-        arguments->Handled = true;
-    }
-}
-
-void TextBox::OnCharacterReceived(CoreWindow^ sender, CharacterReceivedEventArgs^ arguments)
-{
-    if (arguments->KeyCode >= 32 && this->FocusState != Windows::UI::Xaml::FocusState::Unfocused)
-    {
-        wchar_t rawInput[2] = { static_cast<wchar_t>(arguments->KeyCode), L'\0' };
-        textModel->InsertText(rawInput);
-        FastLayoutUpdate(textModel->GetLine(textModel->GetCaretLine()));
-    }
-}
-
-void TextBox::GetPointerInfo(Point hitPoint, uint32& outLineIndex, uint32& outCharacterIndex)
-{
-    uint32 maxLines = static_cast<uint32>(textModel->GetLineCount());
-    outLineIndex = (max)(0U, (min)(static_cast<uint32>(maxLines - 1), static_cast<uint32>(hitPoint.Y / lineHeight)));
-
-    CanvasTextFormat^ format = CreateTextFormatFromSystem();
-    String^ currentLineStr = ref new String(textModel->GetLine(outLineIndex).c_str());
-    CanvasTextLayout^ textLayout = ref new CanvasTextLayout(uiCanvasControl, currentLineStr, format, static_cast<float>(uiCanvasControl->Width), lineHeight);
-
-    CanvasTextLayoutRegion hitRegion;
-    Boolean trailingHit = false;
-    textLayout->HitTest(static_cast<float>(hitPoint.X), 0.0f, &hitRegion, &trailingHit);
-
-    outCharacterIndex = hitRegion.CharacterIndex;
-    if (trailingHit) outCharacterIndex++;
-}
-
-void TextBox::OnPointerPressed(Object^ sender, PointerRoutedEventArgs^ arguments)
-{
-    this->Focus(Windows::UI::Xaml::FocusState::Pointer);
-    arguments->Handled = true;
-    PointerPoint^ mousePoint = arguments->GetCurrentPoint(uiCanvasControl);
-
-    if (mousePoint->Properties->IsLeftButtonPressed)
-    {
-        uiCanvasControl->CapturePointer(arguments->Pointer);
-        isSelecting = true;
-
-        uint32 clickedLine, clickedChar;
-        GetPointerInfo(mousePoint->Position, clickedLine, clickedChar);
-
-        CoreVirtualKeyStates shiftKey = CoreWindow::GetForCurrentThread()->GetKeyState(VirtualKey::Shift);
-        if ((shiftKey & CoreVirtualKeyStates::Down) == CoreVirtualKeyStates::Down)
-        {
-            if (!textModel->HasSelection()) {
-                textModel->SetSelectionStart(textModel->GetCaretLine(), textModel->GetCaretChar());
-            }
-            textModel->SetSelectionEnd(clickedLine, clickedChar);
-        }
-        else
-        {
-            textModel->ClearSelection();
-            textModel->SetSelectionStart(clickedLine, clickedChar);
-            textModel->SetSelectionEnd(clickedLine, clickedChar);
-        }
-        uiCanvasControl->Invalidate();
-    }
-}
-
-void TextBox::OnPointerMoved(Object^ sender, PointerRoutedEventArgs^ arguments)
-{
-    if (isSelecting)
-    {
-        arguments->Handled = true;
-        auto currentPos = arguments->GetCurrentPoint(uiCanvasControl)->Position;
-
-        uint32 dragLine, dragChar;
-        GetPointerInfo(currentPos, dragLine, dragChar);
-
-        textModel->SetSelectionEnd(dragLine, dragChar);
-        uiCanvasControl->Invalidate();
-    }
-}
-
-void TextBox::OnPointerReleased(Object^ sender, PointerRoutedEventArgs^ arguments)
-{
-    arguments->Handled = true;
-    if (isSelecting)
-    {
-        uiCanvasControl->ReleasePointerCapture(arguments->Pointer);
-        isSelecting = false;
-    }
-}
-
-void TextBox::OnPointerCanceled(Object^ sender, PointerRoutedEventArgs^ arguments)
-{
-    isSelecting = false;
-}
-
-void TextBox::OnPointerCaptureLost(Object^ sender, PointerRoutedEventArgs^ arguments)
-{
-    isSelecting = false;
-}
-
-void TextBox::OnRightTapped(Object^ sender, RightTappedRoutedEventArgs^ arguments)
-{
-    arguments->Handled = true;
-    isContextMenuOpen = true;
-
-    ResourceLoader^ libraryResources = ResourceLoader::GetForCurrentView("AlStack.UI.Xaml.Controls/SharedResources");
-
-    auto flyoutMenu = ref new Windows::UI::Xaml::Controls::MenuFlyout();
-    flyoutMenu->Closed += ref new EventHandler<Object^>(this, &TextBox::OnContextFlyoutClosed);
-
-    auto itemCut = ref new Windows::UI::Xaml::Controls::MenuFlyoutItem();
-    itemCut->Text = libraryResources->GetString("Cut");
-    itemCut->Click += ref new RoutedEventHandler(this, &TextBox::OnCutMenuClick);
-
-    auto itemCopy = ref new Windows::UI::Xaml::Controls::MenuFlyoutItem();
-    itemCopy->Text = libraryResources->GetString("Copy");
-    itemCopy->Click += ref new RoutedEventHandler(this, &TextBox::OnCopyMenuClick);
-
-    auto itemPaste = ref new Windows::UI::Xaml::Controls::MenuFlyoutItem();
-    itemPaste->Text = libraryResources->GetString("Paste");
-    itemPaste->Click += ref new RoutedEventHandler(this, &TextBox::OnPasteMenuClick);
-
-    flyoutMenu->Items->Append(itemCut);
-    flyoutMenu->Items->Append(itemCopy);
-    flyoutMenu->Items->Append(itemPaste);
-
-    FrameworkElement^ visualTarget = static_cast<FrameworkElement^>(sender);
-    if (visualTarget != nullptr) flyoutMenu->ShowAt(visualTarget, arguments->GetPosition(visualTarget));
-}
-
-void TextBox::OnContextFlyoutClosed(Object^ sender, Object^ arguments)
-{
-    isContextMenuOpen = false;
-    this->Focus(::FocusState::Programmatic);
-}
-
-void TextBox::OnCaretTimerTick(Object^ sender, Object^ arguments)
-{
-    isCaretVisible = !isCaretVisible;
-    uiCanvasControl->Invalidate();
-}
-
-CanvasTextFormat^ TextBox::CreateTextFormatFromSystem()
-{
-    CanvasTextFormat^ textFormat = ref new CanvasTextFormat();
-    textFormat->FontFamily = this->FontFamily->Source;
-    textFormat->FontSize = static_cast<float>(this->FontSize);
-    textFormat->FontWeight = this->FontWeight;
-    textFormat->FontStyle = this->FontStyle;
-    return textFormat;
-}
-
-void TextBox::OnRegionsInvalidated(CanvasVirtualControl^ sender, CanvasRegionsInvalidatedEventArgs^ arguments)
-{
-    Color textForeground = Colors::White;
-    SolidColorBrush^ fgBrush = static_cast<SolidColorBrush^>(this->Foreground);
-
-    if (this->FocusState != ::FocusState::Unfocused && uiScrollViewer != nullptr)
-    {
-        SolidColorBrush^ focusedBrush = static_cast<SolidColorBrush^>(uiScrollViewer->Foreground);
-        if (focusedBrush != nullptr) fgBrush = focusedBrush;
-    }
-    if (fgBrush != nullptr) textForeground = fgBrush->Color;
-
-    Color currentSelectionColor = GetResourceColor("SystemControlHighlightAccentBrush", ColorHelper::FromArgb(255, 0, 120, 215));
-    if (this->SelectionHighlightColor != nullptr)
-    {
-        currentSelectionColor = this->SelectionHighlightColor->Color;
-    }
-
-    Color selectedTextColor = GetResourceColor("TextControlSelectionForeground", Colors::White);
-    CanvasSolidColorBrush^ selectionTextBrush = ref new CanvasSolidColorBrush(sender, selectedTextColor);
-
-    auto drawFormat = CreateTextFormatFromSystem();
-
-    int startL, startC, endL, endC;
-    textModel->GetNormalizedSelection(startL, startC, endL, endC);
-
-    for (Rect renderRegion : arguments->InvalidatedRegions)
-    {
-        CanvasDrawingSession^ drawSession = sender->CreateDrawingSession(renderRegion);
-        drawSession->Clear(Colors::Transparent);
-
-        uint32 renderStartLine = (max)(0U, static_cast<uint32>(renderRegion.Top / lineHeight));
-        uint32 renderEndLine = (min)(static_cast<uint32>(textModel->GetLineCount() - 1), static_cast<uint32>(renderRegion.Bottom / lineHeight));
-
-        for (uint32 lineIdx = renderStartLine; lineIdx <= renderEndLine; ++lineIdx)
-        {
-            float visualY = lineIdx * lineHeight;
-            String^ nativeRowStr = ref new String(textModel->GetLine(lineIdx).c_str());
-            auto rowLayout = ref new CanvasTextLayout(sender, nativeRowStr, drawFormat, 30000.0f, lineHeight);
-
-            if (textModel->HasSelection() && lineIdx >= startL && lineIdx <= endL)
-            {
-                uint32 len = static_cast<uint32>(textModel->GetLine(lineIdx).length());
-                uint32 blockStart = lineIdx == startL ? startC : 0;
-                uint32 blockEnd = lineIdx == endL ? endC : len;
-                uint32 charCount = blockEnd - blockStart;
-
-                if (charCount > 0 && blockStart < len)
-                {
-                    Array<CanvasTextLayoutRegion>^ blockRegions = rowLayout->GetCharacterRegions(blockStart, charCount);
-                    for (uint32 regionIdx = 0; regionIdx < blockRegions->Length; ++regionIdx)
-                    {
-                        Rect highlightRect = blockRegions[regionIdx].LayoutBounds;
-                        highlightRect.Y += visualY;
-                        drawSession->FillRectangle(highlightRect, currentSelectionColor);
-                    }
-
-                    rowLayout->SetBrush(blockStart, charCount, selectionTextBrush);
-                }
-            }
-
-            drawSession->DrawTextLayout(rowLayout, 0.0f, visualY, textForeground);
-
-            if (isCaretVisible && lineIdx == textModel->GetCaretLine())
-            {
-                float caretX = 0.0f;
-                if (textModel->GetCaretChar() > 0)
-                {
-                    Array<CanvasTextLayoutRegion>^ caretBounds = rowLayout->GetCharacterRegions(0, textModel->GetCaretChar());
-                    if (caretBounds->Length > 0)
-                    {
-                        caretX = caretBounds[caretBounds->Length - 1].LayoutBounds.Right;
-                    }
-                }
-                drawSession->DrawLine(caretX, visualY, caretX, visualY + lineHeight, textForeground, 1.5f);
-            }
-        }
-    }
-}
-
-void TextBox::BuildDefaultContextMenu()
-{
-    if (this->ContextFlyout != nullptr) return;
-
-    ResourceLoader^ libraryResources = ResourceLoader::GetForCurrentView("AlStack.UI.Xaml.Controls/SharedResources");
-    auto defaultFlyout = ref new Windows::UI::Xaml::Controls::MenuFlyout();
-
-    defaultFlyout->Opening += ref new EventHandler<Object^>(this, &TextBox::OnContextMenuOpening);
-
-    auto itemCut = ref new Windows::UI::Xaml::Controls::MenuFlyoutItem();
-    itemCut->Name = "PART_CutItem";
-    itemCut->Text = libraryResources->GetString("Cut");
-    itemCut->Icon = ref new Windows::UI::Xaml::Controls::SymbolIcon(Windows::UI::Xaml::Controls::Symbol::Cut);
-    itemCut->Click += ref new RoutedEventHandler(this, &TextBox::OnCutMenuClick);
-
-    auto itemCopy = ref new Windows::UI::Xaml::Controls::MenuFlyoutItem();
-    itemCopy->Name = "PART_CopyItem";
-    itemCopy->Text = libraryResources->GetString("Copy");
-    itemCopy->Icon = ref new Windows::UI::Xaml::Controls::SymbolIcon(Windows::UI::Xaml::Controls::Symbol::Copy);
-    itemCopy->Click += ref new RoutedEventHandler(this, &TextBox::OnCopyMenuClick);
-
-    auto itemPaste = ref new Windows::UI::Xaml::Controls::MenuFlyoutItem();
-    itemPaste->Text = libraryResources->GetString("Paste");
-    itemPaste->Icon = ref new Windows::UI::Xaml::Controls::SymbolIcon(Windows::UI::Xaml::Controls::Symbol::Paste);
-    itemPaste->Click += ref new RoutedEventHandler(this, &TextBox::OnPasteMenuClick);
-
-    auto separator = ref new Windows::UI::Xaml::Controls::MenuFlyoutSeparator();
-
-    auto itemSelectAll = ref new Windows::UI::Xaml::Controls::MenuFlyoutItem();
-    itemSelectAll->Text = libraryResources->GetString("SelectAll");
-    itemSelectAll->Icon = ref new Windows::UI::Xaml::Controls::SymbolIcon(Windows::UI::Xaml::Controls::Symbol::SelectAll);
-    itemSelectAll->Click += ref new RoutedEventHandler(this, &TextBox::OnSelectAllMenuClick);
-
-    defaultFlyout->Items->Append(itemCut);
-    defaultFlyout->Items->Append(itemCopy);
-    defaultFlyout->Items->Append(itemPaste);
-    defaultFlyout->Items->Append(separator);
-    defaultFlyout->Items->Append(itemSelectAll);
-
-    this->ContextFlyout = defaultFlyout;
-}
-
-void TextBox::OnContextMenuOpening(Object^ sender, Object^ arguments)
-{
-    auto flyout = static_cast<Windows::UI::Xaml::Controls::MenuFlyout^>(sender);
-    if (flyout == nullptr) return;
-
-    bool textIsSelected = textModel->HasSelection();
-
-    unsigned int itemCount = flyout->Items->Size;
-    for (unsigned int index = 0; index < itemCount; ++index)
-    {
-        auto item = flyout->Items->GetAt(index);
-
-        auto menuItem = static_cast<Windows::UI::Xaml::Controls::MenuFlyoutItem^>(item);
-        if (menuItem != nullptr)
-        {
-            if (menuItem->Name == "PART_CutItem" || menuItem->Name == "PART_CopyItem")
-            {
-                menuItem->IsEnabled = textIsSelected;
-            }
-        }
-    }
-}
-
-void TextBox::OnSelectAllMenuClick(Object^ sender, RoutedEventArgs^ arguments)
-{
-    textModel->SelectAll();
-    if (uiCanvasControl != nullptr) uiCanvasControl->Invalidate();
-}
-
-void TextBox::OnCopyMenuClick(Object^ sender, RoutedEventArgs^ arguments) { CopySelectedTextToClipboard(); }
-void TextBox::OnCutMenuClick(Object^ sender, RoutedEventArgs^ arguments) { CutSelectedTextToClipboard(); }
-void TextBox::OnPasteMenuClick(Object^ sender, RoutedEventArgs^ arguments) { PasteFromClipboard(); }
-
-void TextBox::OnGotFocus(RoutedEventArgs^ e)
-{
-    Windows::UI::Xaml::Controls::Control::OnGotFocus(e);
-    VisualStateManager::GoToState(this, "Focused", true);
-    caretTimer->Start();
-    isCaretVisible = true;
-    if (uiCanvasControl != nullptr) uiCanvasControl->Invalidate();
-}
-
-void TextBox::OnLostFocus(RoutedEventArgs^ arguments)
-{
-    Control::OnLostFocus(arguments);
-    VisualStateManager::GoToState(this, "Normal", true);
-    caretTimer->Stop();
-    isCaretVisible = false;
-    if (uiCanvasControl != nullptr) uiCanvasControl->Invalidate();
+    _controller->BindVisualSurface(_uiCanvasControl, _uiScrollViewer);
+    _controller->SetFontConfiguration(FontFamily, FontSize, FontWeight, FontStyle);
+    _controller->AcceptsReturn = AcceptsReturn;
+
+    UpdatePlaceholderState();
+    
+    _isInternalTextChange = true;
+    _controller->ForceFullLayoutRecalculation();
+    _isInternalTextChange = false;
 }
 
 void TextBox::OnPointerEntered(PointerRoutedEventArgs^ e)
 {
     Control::OnPointerEntered(e);
-    if (this->FocusState == Windows::UI::Xaml::FocusState::Unfocused)
+    if (this->FocusState == ::FocusState::Unfocused)
     {
         VisualStateManager::GoToState(this, "PointerOver", true);
     }
@@ -605,9 +194,357 @@ void TextBox::OnPointerEntered(PointerRoutedEventArgs^ e)
 
 void TextBox::OnPointerExited(PointerRoutedEventArgs^ e)
 {
-    Windows::UI::Xaml::Controls::Control::OnPointerExited(e);
-    if (this->FocusState == Windows::UI::Xaml::FocusState::Unfocused)
+    Control::OnPointerExited(e);
+    if (this->FocusState == ::FocusState::Unfocused)
     {
         VisualStateManager::GoToState(this, "Normal", true);
     }
 }
+
+void TextBox::OnPointerPressed(PointerRoutedEventArgs^ e)
+{
+    if (e->Pointer->PointerDeviceType != PointerDeviceType::Mouse) return;
+
+    Control::OnPointerPressed(e);
+    DependencyObject^ currentSource = dynamic_cast<DependencyObject^>(e->OriginalSource);
+    while (currentSource != nullptr && currentSource != this)
+    {
+        if (dynamic_cast<ScrollBar^>(currentSource) != nullptr)
+        {
+            return;
+        }
+        currentSource = VisualTreeHelper::GetParent(currentSource);
+    }
+
+    if (this->FocusState == ::FocusState::Unfocused)
+    {
+        this->Focus(::FocusState::Pointer);
+    }
+
+    e->Handled = true;
+    CapturePointer(e->Pointer);
+    if (_controller != nullptr) _controller->ProcessPointerPressed(e);
+}
+
+void TextBox::OnPointerMoved(PointerRoutedEventArgs^ e)
+{
+    Control::OnPointerMoved(e);
+    if (_controller != nullptr) _controller->ProcessPointerMoved(e);
+}
+
+void TextBox::OnPointerReleased(PointerRoutedEventArgs^ e)
+{
+    Control::OnPointerReleased(e);
+    ReleasePointerCapture(e->Pointer);
+    if (_controller != nullptr) _controller->ProcessPointerReleased(e);
+}
+
+void TextBox::OnPointerCanceled(PointerRoutedEventArgs^ e)
+{
+    Control::OnPointerCanceled(e);
+    ReleasePointerCapture(e->Pointer);
+    if (_controller != nullptr) _controller->ProcessPointerCanceled();
+}
+
+void TextBox::OnPointerCaptureLost(PointerRoutedEventArgs^ e)
+{
+    Control::OnPointerCaptureLost(e);
+    if (_controller != nullptr) _controller->ProcessPointerCanceled();
+}
+
+void TextBox::OnDoubleTapped(DoubleTappedRoutedEventArgs^ e)
+{
+    Control::OnDoubleTapped(e);
+    if (_controller != nullptr) _controller->ProcessDoubleTapped(e);
+}
+
+void TextBox::OnRightTapped(RightTappedRoutedEventArgs^ e)
+{
+    Control::OnRightTapped(e);
+    if (_contextMenu != nullptr) {
+        _contextMenu->ShowAt(this, e->GetPosition(this));
+        e->Handled = true;
+    }
+}
+
+void TextBox::OnGotFocus(RoutedEventArgs^ e)
+{
+    Control::OnGotFocus(e);
+    VisualStateManager::GoToState(this, "Focused", true);
+    
+    if (_controller != nullptr)
+    {
+        _controller->IsCaretVisible = true;
+        if (_controller->_tsfManager != nullptr)
+        {
+            _controller->_tsfManager->NotifyFocusEnter();
+        }
+    }
+    if (_uiCanvasControl != nullptr) _uiCanvasControl->Invalidate();
+}
+
+void TextBox::OnLostFocus(RoutedEventArgs^ e)
+{
+    Control::OnLostFocus(e);
+    VisualStateManager::GoToState(this, "Normal", true);
+    
+    if (_controller != nullptr)
+    {
+        _controller->IsCaretVisible = false;
+        if (_controller->_tsfManager != nullptr)
+        {
+            _controller->_tsfManager->NotifyFocusLeave();
+        }
+    }
+    if (_uiCanvasControl != nullptr) _uiCanvasControl->Invalidate();
+}
+
+#pragma endregion
+
+// ==========================================
+// 8. Private Methods
+// ==========================================
+#pragma region 8. Private Methods
+
+void TextBox::UpdatePlaceholderState()
+{
+    bool isEmpty = true;
+    if (_controller != nullptr)
+    {
+        isEmpty = (_controller->GetTextLength() == 0);
+    } else
+    {
+        String^ textValue = (String^)GetValue(TextProperty);
+        isEmpty = (textValue == nullptr || textValue->IsEmpty());
+    }
+    
+    if (isEmpty)
+    {
+        VisualStateManager::GoToState(this, "PlaceholderVisible", true);
+    } else
+    {
+        VisualStateManager::GoToState(this, "PlaceholderCollapsed", true);
+    }
+}
+
+void TextBox::OnLoaded(Object^ sender, RoutedEventArgs^ arguments)
+{
+    InitializeContextMenu();
+    
+    if (!_isContextMenuSubscribed && _contextMenu != nullptr)
+    {
+        _menuOpeningToken = _contextMenu->Opening += ref new EventHandler<Object^>(this, &TextBox::OnContextMenuOpening);
+        if (_menuCutItem != nullptr) _menuCutToken = _menuCutItem->Click += ref new RoutedEventHandler(this, &TextBox::OnMenuCutClick);
+        if (_menuCopyItem != nullptr) _menuCopyToken = _menuCopyItem->Click += ref new RoutedEventHandler(this, &TextBox::OnMenuCopyClick);
+        if (_menuPasteItem != nullptr) _menuPasteToken = _menuPasteItem->Click += ref new RoutedEventHandler(this, &TextBox::OnMenuPasteClick);
+        if (_menuSelectAllItem != nullptr) _menuSelectAllToken = _menuSelectAllItem->Click += ref new RoutedEventHandler(this, &TextBox::OnMenuSelectAllClick);
+        _isContextMenuSubscribed = true;
+    }
+    
+    if (this->FocusState != ::FocusState::Unfocused)
+    {
+        if (_controller != nullptr)
+        {
+            _controller->IsCaretVisible = true;
+        }
+        if (_uiCanvasControl != nullptr)
+        {
+            _uiCanvasControl->Invalidate();
+        }
+    }
+}
+
+void TextBox::OnUnloaded(Object^ sender, RoutedEventArgs^ arguments)
+{
+    using namespace Windows::UI::Xaml::Controls;
+    
+    if (_uiCanvasControl != nullptr)
+    {
+        _uiCanvasControl->RegionsInvalidated -= _regionsInvalidatedToken;
+    }
+
+    if (_isContextMenuSubscribed && _contextMenu != nullptr)
+    {
+        _contextMenu->Opening -= _menuOpeningToken;
+        if (_menuCutItem != nullptr) _menuCutItem->Click -= _menuCutToken;
+        if (_menuCopyItem != nullptr) _menuCopyItem->Click -= _menuCopyToken;
+        if (_menuPasteItem != nullptr) _menuPasteItem->Click -= _menuPasteToken;
+        if (_menuSelectAllItem != nullptr) _menuSelectAllItem->Click -= _menuSelectAllToken;
+        _isContextMenuSubscribed = false;
+    }
+
+    if (_controller != nullptr)
+    {
+        _controller->Teardown();
+    }
+
+    Loaded -= _loadedToken;
+    Unloaded -= _unloadedToken;
+    ActualThemeChanged -= _actualThemeChangedToken;
+}
+
+void TextBox::OnRegionsInvalidated(CanvasVirtualControl^ sender, CanvasRegionsInvalidatedEventArgs^ arguments)
+{
+    if (_controller == nullptr) return;
+
+    Color selectionHighlight = Colors::CornflowerBlue;
+    if (SelectionHighlightColor != nullptr)
+    {
+        selectionHighlight = SelectionHighlightColor->Color;
+    }
+
+    Color textColor = Colors::Black;
+    SolidColorBrush^ fgBrush = dynamic_cast<SolidColorBrush^>(Foreground);
+    if (this->FocusState != ::FocusState::Unfocused && _uiScrollViewer != nullptr)
+    {
+        SolidColorBrush^ focusedBrush = dynamic_cast<SolidColorBrush^>(_uiScrollViewer->Foreground);
+        if (focusedBrush != nullptr)
+        {
+            fgBrush = focusedBrush;
+        }
+    }
+    if (fgBrush != nullptr)
+    {
+        textColor = fgBrush->Color;
+    }
+
+    Color selectedTextColor = Colors::White;
+
+    for (const Rect& region : arguments->InvalidatedRegions)
+    {
+        CanvasDrawingSession^ drawSession = sender->CreateDrawingSession(region);
+        drawSession->Clear(Colors::Transparent);
+        _controller->RenderSurfaceRegion(drawSession, region, textColor, selectionHighlight, selectedTextColor);
+        delete drawSession;
+    }
+}
+
+void TextBox::OnKeyDown(KeyRoutedEventArgs^ arguments)
+{
+    Control::OnKeyDown(arguments);
+    
+    if (_controller != nullptr && !arguments->Handled)
+    {
+        _controller->ProcessKeyDown(arguments);
+    }
+}
+
+void TextBox::OnActualThemeChanged(FrameworkElement^ sender, Object^ args)
+{
+    if (_uiCanvasControl != nullptr) _uiCanvasControl->Invalidate();
+}
+
+void TextBox::OnTextPropertyChanged(DependencyObject^ d, DependencyPropertyChangedEventArgs^ e)
+{
+    TextBox^ box = (TextBox^)d;
+    if (box->_isInternalTextChange) return;
+    
+    if (box->_controller != nullptr)
+    {
+        String^ newText = dynamic_cast<String^>(e->NewValue);
+        if (newText == nullptr) newText = "";
+        box->_controller->SetTextFromProperty(newText);
+    }
+    box->UpdatePlaceholderState();
+}
+
+void TextBox::OnAcceptsReturnPropertyChanged(DependencyObject^ d, DependencyPropertyChangedEventArgs^ e)
+{
+    TextBox^ box = (TextBox^)d;
+    if (box->_controller != nullptr)
+    {
+        box->_controller->AcceptsReturn = (bool)e->NewValue;
+    }
+}
+
+void TextBox::OnPlaceholderTextPropertyChanged(DependencyObject^ d, DependencyPropertyChangedEventArgs^ e)
+{
+    TextBox^ box = (TextBox^)d;
+    box->UpdatePlaceholderState();
+}
+
+void TextBox::OnSelectionHighlightColorPropertyChanged(DependencyObject^ d, DependencyPropertyChangedEventArgs^ e)
+{
+    TextBox^ box = (TextBox^)d;
+    if (box->_uiCanvasControl != nullptr) box->_uiCanvasControl->Invalidate();
+}
+
+void TextBox::RaiseTextChanging()
+{
+    TextBoxTextChangingEventArgs^ args = ref new TextBoxTextChangingEventArgs(_isInternalTextChange);
+    TextChanging(this, args);
+}
+
+void TextBox::RaiseTextChanged()
+{
+    if (_controller != nullptr)
+    {
+        _isInternalTextChange = true;
+        SetValue(TextProperty, _controller->GetTextRange(0, static_cast<int>(_controller->GetTextLength())));
+        _isInternalTextChange = false;
+    }
+
+    TextChanged(this, ref new TextChangedEventArgs());
+    
+    UpdatePlaceholderState();
+}
+
+void TextBox::InitializeContextMenu()
+{
+    using namespace Windows::UI::Xaml::Controls;
+    using namespace Windows::Foundation::Metadata;
+    if (_isContextMenuInitialized) return;
+    
+    _contextMenu = ref new MenuFlyout();
+    ContextFlyout = _contextMenu;
+    
+    ResourceLoader^ resourceLoader = ResourceLoader::GetForViewIndependentUse(L"AlStack.UI.Xaml.Controls/ContextMenu");
+    bool supportsAccelText = ApiInformation::IsPropertyPresent("Windows.UI.Xaml.Controls.MenuFlyoutItem", "KeyboardAcceleratorTextOverride");
+    bool supportsIcon = ApiInformation::IsPropertyPresent("Windows.UI.Xaml.Controls.MenuFlyoutItem", "Icon");
+
+    _menuCutItem = ref new MenuFlyoutItem();
+    _menuCutItem->Text = resourceLoader->GetString("Cut/Text");
+    if (supportsAccelText) _menuCutItem->KeyboardAcceleratorTextOverride = "Ctrl+X";
+    if (supportsIcon) _menuCutItem->Icon = ref new SymbolIcon(Symbol::Cut);
+    
+    _menuCopyItem = ref new MenuFlyoutItem();
+    _menuCopyItem->Text = resourceLoader->GetString("Copy/Text");
+    if (supportsAccelText) _menuCopyItem->KeyboardAcceleratorTextOverride = "Ctrl+C";
+    if (supportsIcon) _menuCopyItem->Icon = ref new SymbolIcon(Symbol::Copy);
+    
+    _menuPasteItem = ref new MenuFlyoutItem();
+    _menuPasteItem->Text = resourceLoader->GetString("Paste/Text");
+    if (supportsAccelText) _menuPasteItem->KeyboardAcceleratorTextOverride = "Ctrl+V";
+    if (supportsIcon) _menuPasteItem->Icon = ref new SymbolIcon(Symbol::Paste);
+    
+    _menuSelectAllItem = ref new MenuFlyoutItem();
+    _menuSelectAllItem->Text = resourceLoader->GetString("SelectAll/Text");
+    if (supportsAccelText) _menuSelectAllItem->KeyboardAcceleratorTextOverride = "Ctrl+A";
+    if (supportsIcon) _menuSelectAllItem->Icon = ref new SymbolIcon(Symbol::SelectAll);
+    
+    _contextMenu->Items->Append(_menuCutItem);
+    _contextMenu->Items->Append(_menuCopyItem);
+    _contextMenu->Items->Append(_menuPasteItem);
+    _contextMenu->Items->Append(_menuSelectAllItem);
+    
+    _isContextMenuInitialized = true;
+}
+
+void TextBox::OnContextMenuOpening(Object^ sender, Object^ arguments)
+{
+    using namespace Windows::UI::Xaml::Controls;
+    if (_contextMenu == nullptr || _contextMenu->Items->Size < 4) return;
+    
+    bool hasSelection = _controller->HasSelection();
+    
+    if (_menuCutItem != nullptr) _menuCutItem->IsEnabled = hasSelection; // Cut
+    if (_menuCopyItem != nullptr) _menuCopyItem->IsEnabled = hasSelection; // Copy
+    if (_menuPasteItem != nullptr) _menuPasteItem->IsEnabled = true;         // Paste
+    if (_menuSelectAllItem != nullptr) _menuSelectAllItem->IsEnabled = true;         // Select All
+}
+
+void TextBox::OnMenuCutClick(Object^ sender, RoutedEventArgs^ arguments) { ExecuteCut(); }
+void TextBox::OnMenuCopyClick(Object^ sender, RoutedEventArgs^ arguments) { ExecuteCopy(); }
+void TextBox::OnMenuPasteClick(Object^ sender, RoutedEventArgs^ arguments) { ExecutePaste(); }
+void TextBox::OnMenuSelectAllClick(Object^ sender, RoutedEventArgs^ arguments) { ExecuteSelectAll(); }
+#pragma endregion

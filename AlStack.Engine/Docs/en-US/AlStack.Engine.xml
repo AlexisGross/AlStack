@@ -1,0 +1,267 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>AlStack.Engine</name>
+  </assembly>
+  <members>
+    <!-- Commands -->
+    <member name="T:AlStack.Engine.Commands.EditCommand">
+      <summary>Represents an atomic text editing operation that can be deterministically executed, undone, or redone within the editor's linear undo stack.</summary>
+    </member>
+
+    <!-- Document -->
+    <member name="T:AlStack.Engine.Document.EditorState">
+      <summary>Maintains the strictly deterministic logical state of the editor, encapsulating caret coordinates, bidirectional text selection bounds, and dependency-injected grapheme provider configurations.</summary>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.#ctor">
+      <summary>Initializes a new instance of the EditorState class, establishing a pristine default configuration with no active selections.</summary>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.SetGraphemeProvider(AlStack.Engine.Document.IGraphemeProvider)">
+      <summary>Injects a specialized grapheme provider responsible for determining valid character cluster boundaries for precise, Unicode-aware caret navigation.</summary>
+      <param name="provider">A pointer to the grapheme provider.</param>
+    </member>
+    <member name="F:AlStack.Engine.Document.EditorState.NoSelection">
+      <summary>A constant sentinel value representing the absence of an active text selection. Value: -1.</summary>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.GetCaretLine">
+      <summary>Gets the zero-based index of the line where the logical caret is currently positioned.</summary>
+      <returns>The logical caret's line index.</returns>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.GetCaretChar">
+      <summary>Gets the zero-based character index within the line where the logical caret is currently positioned.</summary>
+      <returns>The logical caret's character index.</returns>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.SetCaretPosition(System.Int32,System.Int32)">
+      <summary>Forcefully updates the absolute logical coordinates of the caret.</summary>
+      <param name="line">The target logical line index.</param>
+      <param name="character">The target character index.</param>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.MoveCaret(AlStack.Engine.Document.TextModel,System.Int32,System.Int32,System.Boolean)">
+      <summary>Translates the caret horizontally or vertically, strictly adhering to grapheme cluster boundaries and document constraints.</summary>
+      <param name="model">The underlying text model utilized for strict bounds validation.</param>
+      <param name="lineDelta">The number of lines to translate (positive for downward, negative for upward).</param>
+      <param name="charDelta">The number of characters/graphemes to translate (positive for rightward, negative for leftward).</param>
+      <param name="shiftPressed">If true, extends the active selection anchor to the newly calculated caret position.</param>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.MoveCaretWord(AlStack.Engine.Document.TextModel,System.Boolean,System.Boolean)">
+      <summary>Translates the caret dynamically to the next or previous semantic word boundary.</summary>
+      <param name="model">The underlying text model.</param>
+      <param name="movingRight">True to advance to the next word; false to retreat to the previous word.</param>
+      <param name="shiftPressed">If true, extends the active selection anchor.</param>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.MoveCaretToLineStart(AlStack.Engine.Document.TextModel,System.Boolean)">
+      <summary>Translates the caret immediately to the beginning of the currently active line.</summary>
+      <param name="model">The underlying text model.</param>
+      <param name="shiftPressed">If true, extends the active selection anchor.</param>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.MoveCaretToLineEnd(AlStack.Engine.Document.TextModel,System.Boolean)">
+      <summary>Translates the caret immediately to the end of the currently active line.</summary>
+      <param name="model">The underlying text model.</param>
+      <param name="shiftPressed">If true, extends the active selection anchor.</param>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.HasSelection">
+      <summary>Evaluates whether the editor currently maintains an active text selection spanning at least one character.</summary>
+      <returns>True if a valid selection exists; otherwise, false.</returns>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.GetNormalizedSelection(System.Int32@,System.Int32@,System.Int32@,System.Int32@)">
+      <summary>Retrieves the selection bounds mathematically normalized from start to end, agnostic of the bidirectional path the user took to create it.</summary>
+      <param name="outStartLine">The normalized starting line index of the selection.</param>
+      <param name="outStartChar">The normalized starting character index of the selection.</param>
+      <param name="outEndLine">The normalized ending line index of the selection.</param>
+      <param name="outEndChar">The normalized ending character index of the selection.</param>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.SelectAll(AlStack.Engine.Document.TextModel)">
+      <summary>Selects the absolute entirety of the text contained within the underlying model.</summary>
+      <param name="model">The text model to select.</param>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.ClearSelection">
+      <summary>Purges the current text selection, resetting the selection anchor points.</summary>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.SetSelectionStart(AlStack.Engine.Document.TextModel,System.Int32,System.Int32)">
+      <summary>Explicitly establishes the starting anchor coordinate for a new text selection.</summary>
+      <param name="model">The underlying text model.</param>
+      <param name="lineIndex">The logical line index of the selection start.</param>
+      <param name="characterIndex">The logical character index of the selection start.</param>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.SetSelectionEnd(AlStack.Engine.Document.TextModel,System.Int32,System.Int32)">
+      <summary>Explicitly establishes the ending coordinate for the active text selection.</summary>
+      <param name="model">The underlying text model.</param>
+      <param name="lineIndex">The logical line index of the selection end.</param>
+      <param name="characterIndex">The logical character index of the selection end.</param>
+    </member>
+
+    <member name="T:AlStack.Engine.Commands.LineOffsetIndexer">
+      <summary>Maintains a high-performance, strictly O(log N) cumulative length tree (Fenwick Tree / Binary Indexed Tree) to mathematically map between absolute contiguous text offsets and distinct logical line indices.</summary>
+    </member>
+    <member name="M:AlStack.Engine.Commands.LineOffsetIndexer.#ctor">
+      <summary>Initializes a new instance of the LineOffsetIndexer class.</summary>
+    </member>
+    <member name="M:AlStack.Engine.Commands.LineOffsetIndexer.Initialize(System.UInt64)">
+      <summary>Allocates and initializes the internal Fenwick tree array for the specified number of logical lines, pre-sizing memory for O(1) capacity reservations.</summary>
+      <param name="totalLineCount">The total number of logical lines in the document.</param>
+    </member>
+    <member name="M:AlStack.Engine.Commands.LineOffsetIndexer.AddLengthDelta(System.UInt64,System.Int64)">
+      <summary>Updates the cumulative length tree by cascading a character length delta upward through the tree hierarchy. Operates in strict O(log N) time.</summary>
+      <param name="targetLineIndex">The index of the line that underwent modification.</param>
+      <param name="characterDelta">The algebraic change in character length (positive for insertions, negative for deletions).</param>
+    </member>
+    <member name="M:AlStack.Engine.Commands.LineOffsetIndexer.GetAbsoluteOffset(System.UInt64)">
+      <summary>Computes the absolute character offset of the beginning of the specified logical line by querying the cumulative prefix sum. Operates in strict O(log N) time.</summary>
+      <param name="targetLineIndex">The target logical line index.</param>
+      <returns>The absolute character offset.</returns>
+    </member>
+    <member name="M:AlStack.Engine.Commands.LineOffsetIndexer.GetLineIndexFromOffset(System.Int64)">
+      <summary>Resolves the logical line index that encompasses the given absolute character offset, employing a binary search over the Fenwick tree space. Operates in strict O(log^2 N) time.</summary>
+      <param name="targetCharacterOffset">The absolute character offset to resolve.</param>
+      <returns>The corresponding logical line index.</returns>
+    </member>
+    <member name="M:AlStack.Engine.Commands.LineOffsetIndexer.RebuildFromLengths(std.vector{System.Int64}@,System.Int64)">
+      <summary>Executes a highly optimized, full-scale reconstruction of the internal Fenwick tree from an array of disparate line lengths. Operates in pure O(N) time complexity.</summary>
+      <param name="lineLengths">A vector encapsulating the unadjusted character length of each line.</param>
+      <param name="newlineCharacterLength">The uniform byte-length of the newline sequence (default is 2 for CRLF).</param>
+    </member>
+
+    <member name="T:AlStack.Engine.Document.TextModel">
+      <summary>Represents the core architectural text data structure, orchestrating the in-memory line buffer and providing deterministic, high-throughput text mutations.</summary>
+    </member>
+    <member name="M:AlStack.Engine.Document.TextModel.#ctor">
+      <summary>Initializes a new, empty instance of the TextModel class.</summary>
+    </member>
+    <member name="M:AlStack.Engine.Document.TextModel.GetLine(System.UInt64)">
+      <summary>Retrieves a highly optimized, read-only wide string reference to the content of a specific logical line.</summary>
+      <param name="index">The strictly zero-based logical index of the line.</param>
+      <returns>A wide string reference containing the raw string data.</returns>
+    </member>
+    <member name="M:AlStack.Engine.Document.TextModel.GetLineCount">
+      <summary>Retrieves the total number of distinct logical lines currently maintained in the document buffer.</summary>
+      <returns>The total number of logical lines.</returns>
+    </member>
+    <member name="M:AlStack.Engine.Document.TextModel.InsertText(System.Int32,System.Int32,std.wstring_view,System.Int32@,System.Int32@)">
+      <summary>Deterministically injects a string payload at a specific logical coordinate, seamlessly dynamically expanding or bisecting lines across multiple visual rows if necessary.</summary>
+      <param name="line">The starting logical line index.</param>
+      <param name="character">The starting character index within the line.</param>
+      <param name="newText">The text view payload to inject.</param>
+      <param name="outEndLine">Outputs the terminal line index where the insertion structurally concluded.</param>
+      <param name="outEndChar">Outputs the terminal character index where the insertion structurally concluded.</param>
+    </member>
+    <member name="M:AlStack.Engine.Document.TextModel.DeleteText(System.Int32,System.Int32,System.Int32,System.Int32)">
+      <summary>Surgically excises text between two distinct coordinates in the document, collapsing multi-line gaps into contiguous blocks.</summary>
+      <param name="startLine">The starting logical line index.</param>
+      <param name="startChar">The starting character index.</param>
+      <param name="endLine">The ending logical line index.</param>
+      <param name="endChar">The ending character index.</param>
+    </member>
+
+    <!-- TextAnalysis -->
+    <member name="T:AlStack.Engine.TextAnalysis.CharacterCategory">
+      <summary>Enumerates the fundamental lexical category of a Unicode character, utilized primarily for algorithmic word boundary detection and caret snapping.</summary>
+    </member>
+    <member name="F:AlStack.Engine.TextAnalysis.CharacterCategory.Alphanumeric">
+      <summary>Lexical letters, decimal digits, and other standard word-forming characters.</summary>
+    </member>
+    <member name="F:AlStack.Engine.TextAnalysis.CharacterCategory.Whitespace">
+      <summary>Lexical spaces, tabs, and other structural whitespace characters.</summary>
+    </member>
+    <member name="F:AlStack.Engine.TextAnalysis.CharacterCategory.Punctuation">
+      <summary>Lexical punctuation marks, mathematical symbols, and structural operators.</summary>
+    </member>
+    <member name="F:AlStack.Engine.TextAnalysis.CharacterCategory.Other">
+      <summary>Characters that inherently do not map to other standard lexical categories (e.g., control characters).</summary>
+    </member>
+
+    <member name="T:AlStack.Engine.Document.IGraphemeProvider">
+      <summary>Defines the strict architectural contract for concrete classes capable of algorithmically isolating valid grapheme cluster boundaries within a raw Unicode string.</summary>
+    </member>
+    <member name="M:AlStack.Engine.Document.IGraphemeProvider.GetGraphemeBoundaries(std.wstring_view,std.vector{System.UInt64}@)">
+      <summary>Analyzes a text payload and populates a vector with precise grapheme boundaries, representing the mathematically sound indices where a caret can be safely rendered without fracturing surrogate pairs.</summary>
+      <param name="text">The source Unicode text view to analyze.</param>
+      <param name="outBoundaries">The vector to structurally populate with valid grapheme boundary indices. Must strictly include 0 and the absolute text length.</param>
+    </member>
+
+    <member name="T:AlStack.Engine.TextAnalysis.UnicodeAnalyzer">
+      <summary>Provides a comprehensive suite of highly optimized, static utility methods for parsing UTF-16 surrogate pairs, isolating complex OS-level scripts, resolving emojis, and deterministically identifying grapheme boundaries.</summary>
+    </member>
+    <member name="F:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.HighSurrogateStart">
+      <summary>The structural baseline of the UTF-16 high surrogate range (0xD800).</summary>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.IsHighSurrogate(System.Char)">
+      <summary>Algorithmically determines whether a 16-bit character structurally qualifies as a UTF-16 high surrogate.</summary>
+      <param name="character">The character to evaluate.</param>
+      <returns>True if the character is a high surrogate; otherwise, false.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.IsLowSurrogate(System.Char)">
+      <summary>Algorithmically determines whether a 16-bit character structurally qualifies as a UTF-16 low surrogate.</summary>
+      <param name="character">The character to evaluate.</param>
+      <returns>True if the character is a low surrogate; otherwise, false.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.IsZeroWidthJoiner(System.Char)">
+      <summary>Algorithmically determines whether a character is the precise Zero Width Joiner (ZWJ) control character.</summary>
+      <param name="character">The character to evaluate.</param>
+      <returns>True if the character is a ZWJ; otherwise, false.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.IsVariationSelector(System.Char)">
+      <summary>Algorithmically determines whether a character intrinsically falls within the Unicode variation selector range.</summary>
+      <param name="character">The character to evaluate.</param>
+      <returns>True if the character is a variation selector; otherwise, false.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.IsEmojiModifier(System.Char,System.Char)">
+      <summary>Evaluates whether a surrogate pair mathematically represents an emoji modifier (e.g., Fitzpatrick skin tones).</summary>
+      <param name="highSurrogate">The high surrogate character.</param>
+      <param name="lowSurrogate">The low surrogate character.</param>
+      <returns>True if the pair is an emoji modifier; otherwise, false.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.IsRegionalIndicator(System.Char,System.Char)">
+      <summary>Evaluates whether a surrogate pair mathematically represents a regional indicator (utilized for concatenating country flags).</summary>
+      <param name="highSurrogate">The high surrogate character.</param>
+      <param name="lowSurrogate">The low surrogate character.</param>
+      <returns>True if the pair is a regional indicator; otherwise, false.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.IsComplexScript(std.wstring_view)">
+      <summary>Scans a text payload to determine if it contains characters from complex scripts (e.g., Arabic, Indic, Hebrew) that absolutely mandate OS-level typographic shaping (DirectWrite).</summary>
+      <param name="text">The text to analyze.</param>
+      <returns>True if complex scripts are physically present; otherwise, false.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.IsValidGraphemeBoundary(std.wstring_view,System.UInt64)">
+      <summary>Deterministically checks whether a specific character index safely aligns with a valid grapheme cluster boundary.</summary>
+      <param name="text">The source Unicode text.</param>
+      <param name="index">The character index to validate.</param>
+      <returns>True if the index is a valid boundary; otherwise, false.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.SnapToValidGraphemeBoundary(std.wstring_view,System.UInt64)">
+      <summary>Mathematically adjusts an arbitrary index to the nearest structurally valid grapheme boundary to proactively prevent the catastrophic splitting of surrogate pairs or compound emojis.</summary>
+      <param name="text">The source Unicode text.</param>
+      <param name="index">The target index.</param>
+      <returns>The nearest valid grapheme boundary index.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.GetPreviousGraphemeBoundary(std.wstring_view,System.UInt64)">
+      <summary>Computes the structural index of the grapheme cluster boundary located immediately preceding the given offset.</summary>
+      <param name="text">The source Unicode text.</param>
+      <param name="currentIndex">The current index offset.</param>
+      <returns>The previous grapheme boundary index.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.GetNextGraphemeBoundary(std.wstring_view,System.UInt64)">
+      <summary>Computes the structural index of the grapheme cluster boundary located immediately following the given offset.</summary>
+      <param name="text">The source Unicode text.</param>
+      <param name="currentIndex">The current index offset.</param>
+      <returns>The next grapheme boundary index.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.GetCharacterClass(System.Char)">
+      <summary>Categorizes a specific character into a fundamental lexical text class (e.g., Alphanumeric, Whitespace, Punctuation).</summary>
+      <param name="character">The character to structurally analyze.</param>
+      <returns>The mapped CharacterCategory of the character.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.GetNextWordBoundary(std.wstring_view,System.UInt64)">
+      <summary>Algorithmic scanner that locates the index of the next semantic word boundary, enabling rapid navigation (e.g., Ctrl+Right Arrow).</summary>
+      <param name="text">The source Unicode text.</param>
+      <param name="currentIndex">The current index offset.</param>
+      <returns>The index of the next structural word boundary.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.GetPreviousWordBoundary(std.wstring_view,System.UInt64)">
+      <summary>Algorithmic scanner that locates the index of the previous semantic word boundary, enabling rapid navigation (e.g., Ctrl+Left Arrow).</summary>
+      <param name="text">The source Unicode text.</param>
+      <param name="currentIndex">The current index offset.</param>
+      <returns>The index of the previous structural word boundary.</returns>
+    </member>
+
+  </members>
+</doc>

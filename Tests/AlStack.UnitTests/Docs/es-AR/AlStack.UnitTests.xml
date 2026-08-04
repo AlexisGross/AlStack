@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>AlStack.UnitTests</name>
+  </assembly>
+  <members>
+    <!-- Utilidades -->
+    <member name="T:AlStack.UnitTests.Utilities.AsyncState">
+      <summary>Encapsula el estado y la información de las excepciones para las operaciones de prueba asíncronas ejecutadas en el hilo de la interfaz de usuario.</summary>
+    </member>
+    <member name="F:AlStack.UnitTests.Utilities.AsyncState.dispatchException">
+      <summary>Almacena cualquier Platform::Exception arrojada durante el despacho asíncrono.</summary>
+    </member>
+    <member name="F:AlStack.UnitTests.Utilities.AsyncState.cppException">
+      <summary>Almacena el mensaje de cualquier excepción estándar de C++ (std::exception) arrojada durante el despacho asíncrono.</summary>
+    </member>
+
+    <!-- Métodos (Nota: las funciones estándar de C++ fuera de una clase normalmente no se documentan en XML de .NET de manera que Visual Studio C# IntelliSense las vea fácilmente, pero seguimos la estructura) -->
+    <member name="M:AlStack.UnitTests.Utilities.GetLoc(System.Char*)">
+      <summary>Resuelve cadenas localizadas utilizando una memoria caché COM local de subprocesos (thread-local) para evitar bloqueos mutuos (deadlocks) de MRT y violaciones COM entre apartamentos.</summary>
+      <param name="resourceKey">La clave del recurso a buscar.</param>
+      <returns>La cadena localizada.</returns>
+    </member>
+
+    <member name="M:AlStack.UnitTests.Utilities.RunOnUIThread(std.function{System.Void()})">
+      <summary>Orquesta la ejecución de tareas síncronas en el CoreDispatcher de XAML, implementando blindaje de hardware y temporizadores de vigilancia para prevenir bloqueos mutuos.</summary>
+      <param name="testCode">La función o expresión lambda que contiene el código de prueba a ejecutar en el hilo de la interfaz de usuario.</param>
+    </member>
+
+    <member name="M:AlStack.UnitTests.Utilities.AssertLatencyWithRetry(System.Int32,System.Int64,std.function{System.Int64()},System.Char*)">
+      <summary>Omite los retrasos erráticos del planificador de la máquina virtual reevaluando las mediciones de tiempo ligadas al hardware hasta un límite de reintentos designado.</summary>
+      <param name="maxRetries">El número máximo de veces que se reintentará la acción si la latencia supera el máximo permitido.</param>
+      <param name="maxAllowedMs">La latencia máxima permitida en milisegundos.</param>
+      <param name="testAction">La acción a realizar y medir.</param>
+      <param name="errorLocKey">La clave de localización para el mensaje de error si fallan todos los reintentos.</param>
+    </member>
+  </members>
+</doc>

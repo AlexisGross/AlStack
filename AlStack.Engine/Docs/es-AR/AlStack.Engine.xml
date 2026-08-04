@@ -1,0 +1,267 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>AlStack.Engine</name>
+  </assembly>
+  <members>
+    <!-- Commands -->
+    <member name="T:AlStack.Engine.Commands.EditCommand">
+      <summary>Representa una operación de edición de texto atómica que puede ser ejecutada, deshecha o rehecha de forma determinista dentro de la pila de deshacer lineal del editor.</summary>
+    </member>
+
+    <!-- Document -->
+    <member name="T:AlStack.Engine.Document.EditorState">
+      <summary>Mantiene el estado lógico estrictamente determinista del editor, encapsulando las coordenadas del cursor, los límites bidireccionales de la selección de texto y las configuraciones inyectadas del proveedor de grafemas.</summary>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.#ctor">
+      <summary>Inicializa una nueva instancia de la clase EditorState, estableciendo una configuración predeterminada inmaculada sin selecciones activas.</summary>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.SetGraphemeProvider(AlStack.Engine.Document.IGraphemeProvider)">
+      <summary>Inyecta un proveedor especializado de grafemas responsable de determinar los límites de clústeres de caracteres válidos para una navegación precisa del cursor con compatibilidad total con Unicode.</summary>
+      <param name="provider">Un puntero al proveedor de grafemas.</param>
+    </member>
+    <member name="F:AlStack.Engine.Document.EditorState.NoSelection">
+      <summary>Un valor centinela constante que representa la ausencia de una selección de texto activa. Valor: -1.</summary>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.GetCaretLine">
+      <summary>Obtiene el índice de base cero de la línea donde el cursor lógico está posicionado actualmente.</summary>
+      <returns>El índice de la línea del cursor lógico.</returns>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.GetCaretChar">
+      <summary>Obtiene el índice de carácter de base cero dentro de la línea donde el cursor lógico está posicionado actualmente.</summary>
+      <returns>El índice de carácter del cursor lógico.</returns>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.SetCaretPosition(System.Int32,System.Int32)">
+      <summary>Actualiza de forma forzada las coordenadas lógicas absolutas del cursor.</summary>
+      <param name="line">El índice de la línea lógica de destino.</param>
+      <param name="character">El índice de carácter de destino.</param>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.MoveCaret(AlStack.Engine.Document.TextModel,System.Int32,System.Int32,System.Boolean)">
+      <summary>Traslada el cursor horizontal o verticalmente, adhiriéndose estrictamente a los límites de los clústeres de grafemas y las restricciones del documento.</summary>
+      <param name="model">El modelo de texto subyacente utilizado para la validación estricta de límites.</param>
+      <param name="lineDelta">El número de líneas a trasladar (positivo para descender, negativo para ascender).</param>
+      <param name="charDelta">El número de caracteres/grafemas a trasladar (positivo hacia la derecha, negativo hacia la izquierda).</param>
+      <param name="shiftPressed">Si es verdadero, extiende el ancla de la selección activa a la nueva posición calculada del cursor.</param>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.MoveCaretWord(AlStack.Engine.Document.TextModel,System.Boolean,System.Boolean)">
+      <summary>Traslada el cursor dinámicamente al límite de la palabra semántica siguiente o anterior.</summary>
+      <param name="model">El modelo de texto subyacente.</param>
+      <param name="movingRight">Verdadero para avanzar a la palabra siguiente; falso para retroceder a la palabra anterior.</param>
+      <param name="shiftPressed">Si es verdadero, extiende el ancla de la selección activa.</param>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.MoveCaretToLineStart(AlStack.Engine.Document.TextModel,System.Boolean)">
+      <summary>Traslada el cursor inmediatamente al principio de la línea actualmente activa.</summary>
+      <param name="model">El modelo de texto subyacente.</param>
+      <param name="shiftPressed">Si es verdadero, extiende el ancla de la selección activa.</param>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.MoveCaretToLineEnd(AlStack.Engine.Document.TextModel,System.Boolean)">
+      <summary>Traslada el cursor inmediatamente al final de la línea actualmente activa.</summary>
+      <param name="model">El modelo de texto subyacente.</param>
+      <param name="shiftPressed">Si es verdadero, extiende el ancla de la selección activa.</param>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.HasSelection">
+      <summary>Evalúa si el editor mantiene actualmente una selección de texto activa que abarque al menos un carácter.</summary>
+      <returns>Verdadero si existe una selección válida; de lo contrario, falso.</returns>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.GetNormalizedSelection(System.Int32@,System.Int32@,System.Int32@,System.Int32@)">
+      <summary>Recupera los límites de la selección normalizados matemáticamente desde el inicio hasta el fin, independientemente de la ruta bidireccional que haya tomado el usuario para crearla.</summary>
+      <param name="outStartLine">El índice de la línea inicial normalizada de la selección.</param>
+      <param name="outStartChar">El índice de carácter inicial normalizado de la selección.</param>
+      <param name="outEndLine">El índice de la línea final normalizada de la selección.</param>
+      <param name="outEndChar">El índice de carácter final normalizado de la selección.</param>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.SelectAll(AlStack.Engine.Document.TextModel)">
+      <summary>Selecciona la totalidad absoluta del texto contenido dentro del modelo subyacente.</summary>
+      <param name="model">El modelo de texto a seleccionar.</param>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.ClearSelection">
+      <summary>Purga la selección de texto actual, restableciendo los puntos de anclaje de la selección.</summary>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.SetSelectionStart(AlStack.Engine.Document.TextModel,System.Int32,System.Int32)">
+      <summary>Establece explícitamente la coordenada de anclaje inicial para una nueva selección de texto.</summary>
+      <param name="model">El modelo de texto subyacente.</param>
+      <param name="lineIndex">El índice de línea lógica del inicio de la selección.</param>
+      <param name="characterIndex">El índice de carácter lógico del inicio de la selección.</param>
+    </member>
+    <member name="M:AlStack.Engine.Document.EditorState.SetSelectionEnd(AlStack.Engine.Document.TextModel,System.Int32,System.Int32)">
+      <summary>Establece explícitamente la coordenada final para la selección de texto activa.</summary>
+      <param name="model">El modelo de texto subyacente.</param>
+      <param name="lineIndex">El índice de línea lógica del final de la selección.</param>
+      <param name="characterIndex">El índice de carácter lógico del final de la selección.</param>
+    </member>
+
+    <member name="T:AlStack.Engine.Commands.LineOffsetIndexer">
+      <summary>Mantiene un árbol de longitud acumulativa de alto rendimiento estrictamente en O(log N) (Fenwick Tree / Binary Indexed Tree) para mapear matemáticamente entre desplazamientos de texto absolutos contiguos e índices de líneas lógicas distintos.</summary>
+    </member>
+    <member name="M:AlStack.Engine.Commands.LineOffsetIndexer.#ctor">
+      <summary>Inicializa una nueva instancia de la clase LineOffsetIndexer.</summary>
+    </member>
+    <member name="M:AlStack.Engine.Commands.LineOffsetIndexer.Initialize(System.UInt64)">
+      <summary>Asigna e inicializa el arreglo interno del árbol de Fenwick para el número especificado de líneas lógicas, pre-dimensionando la memoria para reservas de capacidad O(1).</summary>
+      <param name="totalLineCount">El número total de líneas lógicas en el documento.</param>
+    </member>
+    <member name="M:AlStack.Engine.Commands.LineOffsetIndexer.AddLengthDelta(System.UInt64,System.Int64)">
+      <summary>Actualiza el árbol de longitud acumulativa al propagar en cascada una diferencia de longitud de caracteres hacia arriba en la jerarquía del árbol. Opera en tiempo estricto O(log N).</summary>
+      <param name="targetLineIndex">El índice de la línea que ha sufrido una modificación.</param>
+      <param name="characterDelta">El cambio algebraico en la longitud de caracteres (positivo para inserciones, negativo para eliminaciones).</param>
+    </member>
+    <member name="M:AlStack.Engine.Commands.LineOffsetIndexer.GetAbsoluteOffset(System.UInt64)">
+      <summary>Calcula el desplazamiento absoluto de caracteres del inicio de la línea lógica especificada consultando la suma de prefijos acumulativa. Opera en tiempo estricto O(log N).</summary>
+      <param name="targetLineIndex">El índice lógico de línea de destino.</param>
+      <returns>El desplazamiento de carácter absoluto.</returns>
+    </member>
+    <member name="M:AlStack.Engine.Commands.LineOffsetIndexer.GetLineIndexFromOffset(System.Int64)">
+      <summary>Resuelve el índice de línea lógica que engloba el desplazamiento de carácter absoluto proporcionado, empleando una búsqueda binaria a lo largo del espacio del árbol de Fenwick. Opera en tiempo estricto O(log^2 N).</summary>
+      <param name="targetCharacterOffset">El desplazamiento de carácter absoluto a resolver.</param>
+      <returns>El índice de línea lógica correspondiente.</returns>
+    </member>
+    <member name="M:AlStack.Engine.Commands.LineOffsetIndexer.RebuildFromLengths(std.vector{System.Int64}@,System.Int64)">
+      <summary>Ejecuta una reconstrucción a gran escala altamente optimizada del árbol de Fenwick interno a partir de un arreglo de longitudes de líneas dispares. Opera en complejidad de tiempo pura O(N).</summary>
+      <param name="lineLengths">Un vector que encapsula la longitud en caracteres sin ajustar de cada línea.</param>
+      <param name="newlineCharacterLength">La longitud en bytes uniforme de la secuencia de nueva línea (por defecto es 2 para CRLF).</param>
+    </member>
+
+    <member name="T:AlStack.Engine.Document.TextModel">
+      <summary>Representa la estructura de datos arquitectónica principal del texto, orquestando el búfer de líneas en memoria y proporcionando mutaciones de texto deterministas y de alto rendimiento.</summary>
+    </member>
+    <member name="M:AlStack.Engine.Document.TextModel.#ctor">
+      <summary>Inicializa una nueva instancia vacía de la clase TextModel.</summary>
+    </member>
+    <member name="M:AlStack.Engine.Document.TextModel.GetLine(System.UInt64)">
+      <summary>Recupera una referencia a una cadena ancha (wide string) altamente optimizada de solo lectura con el contenido de una línea lógica específica.</summary>
+      <param name="index">El índice lógico estrictamente de base cero de la línea.</param>
+      <returns>Una referencia de cadena ancha (wide string) que contiene los datos en bruto.</returns>
+    </member>
+    <member name="M:AlStack.Engine.Document.TextModel.GetLineCount">
+      <summary>Recupera el número total de líneas lógicas distintas mantenidas actualmente en el búfer del documento.</summary>
+      <returns>El número total de líneas lógicas.</returns>
+    </member>
+    <member name="M:AlStack.Engine.Document.TextModel.InsertText(System.Int32,System.Int32,std.wstring_view,System.Int32@,System.Int32@)">
+      <summary>Inyecta de forma determinista una carga útil de cadena en una coordenada lógica específica, expandiendo dinámicamente de forma fluida o dividiendo las líneas a través de múltiples filas visuales si es necesario.</summary>
+      <param name="line">El índice lógico de línea de inicio.</param>
+      <param name="character">El índice de carácter de inicio dentro de la línea.</param>
+      <param name="newText">La vista de texto (text view) de la carga útil a inyectar.</param>
+      <param name="outEndLine">Genera el índice de línea terminal donde estructuralmente concluyó la inserción.</param>
+      <param name="outEndChar">Genera el índice de carácter terminal donde estructuralmente concluyó la inserción.</param>
+    </member>
+    <member name="M:AlStack.Engine.Document.TextModel.DeleteText(System.Int32,System.Int32,System.Int32,System.Int32)">
+      <summary>Corta quirúrgicamente el texto entre dos coordenadas distintas en el documento, colapsando espacios de varias líneas en bloques contiguos.</summary>
+      <param name="startLine">El índice de línea lógica inicial.</param>
+      <param name="startChar">El índice de carácter inicial.</param>
+      <param name="endLine">El índice de línea lógica final.</param>
+      <param name="endChar">El índice de carácter final.</param>
+    </member>
+
+    <!-- TextAnalysis -->
+    <member name="T:AlStack.Engine.TextAnalysis.CharacterCategory">
+      <summary>Enumera la categoría léxica fundamental de un carácter Unicode, utilizada principalmente para la detección algorítmica de los límites de las palabras y el anclaje del cursor.</summary>
+    </member>
+    <member name="F:AlStack.Engine.TextAnalysis.CharacterCategory.Alphanumeric">
+      <summary>Letras léxicas, dígitos decimales y otros caracteres formadores de palabras estándar.</summary>
+    </member>
+    <member name="F:AlStack.Engine.TextAnalysis.CharacterCategory.Whitespace">
+      <summary>Espacios léxicos, tabulaciones y otros caracteres estructurales de espacio en blanco.</summary>
+    </member>
+    <member name="F:AlStack.Engine.TextAnalysis.CharacterCategory.Punctuation">
+      <summary>Signos de puntuación léxicos, símbolos matemáticos y operadores estructurales.</summary>
+    </member>
+    <member name="F:AlStack.Engine.TextAnalysis.CharacterCategory.Other">
+      <summary>Caracteres que inherentemente no se mapean a otras categorías léxicas estándar (p. ej., caracteres de control).</summary>
+    </member>
+
+    <member name="T:AlStack.Engine.Document.IGraphemeProvider">
+      <summary>Define el contrato arquitectónico estricto para clases concretas capaces de aislar algorítmicamente límites válidos de clústeres de grafemas dentro de una cadena Unicode en bruto.</summary>
+    </member>
+    <member name="M:AlStack.Engine.Document.IGraphemeProvider.GetGraphemeBoundaries(std.wstring_view,std.vector{System.UInt64}@)">
+      <summary>Analiza una carga útil de texto y puebla un vector con límites precisos de grafemas, representando los índices matemáticamente seguros donde un cursor puede ser renderizado sin fracturar los pares sustitutos.</summary>
+      <param name="text">La vista de texto Unicode fuente para analizar.</param>
+      <param name="outBoundaries">El vector para poblar estructuralmente con los índices límite de los grafemas válidos. Debe incluir estrictamente el 0 y la longitud absoluta del texto.</param>
+    </member>
+
+    <member name="T:AlStack.Engine.TextAnalysis.UnicodeAnalyzer">
+      <summary>Proporciona un conjunto exhaustivo de métodos utilitarios estáticos, altamente optimizados, para analizar pares sustitutos (surrogate pairs) UTF-16, aislando secuencias de comandos complejas del sistema operativo (scripts complejos), resolviendo emojis e identificando determinísticamente los límites de los grafemas.</summary>
+    </member>
+    <member name="F:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.HighSurrogateStart">
+      <summary>La base estructural del rango de sustitutos altos UTF-16 (0xD800).</summary>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.IsHighSurrogate(System.Char)">
+      <summary>Determina algorítmicamente si un carácter de 16 bits califica estructuralmente como un sustituto alto UTF-16.</summary>
+      <param name="character">El carácter a evaluar.</param>
+      <returns>Verdadero si el carácter es un sustituto alto; de lo contrario, falso.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.IsLowSurrogate(System.Char)">
+      <summary>Determina algorítmicamente si un carácter de 16 bits califica estructuralmente como un sustituto bajo UTF-16.</summary>
+      <param name="character">El carácter a evaluar.</param>
+      <returns>Verdadero si el carácter es un sustituto bajo; de lo contrario, falso.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.IsZeroWidthJoiner(System.Char)">
+      <summary>Determina algorítmicamente si un carácter es el carácter de control exacto "Zero Width Joiner" (ZWJ).</summary>
+      <param name="character">El carácter a evaluar.</param>
+      <returns>Verdadero si el carácter es un ZWJ; de lo contrario, falso.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.IsVariationSelector(System.Char)">
+      <summary>Determina algorítmicamente si un carácter entra intrínsecamente en el rango de los selectores de variación Unicode.</summary>
+      <param name="character">El carácter a evaluar.</param>
+      <returns>Verdadero si el carácter es un selector de variación; de lo contrario, falso.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.IsEmojiModifier(System.Char,System.Char)">
+      <summary>Evalúa si un par sustituto representa matemáticamente un modificador de emoji (p. ej., los tonos de piel Fitzpatrick).</summary>
+      <param name="highSurrogate">El carácter sustituto alto.</param>
+      <param name="lowSurrogate">El carácter sustituto bajo.</param>
+      <returns>Verdadero si el par es un modificador de emoji; de lo contrario, falso.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.IsRegionalIndicator(System.Char,System.Char)">
+      <summary>Evalúa si un par sustituto representa matemáticamente un indicador regional (usado para concatenar banderas de países).</summary>
+      <param name="highSurrogate">El carácter sustituto alto.</param>
+      <param name="lowSurrogate">El carácter sustituto bajo.</param>
+      <returns>Verdadero si el par es un indicador regional; de lo contrario, falso.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.IsComplexScript(std.wstring_view)">
+      <summary>Escanea una carga útil de texto para determinar si contiene caracteres de secuencias de comandos complejas (p. ej., árabe, índico, hebreo) que exigen un moldeado tipográfico a nivel del sistema operativo (DirectWrite).</summary>
+      <param name="text">El texto a analizar.</param>
+      <returns>Verdadero si secuencias complejas están físicamente presentes; de lo contrario, falso.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.IsValidGraphemeBoundary(std.wstring_view,System.UInt64)">
+      <summary>Verifica de forma determinista si el índice de un carácter específico se alinea de manera segura con el límite de un clúster de grafemas válido.</summary>
+      <param name="text">El texto Unicode de origen.</param>
+      <param name="index">El índice del carácter a validar.</param>
+      <returns>Verdadero si el índice es un límite válido; de lo contrario, falso.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.SnapToValidGraphemeBoundary(std.wstring_view,System.UInt64)">
+      <summary>Ajusta matemáticamente un índice arbitrario al límite de grafema válido estructuralmente más cercano para prevenir activamente la fractura catastrófica de pares sustitutos o emojis compuestos.</summary>
+      <param name="text">El texto Unicode de origen.</param>
+      <param name="index">El índice de destino.</param>
+      <returns>El índice del límite de grafema válido más cercano.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.GetPreviousGraphemeBoundary(std.wstring_view,System.UInt64)">
+      <summary>Calcula el índice estructural del límite del clúster de grafemas localizado inmediatamente antes del desplazamiento proporcionado.</summary>
+      <param name="text">El texto Unicode de origen.</param>
+      <param name="currentIndex">El índice de desplazamiento actual.</param>
+      <returns>El índice del límite del grafema anterior.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.GetNextGraphemeBoundary(std.wstring_view,System.UInt64)">
+      <summary>Calcula el índice estructural del límite del clúster de grafemas localizado inmediatamente después del desplazamiento proporcionado.</summary>
+      <param name="text">El texto Unicode de origen.</param>
+      <param name="currentIndex">El índice de desplazamiento actual.</param>
+      <returns>El índice del límite del grafema siguiente.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.GetCharacterClass(System.Char)">
+      <summary>Categoriza un carácter específico en una clase textual léxica fundamental (p. ej., Alfanumérico, Espacio en Blanco, Puntuación).</summary>
+      <param name="character">El carácter para analizar estructuralmente.</param>
+      <returns>La CharacterCategory mapeada del carácter.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.GetNextWordBoundary(std.wstring_view,System.UInt64)">
+      <summary>Escáner algorítmico que localiza el índice del próximo límite de la palabra semántica, posibilitando una navegación rápida (p. ej., Ctrl+Flecha Derecha).</summary>
+      <param name="text">El texto Unicode de origen.</param>
+      <param name="currentIndex">El índice de desplazamiento actual.</param>
+      <returns>El índice del próximo límite de palabra estructural.</returns>
+    </member>
+    <member name="M:AlStack.Engine.TextAnalysis.UnicodeAnalyzer.GetPreviousWordBoundary(std.wstring_view,System.UInt64)">
+      <summary>Escáner algorítmico que localiza el índice del límite de la palabra semántica anterior, posibilitando una navegación rápida (p. ej., Ctrl+Flecha Izquierda).</summary>
+      <param name="text">El texto Unicode de origen.</param>
+      <param name="currentIndex">El índice de desplazamiento actual.</param>
+      <returns>El índice del límite de palabra estructural anterior.</returns>
+    </member>
+
+  </members>
+</doc>

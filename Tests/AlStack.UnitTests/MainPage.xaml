@@ -7,7 +7,8 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
-    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+    Loaded="Page_Loaded">
 
     <Grid>
         <Grid.ColumnDefinitions>
@@ -15,7 +16,21 @@
             <ColumnDefinition/>
         </Grid.ColumnDefinitions>
 
-        <TextBox Grid.Column="0" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" AcceptsReturn="True"/>
-        <alstack:TextBox Grid.Column="1" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <alstack:TextBox Grid.Column="1"
+                         x:Name="CustomTextBox"
+                         x:Uid="CustomTextBox"
+                         Margin="10,0,10,0"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center"
+                         AcceptsReturn="True"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+        <TextBox Grid.Column="0"
+                 x:Name="NativeTextBox"
+                 x:Uid="NativeTextBox"
+                 Margin="10,0,10,0"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Center"
+                 AcceptsReturn="True"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto"/>
     </Grid>
 </Page>

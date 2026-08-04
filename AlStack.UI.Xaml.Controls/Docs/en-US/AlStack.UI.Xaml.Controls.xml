@@ -1,0 +1,306 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>AlStack.UI.Xaml.Controls</name>
+  </assembly>
+  <members>
+    <!-- Events -->
+    <member name="T:AlStack.UI.Xaml.Controls.Events.TextBoxTextChangingEventArgs">
+      <summary>Provides strictly immutable data payloads for pre-mutation text-changing lifecycle events across AlStack high-performance controls. Engineered as an ABI-compliant, detached replacement for the native UWP TextBoxTextChangingEventArgs.</summary>
+    </member>
+    <member name="P:AlStack.UI.Xaml.Controls.Events.TextBoxTextChangingEventArgs.IsContentChanging">
+      <summary>Gets a deterministic boolean indicating whether the internal text model is actively undergoing a physical content mutation.</summary>
+    </member>
+
+    <member name="T:AlStack.UI.Xaml.Controls.Events.TextChangedEventArgs">
+      <summary>Provides routed event payload data for post-mutation text synchronization events across the control framework. Inherits directly from Windows::UI::Xaml::RoutedEventArgs to guarantee native XAML visual tree event bubbling.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Events.TextChangedEventArgs.#ctor">
+      <summary>Initializes a new instance of the TextChangedEventArgs class, preparing it for dispatch through the XAML event router.</summary>
+    </member>
+
+    <member name="T:AlStack.UI.Xaml.Controls.Events.TextChangedEventHandler">
+      <summary>Defines the contract for the method that processes the TextChanged routed event across all AlStack text controls. Utilizes an untyped Platform::Object^ sender to guarantee seamless interface reusability across TextBox, TextBlock, CodeEditBox, and future virtualized controls.</summary>
+      <param name="sender">The control instance where the event handler is attached.</param>
+      <param name="e">The routed event data payload.</param>
+    </member>
+
+    <member name="T:AlStack.UI.Xaml.Controls.TextBoxTextChangingEventHandler">
+      <summary>Represents the method that will deterministically handle the TextChanging event specifically for the TextBox control.</summary>
+      <param name="sender">The TextBox instance where the event handler is attached.</param>
+      <param name="e">The strictly immutable event payload encapsulating the lifecycle mutation state.</param>
+    </member>
+
+    <!-- Primitives -->
+    <member name="T:AlStack.UI.Xaml.Controls.Primitives.ITextEditorActions">
+      <summary>Defines the strict behavioral contract for clipboard and text selection commands required by custom text editors. Implementing this interface guarantees a deterministic and uniform API surface for fundamental copy-paste and selection operations across the framework.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.ITextEditorActions.ExecuteCut">
+      <summary>Excises the currently selected text from the document buffer and transfers it to the operating system clipboard. If no text is selected, the operation safely acts as a no-op.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.ITextEditorActions.ExecuteCopy">
+      <summary>Duplicates the currently selected text to the operating system clipboard without altering the document buffer.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.ITextEditorActions.ExecutePaste">
+      <summary>Retrieves text from the operating system clipboard and injects it at the active caret position. If text is currently selected, it is surgically replaced by the pasted payload.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.ITextEditorActions.ExecuteSelectAll">
+      <summary>Selects the absolute entirety of the text contained within the editor buffer.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.ITextEditorActions.HasSelection">
+      <summary>Determines whether the control currently maintains an active text selection spanning at least one character.</summary>
+      <returns>True if a valid selection exists; otherwise, false.</returns>
+    </member>
+
+    <member name="T:AlStack.UI.Xaml.Controls.Primitives.ITsfTextProvider">
+      <summary>Defines the strict architectural contract required to bridge a custom text control with the Windows Text Services Framework (TSF). Enables operating-system-level services, including software keyboards, Input Method Editors (IMEs), and dictation engines, to query and mutate the logical document buffer.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.ITsfTextProvider.GetTextRange(System.Int32,System.Int32)">
+      <summary>Retrieves a strictly bounded slice of text from the underlying document buffer as requested by the TSF infrastructure.</summary>
+      <param name="startOffset">The absolute starting character offset.</param>
+      <param name="length">The strict number of characters to retrieve.</param>
+      <returns>The precisely bounded text slice.</returns>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.ITsfTextProvider.GetSelectionRange(System.Int32*,System.Int32*)">
+      <summary>Fetches the absolute zero-based start and end character offsets of the user's active text selection.</summary>
+      <param name="startOffset">A memory pointer to store the starting offset.</param>
+      <param name="endOffset">A memory pointer to store the ending offset.</param>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.ITsfTextProvider.SetSelectionRange(System.Int32,System.Int32)">
+      <summary>Commands the control to forcefully apply a new text selection across the specified absolute character coordinates.</summary>
+      <param name="startOffset">The absolute starting offset.</param>
+      <param name="endOffset">The absolute ending offset.</param>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.ITsfTextProvider.InsertTextAtSelection(System.String)">
+      <summary>Injects composition text (e.g., CJK character composition) directly into the document buffer, deterministically replacing any currently selected text.</summary>
+      <param name="text">The raw composition payload to inject.</param>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.ITsfTextProvider.GetCaretScreenBounds">
+      <summary>Resolves and returns the exact physical screen geometry of the blinking caret. Essential for the OS to correctly position IME candidate windows (e.g., Japanese/Chinese suggestion popups) adjacent to the active cursor.</summary>
+      <returns>A Windows::Foundation::Rect representing the precise physical boundaries of the caret.</returns>
+    </member>
+
+    <member name="T:AlStack.UI.Xaml.Controls.Primitives.TextEditorController">
+      <summary>Serves as the central orchestration controller for all AlStack text controls. Manages the strict separation of concerns between physical input devices, DirectX rendering pipelines, the Windows Text Services Framework (TSF), and the core immutable text engine.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TextEditorController.#ctor">
+      <summary>Initializes a new instance of the TextEditorController class, establishing the synchronization context and linking internal dependency boundaries.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TextEditorController.Teardown">
+      <summary>Explicitly releases cyclical COM references and unhooks event registrations. Must be invoked during control destruction to prevent memory leaks in the Windows Runtime.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TextEditorController.BindVisualSurface(Microsoft.Graphics.Canvas.UI.Xaml.CanvasVirtualControl,Windows.UI.Xaml.Controls.ScrollViewer)">
+      <summary>Logically binds the controller to a high-performance Win2D virtual surface and synchronizes its structural dependency with the host ScrollViewer for view-port virtualization.</summary>
+      <param name="canvasSurface">The Win2D CanvasVirtualControl targeting the swap chain.</param>
+      <param name="scrollViewer">The host ScrollViewer orchestrating spatial translations.</param>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TextEditorController.SetFontConfiguration(Windows.UI.Xaml.Media.FontFamily,System.Double,Windows.UI.Text.FontWeight,Windows.UI.Text.FontStyle)">
+      <summary>Recompiles the cryptographic and typographic metrics utilized for strictly accurate text layout measurements and rasterization.</summary>
+      <param name="fontFamily">The strictly bound font family.</param>
+      <param name="fontSize">The scalar font size.</param>
+      <param name="fontWeight">The numeric structural font weight (e.g., Bold).</param>
+      <param name="fontStyle">The structural font style (e.g., Italic).</param>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TextEditorController.ProcessPointerPressed(Windows.UI.Xaml.Input.PointerRoutedEventArgs)">
+      <summary>Intersects a physical pointer press event to resolve logical caret geometry and initialize coordinate-based selection mapping.</summary>
+      <param name="arguments">The pointer routed event arguments containing the physical hit-test point.</param>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TextEditorController.ProcessPointerMoved(Windows.UI.Xaml.Input.PointerRoutedEventArgs)">
+      <summary>Computes physical pointer delta movements to actively rasterize and project drag-selection visual boundaries across the virtualized canvas.</summary>
+      <param name="arguments">The pointer routed event arguments.</param>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TextEditorController.ProcessPointerReleased(Windows.UI.Xaml.Input.PointerRoutedEventArgs)">
+      <summary>Concludes a pointer-driven interaction, terminating the continuous physical coordinate mapping state.</summary>
+      <param name="arguments">The pointer routed event arguments.</param>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TextEditorController.ProcessDoubleTapped(Windows.UI.Xaml.Input.DoubleTappedRoutedEventArgs)">
+      <summary>Intersects a physical double-tap event, triggering an algorithmic lexical scan to snap the logical selection boundaries to the enclosing word.</summary>
+      <param name="arguments">The double-tap routed event arguments.</param>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TextEditorController.ProcessKeyDown(Windows.UI.Core.CoreWindow,Windows.UI.Core.KeyEventArgs)">
+      <summary>Intersects raw kernel-level keyboard inputs to orchestrate spatial navigation, strictly bypassing standard composition layers when necessary.</summary>
+      <param name="sender">The core application window broadcasting the input.</param>
+      <param name="arguments">The raw virtual key payload.</param>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TextEditorController.ProcessPointerCanceled">
+      <summary>Intercepts systemic pointer cancellation requests, safely rolling back transient drag-selection states.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TextEditorController.ForceFullLayoutRecalculation">
+      <summary>Invalidates all cached text layout geometries, forcing a comprehensive recalculation of document bounds during the next rendering pass.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TextEditorController.RecalculateSurgicalLayout(System.UInt64,System.Int32,System.Int32)">
+      <summary>An optimized layout invalidator that surgically purges only the layout cache entries affected by a localized text mutation, preserving unaffected lines.</summary>
+      <param name="startLine">The strictly zero-based logical line index where the mutation occurred.</param>
+      <param name="linesRemoved">The deterministic count of lines physically removed from the tree.</param>
+      <param name="linesAdded">The deterministic count of lines physically injected into the tree.</param>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TextEditorController.PerformSurgicalInsert(System.String)">
+      <summary>Intercepts and applies a raw text insertion directly into the underlying C++ buffer, circumventing the TSF composition engine.</summary>
+      <param name="textInput">The strict string payload to inject at the active logical caret.</param>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TextEditorController.SetTextFromProperty(System.String)">
+      <summary>Executes a sweeping, destructive replacement of the entire document buffer, unconditionally recalculating all spatial geometries.</summary>
+      <param name="text">The absolute text payload replacement.</param>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TextEditorController.GetTextLength">
+      <summary>Retrieves the precisely computed integer character length of the entire encapsulated document buffer.</summary>
+      <returns>The absolute character count.</returns>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TextEditorController.RenderSurfaceRegion(Microsoft.Graphics.Canvas.CanvasDrawingSession,Windows.Foundation.Rect,Windows.UI.Color,Windows.UI.Color,Windows.UI.Color)">
+      <summary>Dispatches a targeted rasterization pass onto a hardware-accelerated Win2D drawing session, exclusively projecting geometries that mathematically intersect the defined clipping region.</summary>
+      <param name="drawSession">The localized Win2D drawing session bounds.</param>
+      <param name="renderRegion">The strictly calculated physical region necessitating a redraw.</param>
+      <param name="textColor">The statically applied fallback font color.</param>
+      <param name="selectionColor">The bounding block color reserved for selected segments.</param>
+      <param name="selectedTextColor">The font color dynamically applied to glyphs residing within a selection block.</param>
+    </member>
+    <member name="P:AlStack.UI.Xaml.Controls.Primitives.TextEditorController.IsCaretVisible">
+      <summary>Gets or sets a boolean value explicitly dictating whether the caret geometry must be rasterized during the current visual frame.</summary>
+    </member>
+    <member name="P:AlStack.UI.Xaml.Controls.Primitives.TextEditorController.AcceptsReturn">
+      <summary>Gets or sets a strictly enforced configuration flag determining if the engine validates and ingests the Return (Enter) keystroke as a structural line-break payload.</summary>
+    </member>
+    <member name="P:AlStack.UI.Xaml.Controls.Primitives.TextEditorController.LineHeight">
+      <summary>Gets the globally calculated physical vertical spacing metric for a single, unobstructed line of text.</summary>
+    </member>
+    <member name="P:AlStack.UI.Xaml.Controls.Primitives.TextEditorController.MaxLineWidth">
+      <summary>Gets the absolute maximum computed physical width across all strictly formatted layout lines in the document buffer.</summary>
+    </member>
+
+    <member name="T:AlStack.UI.Xaml.Controls.Primitives.TextRenderer">
+      <summary>Encapsulates the high-performance DirectX (Win2D) rasterization pipeline. Responsible for translating abstract logical document models into physical screen geometry, executing the rendering passes for text layouts, selection highlight blocks, and the blinking caret.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TextRenderer.#ctor">
+      <summary>Initializes a new instance of the TextRenderer class, preparing mathematical constants for the rasterization loop.</summary>
+    </member>
+
+    <member name="T:AlStack.UI.Xaml.Controls.Primitives.TsfManager">
+      <summary>Manages the explicit integration with the Windows CoreTextServicesManager (TSF). Orchestrates bidirectional synchronization between physical software keyboards/IMEs and the internal logical document buffer, handling text injection, composition queries, and layout telemetry.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TsfManager.#ctor(AlStack.UI.Xaml.Controls.Primitives.ITsfTextProvider)">
+      <summary>Initializes a new instance of the TsfManager class, establishing the baseline TSF context.</summary>
+      <param name="textProvider">The component implementing the ITsfTextProvider interface that supplies text data to the TSF.</param>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TsfManager.Teardown">
+      <summary>Unsubscribes from all CoreTextServicesManager events and clears weak references to allow safe garbage collection. Must be called during control unloading to prevent devastating COM leaks.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TsfManager.NotifyFocusEnter">
+      <summary>Notifies the OS text services subsystem that this specific logical control instance has gained UI focus and is primed to receive textual input. Triggered strictly by the parent control's OnGotFocus routed event.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TsfManager.NotifyFocusLeave">
+      <summary>Notifies the OS text services that this control has lost focus.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TsfManager.NotifyTextChanged(System.Int32,System.Int32,System.Int32)">
+      <summary>Syncs the internal buffer modifications back to the TSF system. Informs IMEs that the underlying string has changed out from under them.</summary>
+      <param name="startOffset">The absolute character index where the change occurred.</param>
+      <param name="oldLength">The length of the replaced text.</param>
+      <param name="newLength">The length of the inserted text.</param>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TsfManager.NotifySelectionChanged">
+      <summary>Informs the TSF system that the user's text selection or active caret coordinate has changed.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.Primitives.TsfManager.NotifyLayoutChanged">
+      <summary>Informs the TSF system that the control has physically scrolled or resized, shifting on-screen layout boundaries.</summary>
+    </member>
+
+    <!-- TextBlock -->
+    <member name="T:AlStack.UI.Xaml.Controls.TextBlock">
+      <summary>Provides an extremely lightweight, strictly read-only visualization surface explicitly architected for rendering massive, multiline text payloads using DirectX hardware virtualization.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.TextBlock.#ctor">
+      <summary>Initializes a new instance of the TextBlock control, reserving baseline COM resources for rendering.</summary>
+    </member>
+
+    <!-- TextBox -->
+    <member name="T:AlStack.UI.Xaml.Controls.TextBox">
+      <summary>Provides an ultra-high-throughput, natively virtualized multiline text ingestion surface. Architected specifically to replace and comprehensively surpass the systemic bottlenecks inherent in the native UWP TextBox control.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.TextBox.#ctor">
+      <summary>Initializes a new instance of the TextBox control, bootstrapping the underlying Win2D virtual canvas and text layout controllers.</summary>
+    </member>
+    <member name="P:AlStack.UI.Xaml.Controls.TextBox.AcceptsReturnProperty">
+      <summary>Provides the strictly bound DependencyProperty backing store for the AcceptsReturn parameter.</summary>
+    </member>
+    <member name="P:AlStack.UI.Xaml.Controls.TextBox.AcceptsReturn">
+      <summary>Gets or sets a configuration flag explicitly defining whether the control ingests and processes the Return (Enter) keystroke as a valid structural line-break within the text buffer.</summary>
+    </member>
+    <member name="P:AlStack.UI.Xaml.Controls.TextBox.TextProperty">
+      <summary>Provides the strictly bound DependencyProperty backing store for the Text parameter.</summary>
+    </member>
+    <member name="P:AlStack.UI.Xaml.Controls.TextBox.Text">
+      <summary>Gets or sets the absolute, unified UTF-16 string payload physically enclosed within the TextBox.</summary>
+    </member>
+    <member name="P:AlStack.UI.Xaml.Controls.TextBox.PlaceholderTextProperty">
+      <summary>Provides the strictly bound DependencyProperty backing store for the PlaceholderText parameter.</summary>
+    </member>
+    <member name="P:AlStack.UI.Xaml.Controls.TextBox.PlaceholderText">
+      <summary>Gets or sets the static watermark string rendered transparently over the control bounds strictly when the internal text buffer is physically empty.</summary>
+    </member>
+    <member name="P:AlStack.UI.Xaml.Controls.TextBox.PlaceholderForegroundProperty">
+      <summary>Provides the strictly bound DependencyProperty backing store for the PlaceholderForeground parameter.</summary>
+    </member>
+    <member name="P:AlStack.UI.Xaml.Controls.TextBox.PlaceholderForeground">
+      <summary>Gets or sets the explicit visual brush strictly utilized for rasterizing the watermark string.</summary>
+    </member>
+    <member name="P:AlStack.UI.Xaml.Controls.TextBox.HeaderProperty">
+      <summary>Provides the strictly bound DependencyProperty backing store for the Header parameter.</summary>
+    </member>
+    <member name="P:AlStack.UI.Xaml.Controls.TextBox.Header">
+      <summary>Gets or sets an arbitrary logical object rendered dynamically above the primary text ingestion surface.</summary>
+    </member>
+    <member name="P:AlStack.UI.Xaml.Controls.TextBox.SelectionHighlightColorProperty">
+      <summary>Provides the strictly bound DependencyProperty backing store for the SelectionHighlightColor parameter.</summary>
+    </member>
+    <member name="P:AlStack.UI.Xaml.Controls.TextBox.SelectionHighlightColor">
+      <summary>Gets or sets the solid geometric brush physically utilized to rasterize the background highlights of selected character clusters.</summary>
+    </member>
+    <member name="E:AlStack.UI.Xaml.Controls.TextBox.TextChanging">
+      <summary>Fired strictly synchronously the exact moment a text payload mutation begins within the internal engine buffer, providing an execution hook prior to the execution of geometric layout invalidations.</summary>
+    </member>
+    <member name="E:AlStack.UI.Xaml.Controls.TextBox.TextChanged">
+      <summary>Fired via the XAML routed event dispatcher immediately subsequent to the definitive structural conclusion of a text buffer mutation and subsequent layout recalculation.</summary>
+    </member>
+
+    <!-- TextBox ITextEditorActions and ITsfTextProvider explicit implementations -->
+    <member name="M:AlStack.UI.Xaml.Controls.TextBox.ExecuteCut">
+      <summary>Excises the currently selected text from the document buffer and transfers it to the operating system clipboard. If no text is selected, the operation safely acts as a no-op.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.TextBox.ExecuteCopy">
+      <summary>Duplicates the currently selected text to the operating system clipboard without altering the document buffer.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.TextBox.ExecutePaste">
+      <summary>Retrieves text from the operating system clipboard and injects it at the active caret position. If text is currently selected, it is surgically replaced by the pasted payload.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.TextBox.ExecuteSelectAll">
+      <summary>Selects the absolute entirety of the text contained within the editor buffer.</summary>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.TextBox.HasSelection">
+      <summary>Determines whether the control currently maintains an active text selection spanning at least one character.</summary>
+      <returns>True if a valid selection exists; otherwise, false.</returns>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.TextBox.GetTextRange(System.Int32,System.Int32)">
+      <summary>Retrieves a strictly bounded slice of text from the underlying document buffer as requested by the TSF infrastructure.</summary>
+      <param name="startOffset">The absolute starting character offset.</param>
+      <param name="length">The strict number of characters to retrieve.</param>
+      <returns>The precisely bounded text slice.</returns>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.TextBox.GetSelectionRange(System.Int32*,System.Int32*)">
+      <summary>Fetches the absolute zero-based start and end character offsets of the user's active text selection.</summary>
+      <param name="startOffset">A memory pointer to store the starting offset.</param>
+      <param name="endOffset">A memory pointer to store the ending offset.</param>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.TextBox.SetSelectionRange(System.Int32,System.Int32)">
+      <summary>Commands the control to forcefully apply a new text selection across the specified absolute character coordinates.</summary>
+      <param name="startOffset">The absolute starting offset.</param>
+      <param name="endOffset">The absolute ending offset.</param>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.TextBox.InsertTextAtSelection(System.String)">
+      <summary>Injects composition text (e.g., CJK character composition) directly into the document buffer, deterministically replacing any currently selected text.</summary>
+      <param name="text">The raw composition payload to inject.</param>
+    </member>
+    <member name="M:AlStack.UI.Xaml.Controls.TextBox.GetCaretScreenBounds">
+      <summary>Resolves and returns the exact physical screen geometry of the blinking caret. Essential for the OS to correctly position IME candidate windows (e.g., Japanese/Chinese suggestion popups) adjacent to the active cursor.</summary>
+      <returns>A Windows::Foundation::Rect representing the precise physical boundaries of the caret.</returns>
+    </member>
+  </members>
+</doc>

@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>AlStack.UI.Xaml.Controls</id>
+    <version>0.0.0-placeholder</version>
+    <authors>AlexisGross</authors>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <license type="expression">Apache-2.0</license>
+    <projectUrl>https://github.com/AlexisGross/AlStack</projectUrl>
+    <description>A high-performance, UI-virtualized text rendering and editing framework for UWP.</description>
+    <tags>UWP C++ CX Win2D Text Editor Virtualization</tags>
+    <readme>README.md</readme>
+    <dependencies>
+      <dependency id="Win2D.uwp" version="1.28.3" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="lib\**" target="lib" />
+    <file src="runtimes\**" target="runtimes" />
+    <file src="README.md" target="" />
+  </files>
+</package>

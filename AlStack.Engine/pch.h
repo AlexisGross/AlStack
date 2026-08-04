@@ -1,4 +1,7 @@
 ﻿#pragma once
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
 
 #include "targetver.h"
 
@@ -7,8 +10,3 @@
 #endif
 
 #include <windows.h>
-
-#include "Core/TextModel.h"
-#include "Utils/UnicodeHelpers.h"
-#include "Operations/EditCommand.h"
-#include "Operations/SelectionMath.h"

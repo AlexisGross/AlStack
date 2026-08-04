@@ -1,4 +1,7 @@
-#include "pch.h"
+ï»¿#include "pch.h"
+
+// 2. Project Includes
+#include "UnitTestApp.xaml.h"
 #include "MainPage.xaml.h"
 
 using namespace AlStack_UnitTests;
@@ -18,8 +21,14 @@ using namespace Windows::UI::Xaml::Interop;
 using namespace Windows::UI::Xaml::Media;
 using namespace Windows::UI::Xaml::Navigation;
 
+// ==========================================
+// 1. Application Lifecycle
+// ==========================================
+#pragma region 1. Application Lifecycle
+
 App::App()
 {
+	// Initialize the application's XAML resources.
 	InitializeComponent();
 	Suspending += ref new SuspendingEventHandler(this, &App::OnSuspending);
 }
@@ -55,14 +64,13 @@ void App::OnLaunched(LaunchActivatedEventArgs^ e)
 	{
 		if (rootFrame->Content == nullptr)
 		{
-			// Cuando no se restaura la pila de navegación, navegar a la primera página,
-			// configurando la nueva página pasándole la información requerida como
-			//parámetro de navegación
+			// When the navigation stack isn't restored, navigate to the first page,
+			// configuring the new page by passing required information as a navigation parameter
 			rootFrame->Navigate(TypeName(MainPage::typeid), e->Arguments);
 		}
 		// Place the frame in the current Window
 		Window::Current->Content = rootFrame;
-		// Asegurarse de que la ventana actual está activa.
+		// Ensure the current window is active
 		Window::Current->Activate();
 	}
 
@@ -81,3 +89,5 @@ void App::OnNavigationFailed(Object ^sender, NavigationFailedEventArgs ^e)
 {
 	throw ref new FailureException("Failed to load Page " + e->SourcePageType.Name);
 }
+
+#pragma endregion

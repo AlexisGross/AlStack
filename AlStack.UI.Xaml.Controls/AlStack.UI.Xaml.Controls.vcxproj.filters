@@ -1,10 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Common">
-      <UniqueIdentifier>27594ab0-7752-4afd-a444-afdaa06bfa41</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tga;tiff;tif;png;wav;mfcribbon-ms</Extensions>
-    </Filter>
     <Filter Include="Themes">
       <UniqueIdentifier>{5141cdf3-ca81-4f12-844e-a8249df8bbc5}</UniqueIdentifier>
     </Filter>
@@ -14,35 +10,83 @@
     <Filter Include="Strings\es-AR">
       <UniqueIdentifier>{3c10e49f-ce01-47ab-ba77-d9780aefd2eb}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Strings\en-US">
+      <UniqueIdentifier>{7c6b5419-a1b2-4cd3-bc42-f815e9dc3591}</UniqueIdentifier>
+    </Filter>
     <Filter Include="TextBox">
       <UniqueIdentifier>{abe76f8b-9885-4288-861f-80c9ca32b3c0}</UniqueIdentifier>
     </Filter>
     <Filter Include="TextBlock">
       <UniqueIdentifier>{675ff9f4-cfff-4429-adf9-7e32ff899413}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Primitives">
+      <UniqueIdentifier>{A1B2C3D4-E5F6-4A5B-B7C8-D9E0F1A2B3C4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Testing">
+      <UniqueIdentifier>{9A8B7C6D-5E4F-3A2B-1C0D-9E8F7A6B5C4D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Events">
+      <UniqueIdentifier>{12345678-90AB-CDEF-1234-567890ABCDEF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs">
+      <UniqueIdentifier>{913118a6-4dee-4717-8f13-1205646cdfb8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs\en-US">
+      <UniqueIdentifier>{bb1ec6c3-3fa8-43b3-9bed-0f2c87731495}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs\es-AR">
+      <UniqueIdentifier>{85f70bee-c27f-46ff-a54b-e291d4dbdbe8}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp" />
-    <ClCompile Include="Common\TextRenderer.cpp">
-      <Filter>Common</Filter>
-    </ClCompile>
     <ClCompile Include="TextBox\TextBox.cpp">
       <Filter>TextBox</Filter>
     </ClCompile>
     <ClCompile Include="TextBlock\TextBlock.cpp">
       <Filter>TextBlock</Filter>
     </ClCompile>
+    <ClCompile Include="Primitives\TextEditorController.cpp">
+      <Filter>Primitives</Filter>
+    </ClCompile>
+    <ClCompile Include="Primitives\TextRenderer.cpp">
+      <Filter>Primitives</Filter>
+    </ClCompile>
+    <ClCompile Include="Primitives\TsfManager.cpp">
+      <Filter>Primitives</Filter>
+    </ClCompile>
+    <ClCompile Include="Testing\AlStackTestHooks.cpp">
+      <Filter>Testing</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
-    <ClInclude Include="Common\TextRenderer.h">
-      <Filter>Common</Filter>
-    </ClInclude>
     <ClInclude Include="TextBox\TextBox.h">
       <Filter>TextBox</Filter>
     </ClInclude>
     <ClInclude Include="TextBlock\TextBlock.h">
       <Filter>TextBlock</Filter>
+    </ClInclude>
+    <ClInclude Include="Primitives\TextEditorController.h">
+      <Filter>Primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="Primitives\TextRenderer.h">
+      <Filter>Primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="Primitives\TsfManager.h">
+      <Filter>Primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="Primitives\ITextEditorActions.h">
+      <Filter>Primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="Primitives\ITsfTextProvider.h">
+      <Filter>Primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="Testing\AlStackTestHooks.h">
+      <Filter>Testing</Filter>
+    </ClInclude>
+    <ClInclude Include="Events\TextControlEventArgs.h">
+      <Filter>Events</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -51,17 +95,25 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <PRIResource Include="Strings\es-AR\SharedResources.resw">
-      <Filter>Strings\es-AR</Filter>
+    <PRIResource Include="Strings\en-US\ContextMenu.resw">
+      <Filter>Strings\en-US</Filter>
     </PRIResource>
-    <PRIResource Include="Strings\es-AR\TextBlock.resw">
-      <Filter>Strings\es-AR</Filter>
-    </PRIResource>
-    <PRIResource Include="TextBox.resw">
+    <PRIResource Include="Strings\es-AR\ContextMenu.resw">
       <Filter>Strings\es-AR</Filter>
     </PRIResource>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
+    <None Include="TextBox\README.md">
+      <Filter>TextBox</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Xml Include="Docs\en-US\AlStack.UI.Xaml.Controls.xml">
+      <Filter>Docs\en-US</Filter>
+    </Xml>
+    <Xml Include="Docs\es-AR\AlStack.UI.Xaml.Controls.xml">
+      <Filter>Docs\es-AR</Filter>
+    </Xml>
   </ItemGroup>
 </Project>

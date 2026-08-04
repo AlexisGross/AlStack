@@ -14,19 +14,71 @@
     <Filter Include="Strings\es-AR">
       <UniqueIdentifier>{c72a8eee-0b99-47cc-8dfd-002562c72d37}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Strings\en-US">
+      <UniqueIdentifier>{e83b5b19-b2a3-4ed4-ac53-0916f0bd4602}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utilities">
+      <UniqueIdentifier>{a27a3e21-f866-4fd1-93d1-de381cd88f04}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utilities\Hardening">
+      <UniqueIdentifier>{8aaeec80-0cc5-4a90-8923-40177d258144}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs">
+      <UniqueIdentifier>{4a69f16f-7751-4e17-a749-d896f92e2ec2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs\en-US">
+      <UniqueIdentifier>{95c55b26-4437-4832-9804-07a58f17541d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs\es-AR">
+      <UniqueIdentifier>{f44a0f62-b1b6-46d3-b6b3-4417153b6035}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="UnitTestApp.xaml" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="UnitTest.cpp" />
+    <ClCompile Include="EngineCoreTests.cpp" />
     <ClCompile Include="pch.cpp" />
+    <ClCompile Include="IntegrationTests.cpp" />
+    <ClCompile Include="Utilities\TestUtilities.cpp">
+      <Filter>Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="Utilities\Hardening\CRTScopeGuard.cpp">
+      <Filter>Utilities\Hardening</Filter>
+    </ClCompile>
+    <ClCompile Include="Utilities\Hardening\PerformanceAsserts.cpp">
+      <Filter>Utilities\Hardening</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
+    <ClInclude Include="Utilities\TestUtilities.h">
+      <Filter>Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="Utilities\Hardening\SEHException.h">
+      <Filter>Utilities\Hardening</Filter>
+    </ClInclude>
+    <ClInclude Include="Utilities\Hardening\CRTScopeGuard.h">
+      <Filter>Utilities\Hardening</Filter>
+    </ClInclude>
+    <ClInclude Include="Utilities\Hardening\RunCrashProof.h">
+      <Filter>Utilities\Hardening</Filter>
+    </ClInclude>
+    <ClInclude Include="Utilities\Hardening\PerformanceAsserts.h">
+      <Filter>Utilities\Hardening</Filter>
+    </ClInclude>
+    <ClInclude Include="Utilities\Hardening\ComplexityLevel.h">
+      <Filter>Utilities\Hardening</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Xml Include="UnitTestApp.rd.xml" />
+    <Xml Include="Docs\en-US\AlStack.UnitTests.xml">
+      <Filter>Docs\en-US</Filter>
+    </Xml>
+    <Xml Include="Docs\es-AR\AlStack.UnitTests.xml">
+      <Filter>Docs\es-AR</Filter>
+    </Xml>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Assets\LockScreenLogo.scale-200.png">
@@ -55,11 +107,17 @@
     <AppxManifest Include="Package.appxmanifest" />
   </ItemGroup>
   <ItemGroup>
+    <PRIResource Include="Strings\en-US\Resources.resw">
+      <Filter>Strings\en-US</Filter>
+    </PRIResource>
     <PRIResource Include="Strings\es-AR\Resources.resw">
       <Filter>Strings\es-AR</Filter>
     </PRIResource>
   </ItemGroup>
   <ItemGroup>
     <Page Include="MainPage.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
   </ItemGroup>
 </Project>

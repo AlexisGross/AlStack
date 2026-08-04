@@ -1,0 +1,12 @@
+﻿root = true
+
+# All base configurations
+[*]
+end_of_line = crlf
+charset = utf-8-bom
+insert_final_newline = false
+trim_trailing_whitespace = true
+
+# Markdown files
+[*.md]
+trim_trailing_whitespace = false

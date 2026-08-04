@@ -1,0 +1,172 @@
+﻿name: Build, Test & Publish
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      publish_to_nuget:
+        description: 'Publish release to NuGet.org'
+        type: boolean
+        required: true
+        default: false
+      version_number:
+        description: 'Version to publish (e.g., 0.1.0)'
+        type: string
+        required: false
+        default: '0.1.0'
+
+jobs:
+  build-and-test:
+    name: Build & Test (${{ matrix.platform }})
+    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [x86, x64, ARM, ARM64]
+
+    steps:
+    - name: Checkout Source Code
+      uses: actions/checkout@v4
+
+    - name: Setup MSBuild
+      uses: microsoft/setup-msbuild@v2
+
+    - name: Setup VSTest
+      uses: darenm/Setup-VSTest@v1.3
+
+    - name: Setup NuGet
+      uses: nuget/setup-nuget@v2
+
+    - name: Restore NuGet Packages
+      run: nuget restore AlStack.sln
+
+    - name: Build Library for Production (Release)
+      run: >
+        msbuild AlStack.UI.Xaml.Controls\AlStack.UI.Xaml.Controls.vcxproj 
+        /p:SolutionDir="${{ github.workspace }}\\" 
+        /p:Configuration=Release 
+        /p:Platform=${{ matrix.platform }} 
+        /p:UapAppxPackageBuildMode=CI 
+        /p:AppxBundle=Never 
+        /p:AppxPackageSigningEnabled=false 
+        /t:Rebuild
+
+    - name: Build UWP Unit Tests (Debug)
+      # Microsoft's UWP Unit Test framework does not support ARM64.
+      if: matrix.platform != 'ARM64'
+      run: >
+        msbuild AlStack.sln 
+        /p:Configuration=UnitTestDebug 
+        /p:Platform=${{ matrix.platform }} 
+        /p:UapAppxPackageBuildMode=CI 
+        /p:AppxPackageValidationEnabled=false 
+        /p:AppxBundle=Never 
+        /p:AppxPackageSigningEnabled=false 
+        /t:Build
+
+    - name: Run UWP Unit Tests via VSTest
+      # Microsoft's UWP Unit Test framework does not support ARM64.
+      # If the runner is ARM64, execute the ARM 32-bit tests instead.
+      if: matrix.platform != 'ARM64' && ((runner.arch == 'X64' && (matrix.platform == 'x64' || matrix.platform == 'x86')) || (runner.arch == 'ARM64' && matrix.platform == 'ARM'))
+      shell: pwsh
+      run: |
+        $recipe = Get-ChildItem -Path . -Recurse -Filter "AlStack.UnitTests.build.appxrecipe" | Where-Object { $_.FullName -match "UnitTestDebug" } | Select-Object -First 1
+        if ($recipe) {
+            & vstest.console.exe $recipe.FullName /Framework:FrameworkUap10 /InIsolation /logger:trx
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        } else {
+            Write-Error "Could not find appxrecipe for Unit Tests"
+            exit 1
+        }
+
+    - name: Gather Production Artifacts (DLL, PDB, XML)
+      if: github.event_name == 'workflow_dispatch' && inputs.publish_to_nuget == true
+      shell: pwsh
+      run: |
+        New-Item -Path "staging" -ItemType Directory -Force
+        # Recursively locates generated binaries to prevent issues with custom OutDir paths
+        Get-ChildItem -Path . -Recurse -File | Where-Object { 
+          $_.Extension -match '^\.(dll|winmd|pri|xml|pdb)$' -and $_.FullName -match 'Release' -and $_.FullName -notmatch 'obj|Intermediate|UnitTests' 
+        } | Copy-Item -Destination "staging\" -Force
+
+    - name: Upload Release Artifacts to GitHub
+      if: github.event_name == 'workflow_dispatch' && inputs.publish_to_nuget == true
+      uses: actions/upload-artifact@v4
+      with:
+        name: binaries-${{ matrix.platform }}
+        path: staging/
+        retention-days: 1
+
+  publish-nuget:
+    name: Pack & Publish (OIDC)
+    needs: build-and-test
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_to_nuget == true
+    runs-on: windows-2022
+    permissions:
+      id-token: write
+      contents: write
+
+    steps:
+    - name: Checkout Source Code
+      uses: actions/checkout@v4
+
+    - name: Download Artifacts
+      uses: actions/download-artifact@v4
+      with:
+        path: temp_artifacts
+
+    - name: Setup NuGet
+      uses: nuget/setup-nuget@v2
+
+    - name: Prepare NuGet Folder Structure (lib/runtimes)
+      shell: pwsh
+      run: |
+        New-Item -Path ".NuGet\lib\uap10.0" -ItemType Directory -Force
+        New-Item -Path ".NuGet\runtimes\win10-x86\native" -ItemType Directory -Force
+        New-Item -Path ".NuGet\runtimes\win10-x64\native" -ItemType Directory -Force
+        New-Item -Path ".NuGet\runtimes\win10-arm\native" -ItemType Directory -Force
+        New-Item -Path ".NuGet\runtimes\win10-arm64\native" -ItemType Directory -Force
+        
+        # Copy package metadata files (README)
+        Copy-Item -Path "README.md" -Destination ".NuGet\" -Force
+        
+        # Copy common files (winmd, pri, xml) to lib. We only need one copy since they are architecture-independent.
+        Copy-Item -Path "temp_artifacts\binaries-x64\*.winmd" -Destination ".NuGet\lib\uap10.0\" -Force
+        Copy-Item -Path "temp_artifacts\binaries-x64\*.pri" -Destination ".NuGet\lib\uap10.0\" -Force
+        Copy-Item -Path "temp_artifacts\binaries-x64\*.xml" -Destination ".NuGet\lib\uap10.0\" -Force
+        
+        # Copy native binaries (dll, pdb) to runtimes
+        Copy-Item -Path "temp_artifacts\binaries-x86\*.dll" -Destination ".NuGet\runtimes\win10-x86\native\" -Force
+        Copy-Item -Path "temp_artifacts\binaries-x86\*.pdb" -Destination ".NuGet\runtimes\win10-x86\native\" -Force
+        Copy-Item -Path "temp_artifacts\binaries-x64\*.dll" -Destination ".NuGet\runtimes\win10-x64\native\" -Force
+        Copy-Item -Path "temp_artifacts\binaries-x64\*.pdb" -Destination ".NuGet\runtimes\win10-x64\native\" -Force
+        Copy-Item -Path "temp_artifacts\binaries-ARM\*.dll" -Destination ".NuGet\runtimes\win10-arm\native\" -Force
+        Copy-Item -Path "temp_artifacts\binaries-ARM\*.pdb" -Destination ".NuGet\runtimes\win10-arm\native\" -Force
+        Copy-Item -Path "temp_artifacts\binaries-ARM64\*.dll" -Destination ".NuGet\runtimes\win10-arm64\native\" -Force
+        Copy-Item -Path "temp_artifacts\binaries-ARM64\*.pdb" -Destination ".NuGet\runtimes\win10-arm64\native\" -Force
+
+    - name: Create NuGet Package (.nupkg)
+      run: nuget pack .NuGet/AlStack.nuspec -Version ${{ inputs.version_number }} -OutputDirectory out/
+
+    - name: OIDC NuGet Login
+      uses: NuGet/login@v1
+      id: login
+      with:
+        user: AlexisGross
+
+    - name: Push Package to NuGet.org
+      run: >
+        dotnet nuget push out/*.nupkg 
+        --source https://api.nuget.org/v3/index.json 
+        --api-key "${{ steps.login.outputs.NUGET_API_KEY }}"
+
+    - name: Create GitHub Release with Changelog
+      uses: softprops/action-gh-release@v2
+      with:
+        tag_name: v${{ inputs.version_number }}
+        name: Release v${{ inputs.version_number }}
+        files: out/*.nupkg
+        generate_release_notes: true
