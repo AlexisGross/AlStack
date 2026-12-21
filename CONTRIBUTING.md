@@ -1,61 +1,46 @@
-﻿# Contribution Guidelines
+﻿# Contributing to AlStack
 
-Thank you for your interest in contributing to **AlStack**! 
+AlStack is a foundational C++ library. Contributions should preserve clear dependency direction between portable engines, platform projections, and user-interface components. Prefer measured behavior and explicit contracts over performance claims that cannot be reproduced.
 
-Any additions to this repository must preserve the headless nature of the **Engine** layer. UI event handlers must act strictly as translation layers, converting platform-specific events (XAML/CoreWindow) into standard C++ data types before interacting with the engine models.
+## Architecture
 
-## C++ Naming Conventions and Coding Standards
+- Keep platform-independent engine code under the appropriate `AlStack::<Domain>::Native` namespace and project.
+- Keep WinRT projections in the corresponding namespace without `Native`.
+- Keep XAML, Win2D, DirectX, and other platform APIs in platform-specific projects; native engines expose platform-neutral data and behavior.
+- Maintain an acyclic dependency graph. Foundational modules must not depend on higher-level domains or platform wrappers.
+- Inspect existing projects and utilities before adding a new abstraction or algorithm.
 
-To ensure that the C++/CX code projects cleanly into the Universal Windows Platform (UWP) and maintains architectural parity with the broader Microsoft ecosystem (C# / .NET), all contributions **MUST** strictly adhere to the following naming conventions.
+## C++ conventions
 
-| Symbol Type | Convention | Example |
-| :--- | :--- | :--- |
-| **Namespaces** | PascalCase | `AlStack::Engine::TextAnalysis` |
-| **Classes / Structs** | PascalCase | `class UnicodeAnalyzer`, `struct WordNavigationOptions` |
-| **Interfaces** | PascalCase with `I` prefix | `interface class ITextEditorActions` |
-| **DependencyProperties** | PascalCase with `Property` suffix | `static DependencyProperty^ TextProperty;` |
-| **Public Properties (Get/Set)** | PascalCase | `property String^ Text;` |
-| **Events** | PascalCase | `event RoutedEventHandler^ TextChanged;` |
-| **Delegates / Callbacks** | PascalCase | `delegate void TextChangingCallback();` |
-| **Methods and Functions** | PascalCase | `GetNextWordBoundary()`, `InsertText()` |
-| **Member Variables (Private)**| camelCase with `_` prefix | `_textLines`, `_selectionStart` |
-| **Parameters and Locals** | camelCase | `text`, `currentIndex`, `scanIndex` |
-| **Out Parameters** | camelCase with `out` prefix | `outEndLine`, `outBoundaries` |
-| **Constants (`constexpr`)** | PascalCase | `HighSurrogateStart`, `ZeroWidthJoiner` |
-| **Enums and Enum Values** | PascalCase (No prefix) | `enum class CharacterCategory { Whitespace }` |
-| **Macros (C/C++)** | UPPER_SNAKE_CASE | `TEST_METHOD`, `ASSERT_ARE_EQUAL_LOC` |
-| **File Names** | PascalCase (Matches class name) | `UnicodeAnalyzer.h`, `TextModel.cpp` |
+| Element | Convention | Example |
+| --- | --- | --- |
+| Types and namespaces | PascalCase | `CpuInformation`, `AlStack::System::Native` |
+| Interfaces | `I` prefix | `IGraphemeProvider` |
+| Methods and public properties | PascalCase | `GetInstructionSet`, `Text` |
+| Private fields | `_camelCase` | `_textLines` |
+| Parameters and local variables | descriptive `camelCase` | `currentIndex`, `threadCount` |
+| Output parameters | `out` prefix | `outEndLine` |
+| `enum class` types and values | PascalCase, no `E` prefix | `InstructionSet::Avx2` |
+| Dependency-property fields | PascalCase with `Property` suffix | `TextProperty` |
 
-### Architectural Clarifications
-- **DependencyProperties:** Every static dependency property field must end with the word `Property` to ensure correct projection for XAML data binding.
-- **Interface vs Enum Prefixes:** Only interfaces use a prefix (`I`). Modern strongly-typed `enum class` declarations act as their own scope and **must not** use the legacy `E` prefix. (e.g. use `CharacterCategory::Punctuation`, not `ECharacterCategory::Punctuation`).
-- **Private Member Variables:** The `_` prefix replaces the archaic `m_` prefix commonly found in old C++ codebases, aligning the engine with modern C#/.NET standards.
+Use names that describe the value's meaning; avoid single-letter names and opaque abbreviations except where a well-established mathematical or language convention makes the meaning clear. Follow standard-library naming requirements when implementing STL concepts.
 
-## Branching Strategy
+Keep declarations and definitions in matching order. Group includes consistently, use canonical project include paths, and maintain the repository's header and source documentation conventions. Document every member declared in a header, including non-public members, with XML comments in English. Contracts should state relevant preconditions, postconditions, errors, and complexity. When header documentation changes, update the corresponding manually maintained package XML documentation.
 
-To keep the repository clean and manageable, we strictly follow a semantic branching model. All branches must be prefixed appropriately and include an issue number if applicable.
+## Tests and validation
 
-| Branch Type | Naming Convention | When to use |
-| :--- | :--- | :--- |
-| **Features** | `feature/<issue-id>-<description>` | For new controls (e.g. `TextBlock`), features, or substantial enhancements. |
-| **Bugfixes** | `bugfix/<issue-id>-<description>` | To fix bugs in existing production code. |
-| **Performance**| `perf/<description>` | CPU/Memory optimizations that don't change behavior. |
-| **Tests** | `test/<description>` | When solely adding or refactoring unit or integration tests. |
-| **Maintenance**| `chore/<description>` | A catch-all for internal refactoring, CI updates, formatting, or dependency bumps. |
-| **Docs** | `docs/<description>` | For updates to `.md` files, XML comments, or other documentation. |
+- Add tests to the project and directory matching the code's namespace and responsibility.
+- Use the `UnitTestDebug` or `UnitTestRelease` solution profiles when running unit tests in Visual Studio Test Explorer.
+- Prefer deterministic inputs for boundary, regression, and randomized tests.
+- Run the narrowest relevant test suite, then the broader solution validation appropriate to the change. Report configurations and platforms that were actually checked.
+- Do not claim a performance improvement without recording the workload and measurement method.
 
-*Example:* `feature/42-textblock-implementation`
+## Build and packaging
 
-## Conventional Commits
+Visual Studio/MSBuild through `AlStack.sln` is the supported build path. CMake is not currently part of the repository. Package locally with `Packaging/NuGet/Stage-NuGet.ps1`; local validation may overwrite packages without changing their version. Do not publish to a public feed as part of routine local validation.
 
-We use [Conventional Commits](https://www.conventionalcommits.org/) to standardize our commit history and automate Release Notes. Please prefix your commit messages as follows:
+## Branches and commits
 
-* `feat:` A new feature.
-* `fix:` A bug fix.
-* `perf:` A code change that improves performance.
-* `test:` Adding missing tests or correcting existing tests.
-* `chore:` Changes to the build process or auxiliary tools and libraries.
-* `docs:` Documentation only changes.
-* `refactor:` A code change that neither fixes a bug nor adds a feature.
+Use descriptive branch names such as `feature/<description>`, `fix/<description>`, `perf/<description>`, `test/<description>`, `chore/<description>`, and `docs/<description>`.
 
-*Example:* `feat: implemented virtualized rendering for TextBlock`
+Use [Conventional Commits](https://www.conventionalcommits.org/): `feat`, `fix`, `perf`, `test`, `refactor`, `chore`, and `docs`. Add `!` and a `BREAKING CHANGE` footer when a change intentionally breaks a previously supported public contract. Group commits by reviewable responsibility and do not include generated build output.

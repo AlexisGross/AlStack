@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>AlStack.Data.Encoding.Native</id>
+    <version>0.1.0</version>
+    <authors>AlexisGross</authors>
+    <owners>AlexisGross</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <license type="expression">Apache-2.0</license>
+    <projectUrl>https://github.com/AlexisGross/AlStack</projectUrl>
+    <description>Native C++ encoding engines: BaseN, SIMD accelerated.</description>
+    <tags>C++ Native Encoding Base64 BaseN SIMD</tags>
+    <dependencies>
+      <group targetFramework="native0.0">
+        <dependency id="AlStack.System.Native" version="0.1.0" />
+      </group>
+      <group targetFramework="uap10.0">
+        <dependency id="AlStack.System.Native" version="0.1.0" />
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="AlStack.Data.Encoding.Native\**" target="" />
+  </files>
+</package>

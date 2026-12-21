@@ -1,0 +1,11 @@
+﻿<ResourceDictionary
+    x:Class="AlStack.UI.Xaml.Controls.Converters.ConverterResources"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:AlStack.UI.Xaml.Controls.Converters">
+
+    <local:BooleanNegationConverter x:Key="BooleanNegationConverter"/>
+    <local:BooleanToNullableBooleanConverter x:Key="BooleanToNullableBooleanConverter"/>
+    <local:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    <local:BooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter" IsInverted="True"/>
+</ResourceDictionary>

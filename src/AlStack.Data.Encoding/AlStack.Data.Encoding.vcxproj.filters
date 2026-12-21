@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="pch.cpp" />
+    <ClCompile Include="Adapters\UwpEncodingAdapter.cpp">
+      <Filter>Adapters</Filter>
+    </ClCompile>
+    <ClCompile Include="Providers\AlStackBaseNProvider.cpp">
+      <Filter>Providers</Filter>
+    </ClCompile>
+    <ClCompile Include="Providers\WinRTCryptographicProvider.cpp">
+      <Filter>Providers</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="Adapters\UwpEncodingAdapter.h">
+      <Filter>Adapters</Filter>
+    </ClInclude>
+    <ClInclude Include="Providers\AlStackBaseNProvider.h">
+      <Filter>Providers</Filter>
+    </ClInclude>
+    <ClInclude Include="Providers\WinRTCryptographicProvider.h">
+      <Filter>Providers</Filter>
+    </ClInclude>
+    <ClInclude Include="Providers\IBaseNProvider.h">
+      <Filter>Providers</Filter>
+    </ClInclude>
+    <ClInclude Include="Enums\TextEncoding.h">
+      <Filter>Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="Enums\ComputeMode.h">
+      <Filter>Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="Enums\BaseNType.h">
+      <Filter>Enums</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Adapters">
+      <UniqueIdentifier>{58099935-a26b-42e8-b6ee-72ab5d94e140}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Enums">
+      <UniqueIdentifier>{de9d0993-d729-467b-9cc4-390a5a0255ff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Providers">
+      <UniqueIdentifier>{21811940-ba0c-45e7-a61e-519032c402a6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Testing">
+      <UniqueIdentifier>{924c23dc-a5ba-4b55-a750-a4ed038bc47c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs">
+      <UniqueIdentifier>{38bb2ded-5a65-4c3a-8f67-c06a4bbc147f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs\es-AR">
+      <UniqueIdentifier>{c1a4079e-78c3-4eef-9f1a-64fae4aae1ed}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs\en-US">
+      <UniqueIdentifier>{7ab8b037-b1b9-4529-8e06-cecb49eb49e7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Strings">
+      <UniqueIdentifier>{498b0129-6216-411e-82d8-ec8bc976e13c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Strings\es-AR">
+      <UniqueIdentifier>{424ccd3e-929d-427c-b843-96233b7610b2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Strings\en-US">
+      <UniqueIdentifier>{ca7bdd74-266d-4ba1-a639-38b59660bb3b}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Xml Include="Docs\en-US\AlStack.Data.Encoding.xml">
+      <Filter>Docs\en-US</Filter>
+    </Xml>
+    <Xml Include="Docs\es-AR\AlStack.Data.Encoding.xml">
+      <Filter>Docs\es-AR</Filter>
+    </Xml>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <PRIResource Include="Strings\es-AR\Resources.resw">
+      <Filter>Strings\es-AR</Filter>
+    </PRIResource>
+    <PRIResource Include="Strings\en-US\Resources.resw">
+      <Filter>Strings\en-US</Filter>
+    </PRIResource>
+  </ItemGroup>
+</Project>

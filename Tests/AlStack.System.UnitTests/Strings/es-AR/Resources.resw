@@ -1,0 +1,202 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppDescription" xml:space="preserve">
+    <value>Aplicación de Pruebas Unitarias de la biblioteca "AlStack.System".</value>
+  </data>
+  <data name="AppDisplayName" xml:space="preserve">
+    <value>AlStack.System (Pruebas Unitarias)</value>
+  </data>
+  <data name="TestErr_Cpu_FeatureMaskMismatch" xml:space="preserve">
+    <value>Las máscaras de características de CpuInformation nativo y WinRT no coinciden.</value>
+  </data>
+  <data name="TestErr_Cpu_LogicalCountInvalid" xml:space="preserve">
+    <value>La cantidad de procesadores lógicos debe ser al menos 1.</value>
+  </data>
+  <data name="TestErr_Cpu_PhysicalCountInvalid" xml:space="preserve">
+    <value>La cantidad de núcleos físicos debe estar entre 1 y la cantidad de procesadores lógicos.</value>
+  </data>
+  <data name="TestErr_Cpu_LogicalCountMismatch" xml:space="preserve">
+    <value>Las cantidades de procesadores lógicos nativo y WinRT no coinciden.</value>
+  </data>
+  <data name="TestErr_Cpu_NoneMustBeSupported" xml:space="preserve">
+    <value>CpuFeature::None debe devolver false en IsSupported.</value>
+  </data>
+  <data name="TestErr_Cpu_VendorBrandEmpty" xml:space="preserve">
+    <value>La cadena de fabricante y marca de CPU no debe estar vacía.</value>
+  </data>
+  <data name="TestErr_Alloc_NullReturned" xml:space="preserve">
+    <value>AlignedAllocator devolvió nullptr para una asignación distinta de cero.</value>
+  </data>
+  <data name="TestErr_Alloc_Misaligned64" xml:space="preserve">
+    <value>El puntero no está alineado a un límite de 64 bytes.</value>
+  </data>
+  <data name="TestErr_Alloc_Misaligned32" xml:space="preserve">
+    <value>El puntero no está alineado a un límite de 32 bytes.</value>
+  </data>
+  <data name="TestErr_Alloc_ZeroNotNull" xml:space="preserve">
+    <value>AlignedAllocator debe devolver nullptr al asignar 0 elementos.</value>
+  </data>
+  <data name="TestErr_Alloc_OverflowExpected" xml:space="preserve">
+    <value>AlignedAllocator debe lanzar std::bad_array_new_length ante desbordamiento de tamaño.</value>
+  </data>
+  <data name="TestErr_Pool_SizeMismatch" xml:space="preserve">
+    <value>ThreadPool informó una cantidad inesperada de hilos trabajadores.</value>
+  </data>
+  <data name="TestErr_Pool_ParallelForIncomplete" xml:space="preserve">
+    <value>ThreadPool::ParallelFor no completó todos los bloques programados.</value>
+  </data>
+  <data name="TestErr_Pool_ExceptionNotPropagated" xml:space="preserve">
+    <value>ThreadPool::ParallelFor no propagó la excepción del trabajador.</value>
+  </data>
+  <data name="TestErr_Pool_ChunksAbortedEarly" xml:space="preserve">
+    <value>ThreadPool::ParallelFor debe esperar a que todos los bloques terminen antes de relanzar.</value>
+  </data>
+  <data name="TestErr_Pool_EnqueuePostShutdown" xml:space="preserve">
+    <value>ThreadPool::Enqueue tras Shutdown debe lanzar std::system_error(operation_canceled).</value>
+  </data>
+  <data name="TestErr_Disp_ScalarUnsupported" xml:space="preserve">
+    <value>ComputeBackend::Scalar debe estar siempre soportado.</value>
+  </data>
+  <data name="TestErr_Disp_ScalarResolve" xml:space="preserve">
+    <value>Dispatcher falló al resolver ComputeBackend::Scalar.</value>
+  </data>
+  <data name="TestErr_Disp_AutoSelectNoneFallback" xml:space="preserve">
+    <value>AutoSelectCpu sin características SIMD debe resolverse a Scalar.</value>
+  </data>
+  <data name="TestErr_Disp_UnsupportedMustThrow" xml:space="preserve">
+    <value>Dispatcher debe lanzar std::system_error cuando se solicita un backend no soportado.</value>
+  </data>
+  <data name="TestErr_Disp_SingleThreadCount" xml:space="preserve">
+    <value>La política SingleThreaded debe resolverse a 1 hilo.</value>
+  </data>
+  <data name="TestErr_Disp_CustomThreadCount" xml:space="preserve">
+    <value>La política CustomThreadCount no preservó la cantidad de hilos solicitada.</value>
+  </data>
+  <data name="TestErr_View_NullSourceMustThrow" xml:space="preserve">
+    <value>Construir la vista con un origen nulo debe lanzar una InvalidArgumentException localizada.</value>
+  </data>
+  <data name="TestErr_View_OutIndexNullMustThrow" xml:space="preserve">
+    <value>IndexOf debe lanzar InvalidArgumentException cuando outIndex es nulo.</value>
+  </data>
+  <data name="TestErr_View_SizeMismatch" xml:space="preserve">
+    <value>El tamaño de la vista no coincide con el tamaño del vector subyacente.</value>
+  </data>
+  <data name="TestErr_View_ItemMismatch" xml:space="preserve">
+    <value>El elemento o índice de la vista no coincide con el vector subyacente.</value>
+  </data>
+  <data name="TestErr_View_IndexOfMissing" xml:space="preserve">
+    <value>IndexOf debe devolver false para un elemento que no está en el vector.</value>
+  </data>
+  <data name="TestErr_View_OutOfBoundsMustThrow" xml:space="preserve">
+    <value>GetAt debe lanzar OutOfBoundsException cuando el índice está fuera de rango.</value>
+  </data>
+  <data name="TestErr_View_EmptyIteratorHasCurrent" xml:space="preserve">
+    <value>El iterador de una vista vacía no debe informar un elemento actual.</value>
+  </data>
+  <data name="TestErr_View_GetViewMismatch" xml:space="preserve">
+    <value>GetView debe delegar en el vector subyacente.</value>
+  </data>
+  <data name="TestErr_View_MutationMustThrow" xml:space="preserve">
+    <value>Un mutador de una vista de solo lectura debe lanzar AccessDeniedException.</value>
+  </data>
+  <data name="TestErr_View_MutationChangedState" xml:space="preserve">
+    <value>Una mutación rechazada no debe alterar el vector subyacente ni la vista.</value>
+  </data>
+  <data name="TestErr_View_NotificationCountMismatch" xml:space="preserve">
+    <value>Se esperaba exactamente una notificación VectorChanged.</value>
+  </data>
+  <data name="TestErr_View_NotificationSenderMismatch" xml:space="preserve">
+    <value>VectorChanged debe informar la vista como remitente.</value>
+  </data>
+  <data name="TestErr_View_NotificationArgsMismatch" xml:space="preserve">
+    <value>VectorChanged debe reenviar la instancia original de argumentos.</value>
+  </data>
+  <data name="TestErr_View_NotificationArgsTypeMismatch" xml:space="preserve">
+    <value>Los argumentos reenviados deben implementar IVectorChangedEventArgs.</value>
+  </data>
+  <data name="TestErr_View_DoubleWrapNotificationMismatch" xml:space="preserve">
+    <value>Una vista envuelta dos veces debe elevar exactamente una notificación por nivel.</value>
+  </data>
+  <data name="TestErr_View_LatencyBudgetExceeded" xml:space="preserve">
+    <value>Leer 10000 elementos superó el presupuesto de latencia.</value>
+  </data>
+  <data name="TestErr_View_BigOViolation" xml:space="preserve">
+    <value>Size, GetAt e IndexOf deben seguir siendo O(1) al delegar.</value>
+  </data>
+  <data name="TestErr_View_FuzzSizeMismatch" xml:space="preserve">
+    <value>La mutación estocástica dejó la vista con un tamaño diferente.</value>
+  </data>
+  <data name="TestErr_View_FuzzItemMismatch" xml:space="preserve">
+    <value>La mutación estocástica dejó la vista con un elemento o índice diferente.</value>
+  </data>
+  <data name="TestErr_View_WatchdogExceeded" xml:space="preserve">
+    <value>La prueba estocástica superó su perro guardián de operaciones.</value>
+  </data>
+  <data name="TestErr_View_LifecycleEventAfterRelease" xml:space="preserve">
+    <value>Una vista liberada no debe reenviar notificaciones.</value>
+  </data>
+  <data name="TestErr_View_ReleaseMustDestroy" xml:space="preserve">
+    <value>La vista liberada debe destruirse aunque el vector subyacente todavía conserve su controlador de reenvío.</value>
+  </data>
+  <data name="TestErr_View_BackgroundThreadMismatch" xml:space="preserve">
+    <value>VectorChanged debe ejecutarse en el hilo que mutó el vector subyacente.</value>
+  </data>
+</root>

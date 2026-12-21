@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>AlStack.UnitTests</name>
+  </assembly>
+  <members>
+    <!-- Native text-engine test fixture -->
+    <member name="T:AlStack.Text.UnitTests.Engine.TestEngine">
+      <summary>Composes the native text model and editor state for focused unit tests.</summary>
+      <remarks>This fixture is test-only and is not part of the production API.</remarks>
+    </member>
+    <member name="F:AlStack.Text.UnitTests.Engine.TestEngine._model">
+      <summary>Stores the document model exercised by the fixture.</summary>
+    </member>
+    <member name="F:AlStack.Text.UnitTests.Engine.TestEngine._editorState">
+      <summary>Stores the editing state composed with the document model.</summary>
+    </member>
+    <member name="M:AlStack.Text.UnitTests.Engine.TestEngine.#ctor">
+      <summary>Initializes the fixture and registers it as the editor state's grapheme provider.</summary>
+    </member>
+    <member name="M:AlStack.Text.UnitTests.Engine.TestEngine.GetLine(System.UInt64)">
+      <summary>Returns a reference to the line at the specified zero-based index.</summary>
+      <param name="lineIndex">The zero-based line index.</param>
+      <returns>A reference to the requested line.</returns>
+    </member>
+    <member name="M:AlStack.Text.UnitTests.Engine.TestEngine.GetLineCount">
+      <summary>Returns the number of document lines.</summary>
+      <returns>The current line count.</returns>
+    </member>
+    <member name="M:AlStack.Text.UnitTests.Engine.TestEngine.GetCaretChar">
+      <summary>Returns the caret's zero-based character index on its current line.</summary>
+      <returns>The caret character index.</returns>
+    </member>
+    <member name="M:AlStack.Text.UnitTests.Engine.TestEngine.GetCaretLine">
+      <summary>Returns the caret's zero-based line index.</summary>
+      <returns>The caret line index.</returns>
+    </member>
+    <member name="M:AlStack.Text.UnitTests.Engine.TestEngine.HasSelection">
+      <summary>Indicates whether the editor state contains a selection.</summary>
+      <returns><see langword="true"/> when a selection exists; otherwise, <see langword="false"/>.</returns>
+    </member>
+    <member name="M:AlStack.Text.UnitTests.Engine.TestEngine.GetNormalizedSelection(System.UInt64@,System.UInt64@,System.UInt64@,System.UInt64@)">
+      <summary>Retrieves selection endpoints in document order.</summary>
+      <param name="outStartLine">Receives the zero-based starting line.</param>
+      <param name="outStartCharacter">Receives the starting character index.</param>
+      <param name="outEndLine">Receives the zero-based ending line.</param>
+      <param name="outEndCharacter">Receives the ending character index.</param>
+    </member>
+    <member name="M:AlStack.Text.UnitTests.Engine.TestEngine.SetSelectionStart(System.UInt64,System.UInt64)">
+      <summary>Sets the selection's starting endpoint.</summary>
+      <param name="lineIndex">The zero-based line index.</param>
+      <param name="characterIndex">The zero-based character index within the line.</param>
+    </member>
+    <member name="M:AlStack.Text.UnitTests.Engine.TestEngine.SetSelectionEnd(System.UInt64,System.UInt64)">
+      <summary>Sets the selection's ending endpoint.</summary>
+      <param name="lineIndex">The zero-based line index.</param>
+      <param name="characterIndex">The zero-based character index within the line.</param>
+    </member>
+    <member name="M:AlStack.Text.UnitTests.Engine.TestEngine.ClearSelection">
+      <summary>Clears the current selection.</summary>
+    </member>
+    <member name="M:AlStack.Text.UnitTests.Engine.TestEngine.SelectAll">
+      <summary>Selects the complete document.</summary>
+    </member>
+    <member name="M:AlStack.Text.UnitTests.Engine.TestEngine.MoveCaretToLineStart(System.Boolean)">
+      <summary>Moves the caret to the beginning of its current line.</summary>
+      <param name="extendSelection">Indicates whether the movement extends the current selection.</param>
+    </member>
+    <member name="M:AlStack.Text.UnitTests.Engine.TestEngine.MoveCaretToLineEnd(System.Boolean)">
+      <summary>Moves the caret to the end of its current line.</summary>
+      <param name="extendSelection">Indicates whether the movement extends the current selection.</param>
+    </member>
+    <member name="M:AlStack.Text.UnitTests.Engine.TestEngine.MoveCaret(System.Int64,System.Int64,System.Boolean)">
+      <summary>Moves the caret by signed line and character deltas.</summary>
+      <param name="lineDelta">The signed line delta.</param>
+      <param name="characterDelta">The signed character delta.</param>
+      <param name="extendSelection">Indicates whether the movement extends the current selection.</param>
+    </member>
+    <member name="M:AlStack.Text.UnitTests.Engine.TestEngine.DeleteSelection">
+      <summary>Deletes the selection and places the caret at its starting endpoint.</summary>
+    </member>
+    <member name="M:AlStack.Text.UnitTests.Engine.TestEngine.InsertText(std.wstring_view)">
+      <summary>Replaces the selection, or inserts text at the caret when no selection exists.</summary>
+      <param name="text">A non-owning view of the text to insert.</param>
+    </member>
+    <member name="M:AlStack.Text.UnitTests.Engine.TestEngine.GetGraphemeBoundaries(std.wstring_view,std.vector{System.UInt64}@)">
+      <summary>Appends the grapheme boundaries for the supplied text.</summary>
+      <param name="text">The text to analyze.</param>
+      <param name="outBoundaries">Receives zero and each subsequent grapheme boundary.</param>
+    </member>
+
+    <!-- Utilities -->
+    <member name="T:AlStack.UnitTests.Utilities.AsyncState">
+      <summary>Encapsulates state and exception information for asynchronous test operations executed on the UI thread.</summary>
+    </member>
+    <member name="F:AlStack.UnitTests.Utilities.AsyncState.dispatchException">
+      <summary>Stores any Platform::Exception thrown during the asynchronous dispatch.</summary>
+    </member>
+    <member name="F:AlStack.UnitTests.Utilities.AsyncState.cppException">
+      <summary>Stores the message of any standard C++ exception (std::exception) thrown during the asynchronous dispatch.</summary>
+    </member>
+
+    <!-- Methods (Note: standard C++ functions outside a class are not typically documented in .NET XML in a way that Visual Studio C# IntelliSense sees them easily, but we follow the structure) -->
+    <member name="M:AlStack.UnitTests.Utilities.GetLoc(System.Char*)">
+      <summary>Resolves localized strings using a thread-local COM cache to prevent MRT deadlocks and avoid cross-apartment COM violations.</summary>
+      <param name="resourceKey">The key of the resource to look up.</param>
+      <returns>The localized string.</returns>
+    </member>
+
+    <member name="M:AlStack.UnitTests.Utilities.RunOnUIThread(std.function{System.Void()})">
+      <summary>Orchestrates synchronous task execution on the XAML CoreDispatcher, implementing hardware shielding and watchdog timers to prevent deadlocks.</summary>
+      <param name="testCode">The lambda or function containing the test code to execute on the UI thread.</param>
+    </member>
+
+    <member name="M:AlStack.UnitTests.Utilities.AssertLatencyWithRetry(System.Int32,System.Int64,std.function{System.Int64()},System.Char*)">
+      <summary>Bypasses erratic VM scheduler delays by re-evaluating hardware-bound time measurements up to a designated retry limit.</summary>
+      <param name="maxRetries">The maximum number of times to retry the action if latency exceeds the allowed maximum.</param>
+      <param name="maxAllowedMs">The maximum allowed latency in milliseconds.</param>
+      <param name="testAction">The action to perform and measure.</param>
+      <param name="errorLocKey">The localization key for the error message if all retries fail.</param>
+    </member>
+  </members>
+</doc>

@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>AlStack.System.Native</id>
+    <version>0.1.0</version>
+    <authors>AlexisGross</authors>
+    <owners>AlexisGross</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <license type="expression">Apache-2.0</license>
+    <projectUrl>https://github.com/AlexisGross/AlStack</projectUrl>
+    <description>Native C++ system utilities: Hardware detection, SIMD capabilities, thread pool.</description>
+    <tags>C++ Native System Hardware SIMD</tags>
+    <dependencies />
+  </metadata>
+  <files>
+    <file src="AlStack.System.Native\**" target="" />
+  </files>
+</package>

@@ -7,6 +7,15 @@ charset = utf-8-bom
 insert_final_newline = false
 trim_trailing_whitespace = true
 
-# Markdown files
-[*.md]
-trim_trailing_whitespace = false
+# C++ sources use tabs
+[*.{h,cpp}]
+indent_style = tab
+
+# XAML uses spaces
+[*.xaml]
+indent_style = space
+indent_size = 4
+
+# GitHub workflow files must stay BOM-less (YAML spec)
+[*.{yml,yaml}]
+charset = utf-8

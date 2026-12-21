@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ErrInnerNull.Text" xml:space="preserve">
+    <value>El vector observable subyacente no puede ser nulo (parámetro 'innerVector').</value>
+  </data>
+  <data name="ErrIndexOfOutIndexNull.Text" xml:space="preserve">
+    <value>El índice de salida no puede ser nulo (parámetro 'outIndex').</value>
+  </data>
+  <data name="ErrSetAtDenied.Text" xml:space="preserve">
+    <value>ReadOnlyObservableVectorView no permite SetAt porque la vista es de solo lectura. Modifique el vector subyacente en su lugar.</value>
+  </data>
+  <data name="ErrInsertAtDenied.Text" xml:space="preserve">
+    <value>ReadOnlyObservableVectorView no permite InsertAt porque la vista es de solo lectura. Modifique el vector subyacente en su lugar.</value>
+  </data>
+  <data name="ErrRemoveAtDenied.Text" xml:space="preserve">
+    <value>ReadOnlyObservableVectorView no permite RemoveAt porque la vista es de solo lectura. Modifique el vector subyacente en su lugar.</value>
+  </data>
+  <data name="ErrAppendDenied.Text" xml:space="preserve">
+    <value>ReadOnlyObservableVectorView no permite Append porque la vista es de solo lectura. Modifique el vector subyacente en su lugar.</value>
+  </data>
+  <data name="ErrRemoveAtEndDenied.Text" xml:space="preserve">
+    <value>ReadOnlyObservableVectorView no permite RemoveAtEnd porque la vista es de solo lectura. Modifique el vector subyacente en su lugar.</value>
+  </data>
+  <data name="ErrClearDenied.Text" xml:space="preserve">
+    <value>ReadOnlyObservableVectorView no permite Clear porque la vista es de solo lectura. Modifique el vector subyacente en su lugar.</value>
+  </data>
+</root>

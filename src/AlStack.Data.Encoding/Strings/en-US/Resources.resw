@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>1.3</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="ErrUnknownTextEncoding.Text" xml:space="preserve">
+		<value>UwpEncodingAdapter: the TextEncoding value is not a defined enumeration member.</value>
+	</data>
+	<data name="ErrUnknownBaseNType.Text" xml:space="preserve">
+		<value>UwpEncodingAdapter: the BaseNType value is not a defined enumeration member.</value>
+	</data>
+	<data name="ErrUnknownComputeMode.Text" xml:space="preserve">
+		<value>UwpEncodingAdapter: the ComputeMode value is not a defined enumeration member.</value>
+	</data>
+	<data name="ErrCustomAlphabetNotAscii.Text" xml:space="preserve">
+		<value>AlStackBaseNProvider: the custom alphabet contains a character outside the ASCII range (U+0000â€“U+007F).</value>
+	</data>
+	<data name="ErrCryptoComputeModeUnsupported.Text" xml:space="preserve">
+		<value>WinRTCryptographicProvider: only ComputeMode.Scalar is supported (the operating-system API has no hardware backend selection).</value>
+	</data>
+	<data name="ErrCryptoBaseNTypeUnsupported.Text" xml:space="preserve">
+		<value>WinRTCryptographicProvider: only BaseNType.Base64 and BaseNType.Base16 are supported (CryptographicBuffer).</value>
+	</data>
+</root>

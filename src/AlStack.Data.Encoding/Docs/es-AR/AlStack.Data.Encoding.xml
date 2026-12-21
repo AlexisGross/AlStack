@@ -1,0 +1,522 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>AlStack.Data.Encoding</name>
+  </assembly>
+  <members>
+    <!-- Enums -->
+    <member name="T:AlStack.Data.Encoding.BaseNType">
+      <summary>Define los sistemas numéricos posicionales y los formatos de alfabeto compatibles a través del límite de Windows Runtime. Utiliza el esquema canónico (Radix * 100) + VariantId, lo que permite extraer la raíz de forma determinista mediante (valor / 100).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.BaseNType.AutoDetect">
+      <summary>Detecta automáticamente la base matemática y el alfabeto a partir de la carga de entrada.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.BaseNType.Base2">
+      <summary>Codificación Base2 (binaria) con alfabeto '0', '1' (raíz 2).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.BaseNType.Base8">
+      <summary>Codificación Base8 (octal) con alfabeto '0'-'7' (raíz 8).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.BaseNType.Base16">
+      <summary>Codificación Base16 (hexadecimal) en mayúsculas (RFC 4648 sección 8, raíz 16).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.BaseNType.Base16Lower">
+      <summary>Variante de codificación Base16 (hexadecimal) en minúsculas (raíz 16).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.BaseNType.Base32">
+      <summary>Codificación Base32 con alfabeto estándar (RFC 4648 sección 6, raíz 32).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.BaseNType.Base32Hex">
+      <summary>Codificación Base32 con alfabeto hexadecimal extendido (RFC 4648 sección 7, raíz 32).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.BaseNType.Base32Crockford">
+      <summary>Base32 de Crockford con su alfabeto reducido de ambigüedad y alias de decodificación tolerantes (raíz 32).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.BaseNType.Base32ZBase">
+      <summary>Alfabeto de codificación z-base-32 orientado a humanos (Tahoe-LAFS, raíz 32).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.BaseNType.Base32Geohash">
+      <summary>Alfabeto de indexación geoespacial Base32 Geohash (raíz 32).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.BaseNType.Base36">
+      <summary>Codificación Base36 alfanumérica insensible a mayúsculas '0'-'9', 'A'-'Z' (raíz 36).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.BaseNType.Base45">
+      <summary>Codificación Base45 alfanumérica con símbolos (RFC 9285, raíz 45).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.BaseNType.Base58Bitcoin">
+      <summary>Codificación Base58 con el alfabeto de Bitcoin (Satoshi Nakamoto, raíz 58).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.BaseNType.Base58Ripple">
+      <summary>Codificación Base58 con el alfabeto de Ripple (raíz 58).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.BaseNType.Base58Flickr">
+      <summary>Codificación Base58 con el alfabeto de Flickr (raíz 58).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.BaseNType.Base62">
+      <summary>Codificación Base62 alfanumérica segura para URL '0'-'9', 'a'-'z', 'A'-'Z' (raíz 62).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.BaseNType.Base64">
+      <summary>Codificación Base64 con alfabeto estándar (RFC 4648 sección 4, raíz 64).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.BaseNType.Base85Rfc1924">
+      <summary>Codificación Base85 con el alfabeto de representación IPv6 de RFC 1924 (raíz 85).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.BaseNType.Base85Ascii85">
+      <summary>Codificación Adobe Ascii85 (btoa / PostScript / PDF) con compresión de ceros/espacios por longitud de ejecución (raíz 85).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.BaseNType.Base85Z85">
+      <summary>Codificación de la especificación ZeroMQ Z85 segura para cadenas C (raíz 85).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.BaseNType.Base91">
+      <summary>Codificación de alta densidad basE91 de binario a ASCII (raíz 91).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.BaseNType.Custom">
+      <summary>Base matemática personalizada calculada mediante un alfabeto arbitrario provisto por el llamador.</summary>
+    </member>
+
+    <member name="T:AlStack.Data.Encoding.ComputeMode">
+      <summary>Especifica el backend de ejecución de hardware a utilizar para la codificación y decodificación de alto rendimiento a través del límite de Windows Runtime.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.ComputeMode.Scalar">
+      <summary>Ejecución escalar de un solo subproceso en CPU de propósito general.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.ComputeMode.ScalarBitManipulation">
+      <summary>Ejecución escalar en CPU acelerada por hardware utilizando instrucciones avanzadas de manipulación de bits (BMI1, BMI2, POPCNT, LZCNT, TZCNT).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.ComputeMode.SimdSse2">
+      <summary>Vectorización en CPU acelerada por hardware mediante instrucciones SSE2 (línea base para x64).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.ComputeMode.SimdSse3">
+      <summary>Vectorización en CPU acelerada por hardware mediante instrucciones SSE3.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.ComputeMode.SimdSsse3">
+      <summary>Vectorización en CPU acelerada por hardware mediante instrucciones SSSE3 (crucial para permutaciones de 128 bits).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.ComputeMode.SimdSse41">
+      <summary>Vectorización en CPU acelerada por hardware mediante instrucciones SSE4.1.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.ComputeMode.SimdSse42">
+      <summary>Vectorización en CPU acelerada por hardware mediante instrucciones SSE4.2.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.ComputeMode.SimdAvx">
+      <summary>Vectorización en CPU acelerada por hardware mediante instrucciones AVX.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.ComputeMode.SimdAvx2">
+      <summary>Vectorización en CPU acelerada por hardware mediante instrucciones AVX2 (estándar para 256 bits).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.ComputeMode.SimdAvx512">
+      <summary>Vectorización en CPU acelerada por hardware mediante instrucciones AVX-512.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.ComputeMode.SimdNeon">
+      <summary>Vectorización en CPU acelerada por hardware mediante instrucciones ARM NEON.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.ComputeMode.SimdSve">
+      <summary>Vectorización en CPU acelerada por hardware mediante ARM SVE (Scalable Vector Extension).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.ComputeMode.SimdSve2">
+      <summary>Vectorización en CPU acelerada por hardware mediante ARM SVE2.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.ComputeMode.GPU">
+      <summary>Pipeline de cómputo acelerado por hardware utilizando DirectCompute / GPU.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.ComputeMode.AutoSelectCpu">
+      <summary>Determina y selecciona automáticamente el conjunto de instrucciones de CPU óptimo (ignorando la GPU) según la interrogación de la CPU en tiempo de ejecución (CPUID).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.ComputeMode.AutoSelect">
+      <summary>Determina y selecciona automáticamente el backend óptimo absoluto, incluida la GPU si está disponible.</summary>
+    </member>
+
+    <member name="T:AlStack.Data.Encoding.TextEncoding">
+      <summary>Especifica el formato de codificación de caracteres utilizado para las conversiones entre cadenas y bytes a través del límite de Windows Runtime. Utiliza los identificadores de página de códigos (CPID) oficiales de Windows y .NET para la interoperabilidad directa con el sistema.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.TextEncoding.Default">
+      <summary>Codificación de reserva predeterminada del sistema.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.TextEncoding.UTF8">
+      <summary>Formato de Transformación Unicode (UTF) de longitud variable de 8 bits (CP_UTF8, RFC 3629).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.TextEncoding.UTF16LE">
+      <summary>Formato de Transformación Unicode de 16 bits en orden de bytes Little-Endian.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.TextEncoding.UTF16BE">
+      <summary>Formato de Transformación Unicode de 16 bits en orden de bytes Big-Endian.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.TextEncoding.UTF32LE">
+      <summary>Formato de Transformación Unicode de 32 bits de longitud fija en orden de bytes Little-Endian.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.TextEncoding.UTF32BE">
+      <summary>Formato de Transformación Unicode de 32 bits de longitud fija en orden de bytes Big-Endian.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.TextEncoding.ASCII">
+      <summary>Codificación de caracteres US-ASCII de 7 bits (ANSI X3.4).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.TextEncoding.UTF7">
+      <summary>Codificación UTF-7 modificada de 7 bits para mecanismos de transporte heredados (RFC 2152).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.TextEncoding.Windows1252">
+      <summary>Página de códigos ANSI Latin-1 de Europa Occidental de Windows (Windows-1252).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.TextEncoding.ISO_8859_1">
+      <summary>Codificación de caracteres de 8 bits ISO 8859-1 Latin-1 de Europa Occidental.</summary>
+    </member>
+
+    <!-- Delegates -->
+    <member name="T:AlStack.Data.Encoding.EncodingProgressHandler">
+      <summary>Representa una devolución de llamada de progreso notificada durante operaciones de codificación prolongadas.</summary>
+      <param name="processedBytes">La cantidad de bytes de origen procesados hasta el momento.</param>
+      <param name="totalBytes">La cantidad total de bytes de origen a procesar.</param>
+    </member>
+
+    <!-- Providers -->
+    <member name="T:AlStack.Data.Encoding.IBaseNProvider">
+      <summary>Define el contrato público de Windows Runtime para los servicios de codificación, decodificación y validación binario-a-texto BaseN.</summary>
+    </member>
+    <member name="M:AlStack.Data.Encoding.IBaseNProvider.Encode(System.String,AlStack.Data.Encoding.BaseNType,AlStack.Data.Encoding.TextEncoding,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode)">
+      <summary>Codifica una cadena de texto plano en una representación con formato BaseN.</summary>
+      <param name="plainText">La cadena de texto plano de origen a codificar.</param>
+      <param name="baseType">La base posicional matemática de destino y el formato de alfabeto.</param>
+      <param name="encoding">La codificación de caracteres utilizada para convertir el texto plano en bytes binarios sin procesar.</param>
+      <param name="useUrlSafeEncoding">Si es true, aplica sustituciones de alfabeto seguras para URL y nombres de archivo cuando se admiten.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <returns>Una cadena que contiene la carga codificada en BaseN.</returns>
+    </member>
+    <member name="M:AlStack.Data.Encoding.IBaseNProvider.Encode(System.String,AlStack.Data.Encoding.BaseNType,AlStack.Data.Encoding.TextEncoding,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode,AlStack.Data.Encoding.EncodingProgressHandler)">
+      <summary>Codifica una cadena de texto plano en una representación con formato BaseN, notificando el progreso a través del controlador provisto a medida que avanza la operación. Pase nullptr para no notificar progreso.</summary>
+      <param name="plainText">La cadena de texto plano de origen a codificar.</param>
+      <param name="baseType">La base posicional matemática de destino y el formato de alfabeto.</param>
+      <param name="encoding">La codificación de caracteres utilizada para convertir el texto plano en bytes binarios sin procesar.</param>
+      <param name="useUrlSafeEncoding">Si es true, aplica sustituciones de alfabeto seguras para URL y nombres de archivo cuando se admiten.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <param name="progress">El controlador invocado con (processedBytes, totalBytes) durante la codificación.</param>
+      <returns>Una cadena que contiene la carga codificada en BaseN.</returns>
+    </member>
+    <member name="M:AlStack.Data.Encoding.IBaseNProvider.Decode(System.String,AlStack.Data.Encoding.BaseNType,AlStack.Data.Encoding.TextEncoding,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode)">
+      <summary>Decodifica una cadena con formato BaseN de vuelta a su representación de texto plano original.</summary>
+      <param name="baseText">La cadena codificada en BaseN a decodificar.</param>
+      <param name="baseType">La base matemática y el alfabeto de la entrada codificada.</param>
+      <param name="encoding">El esquema de codificación de caracteres utilizado para interpretar el flujo de bytes decodificado.</param>
+      <param name="useUrlSafeEncoding">Si es true, analiza utilizando la sustitución de alfabeto segura para URL.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <returns>Una cadena que contiene el texto plano decodificado.</returns>
+    </member>
+    <member name="M:AlStack.Data.Encoding.IBaseNProvider.Decode(System.String,AlStack.Data.Encoding.BaseNType,AlStack.Data.Encoding.TextEncoding,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode,AlStack.Data.Encoding.EncodingProgressHandler)">
+      <summary>Decodifica una cadena con formato BaseN de vuelta a su representación de texto plano original, notificando el progreso a través del controlador provisto a medida que avanza la operación. Pase nullptr para no notificar progreso.</summary>
+      <param name="baseText">La cadena codificada en BaseN a decodificar.</param>
+      <param name="baseType">La base matemática y el alfabeto de la entrada codificada.</param>
+      <param name="encoding">El esquema de codificación de caracteres utilizado para interpretar el flujo de bytes decodificado.</param>
+      <param name="useUrlSafeEncoding">Si es true, analiza utilizando la sustitución de alfabeto segura para URL.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <param name="progress">El controlador invocado con (processedBytes, totalBytes) durante la decodificación.</param>
+      <returns>Una cadena que contiene el texto plano decodificado.</returns>
+    </member>
+    <member name="M:AlStack.Data.Encoding.IBaseNProvider.IsValid(System.String,AlStack.Data.Encoding.BaseNType,System.Boolean,System.String)">
+      <summary>Valida si la cadena dada cumple estrictamente con el alfabeto BaseN especificado sin asignar búferes intermedios.</summary>
+      <param name="baseText">La cadena a validar.</param>
+      <param name="baseType">La base matemática contra la que validar.</param>
+      <param name="useUrlSafeEncoding">Si es true, valida contra la variante de alfabeto segura para URL.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <returns>True si la cadena contiene únicamente caracteres válidos para el formato especificado; en caso contrario, false.</returns>
+    </member>
+    <member name="M:AlStack.Data.Encoding.IBaseNProvider.EncodeBytes(System.Byte[],AlStack.Data.Encoding.BaseNType,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode)">
+      <summary>Codifica una secuencia de bytes binarios sin procesar directamente en una cadena ASCII con formato BaseN, omitiendo cualquier capa de codificación de texto.</summary>
+      <param name="data">La secuencia de bytes binarios sin procesar contigua a codificar.</param>
+      <param name="baseType">La base posicional matemática de destino y el formato de alfabeto.</param>
+      <param name="useUrlSafeEncoding">Si es true, aplica sustituciones de alfabeto seguras para URL y nombres de archivo cuando se admiten.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <returns>Una cadena que contiene la carga codificada en BaseN.</returns>
+    </member>
+    <member name="M:AlStack.Data.Encoding.IBaseNProvider.DecodeStringToBytes(System.String,AlStack.Data.Encoding.BaseNType,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode)">
+      <summary>Decodifica una cadena con formato BaseN directamente en una secuencia de bytes binarios sin procesar, omitiendo cualquier capa de decodificación de texto. Esto permite el ida y vuelta sin pérdidas de cargas binarias arbitrarias (incluidos archivos que no son de texto).</summary>
+      <param name="baseText">La cadena codificada en BaseN a decodificar.</param>
+      <param name="baseType">La base matemática y el alfabeto de la entrada codificada.</param>
+      <param name="useUrlSafeEncoding">Si es true, analiza utilizando la sustitución de alfabeto segura para URL.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <returns>Una matriz de bytes que contiene la carga binaria decodificada.</returns>
+    </member>
+    <member name="M:AlStack.Data.Encoding.IBaseNProvider.EncodeBytes(System.Byte[],AlStack.Data.Encoding.BaseNType,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode,AlStack.Data.Encoding.EncodingProgressHandler)">
+      <summary>Codifica una secuencia de bytes binarios sin procesar directamente en una cadena ASCII con formato BaseN, notificando el progreso a través del controlador provisto a medida que avanza la operación. Pase nullptr para no notificar progreso.</summary>
+      <param name="data">La secuencia de bytes binarios sin procesar contigua a codificar.</param>
+      <param name="baseType">La base posicional matemática de destino y el formato de alfabeto.</param>
+      <param name="useUrlSafeEncoding">Si es true, aplica sustituciones de alfabeto seguras para URL y nombres de archivo cuando se admiten.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <param name="progress">El controlador invocado con (processedBytes, totalBytes) durante la codificación.</param>
+      <returns>Una cadena que contiene la carga codificada en BaseN.</returns>
+    </member>
+    <member name="M:AlStack.Data.Encoding.IBaseNProvider.DecodeStringToBytes(System.String,AlStack.Data.Encoding.BaseNType,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode,AlStack.Data.Encoding.EncodingProgressHandler)">
+      <summary>Decodifica una cadena con formato BaseN directamente en una secuencia de bytes binarios sin procesar, notificando el progreso a través del controlador provisto a medida que avanza la operación. Pase nullptr para no notificar progreso. Esta sobrecarga omite cualquier capa de decodificación de texto, lo que permite el ida y vuelta sin pérdidas de cargas binarias arbitrarias.</summary>
+      <param name="baseText">La cadena codificada en BaseN a decodificar.</param>
+      <param name="baseType">La base matemática y el alfabeto de la entrada codificada.</param>
+      <param name="useUrlSafeEncoding">Si es true, analiza utilizando la sustitución de alfabeto segura para URL.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <param name="progress">El controlador invocado con (processedBytes, totalBytes) durante la decodificación.</param>
+      <returns>Una matriz de bytes que contiene la carga binaria decodificada.</returns>
+    </member>
+
+    <member name="T:AlStack.Data.Encoding.AlStackBaseNProvider">
+      <summary>Proporciona una implementación de codificación y decodificación BaseN completamente administrada y portable que se ejecuta íntegramente en la CPU. Sirve como proveedor de referencia determinista para todas las raíces y alfabetos admitidos.</summary>
+    </member>
+    <member name="M:AlStack.Data.Encoding.AlStackBaseNProvider.#ctor">
+      <summary>Inicializa una nueva instancia de la clase AlStackBaseNProvider.</summary>
+    </member>
+    <member name="M:AlStack.Data.Encoding.AlStackBaseNProvider.Encode(System.String,AlStack.Data.Encoding.BaseNType,AlStack.Data.Encoding.TextEncoding,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode)">
+      <summary>Codifica una cadena de texto plano en una representación con formato BaseN.</summary>
+      <param name="plainText">La cadena de texto plano de origen a codificar.</param>
+      <param name="baseType">La base posicional matemática de destino y el formato de alfabeto.</param>
+      <param name="encoding">La codificación de caracteres utilizada para convertir el texto plano en bytes binarios sin procesar.</param>
+      <param name="useUrlSafeEncoding">Si es true, aplica sustituciones de alfabeto seguras para URL y nombres de archivo cuando se admiten.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <returns>La cadena BaseN codificada.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si la entrada tiene un formato incorrecto para el formato solicitado, si un valor de enumeración es desconocido o si <paramref name="customAlphabet"/> contiene un carácter que no es ASCII.</exception>
+      <exception cref="T:Platform.NotImplementedException">Se lanza si <paramref name="computeMode"/> solicita un backend de hardware no admitido o todavía no implementado.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.AlStackBaseNProvider.Encode(System.String,AlStack.Data.Encoding.BaseNType,AlStack.Data.Encoding.TextEncoding,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode,AlStack.Data.Encoding.EncodingProgressHandler)">
+      <summary>Codifica una cadena de texto plano en una representación con formato BaseN, notificando el progreso a través del controlador provisto a medida que avanza la operación.</summary>
+      <param name="plainText">La cadena de texto plano de origen a codificar.</param>
+      <param name="baseType">La base posicional matemática de destino y el formato de alfabeto.</param>
+      <param name="encoding">La codificación de caracteres utilizada para convertir el texto plano en bytes binarios sin procesar.</param>
+      <param name="useUrlSafeEncoding">Si es true, aplica sustituciones de alfabeto seguras para URL y nombres de archivo cuando se admiten.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <param name="progress">El controlador invocado con (processedBytes, totalBytes) durante la codificación.</param>
+      <returns>La cadena BaseN codificada.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si la entrada tiene un formato incorrecto para el formato solicitado, si un valor de enumeración es desconocido o si <paramref name="customAlphabet"/> contiene un carácter que no es ASCII.</exception>
+      <exception cref="T:Platform.NotImplementedException">Se lanza si <paramref name="computeMode"/> solicita un backend de hardware no admitido o todavía no implementado.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.AlStackBaseNProvider.Decode(System.String,AlStack.Data.Encoding.BaseNType,AlStack.Data.Encoding.TextEncoding,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode)">
+      <summary>Decodifica una cadena con formato BaseN de vuelta a su representación de texto plano original.</summary>
+      <param name="baseText">La cadena codificada en BaseN a decodificar.</param>
+      <param name="baseType">La base matemática y el alfabeto de la entrada codificada.</param>
+      <param name="encoding">El esquema de codificación de caracteres utilizado para interpretar el flujo de bytes decodificado.</param>
+      <param name="useUrlSafeEncoding">Si es true, analiza utilizando la sustitución de alfabeto segura para URL.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <returns>La cadena de texto plano decodificada.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si la entrada tiene un formato incorrecto para el formato solicitado, si un valor de enumeración es desconocido o si <paramref name="customAlphabet"/> contiene un carácter que no es ASCII.</exception>
+      <exception cref="T:Platform.NotImplementedException">Se lanza si <paramref name="computeMode"/> solicita un backend de hardware no admitido o todavía no implementado.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.AlStackBaseNProvider.Decode(System.String,AlStack.Data.Encoding.BaseNType,AlStack.Data.Encoding.TextEncoding,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode,AlStack.Data.Encoding.EncodingProgressHandler)">
+      <summary>Decodifica una cadena con formato BaseN de vuelta a su representación de texto plano original, notificando el progreso a través del controlador provisto a medida que avanza la operación.</summary>
+      <param name="baseText">La cadena codificada en BaseN a decodificar.</param>
+      <param name="baseType">La base matemática y el alfabeto de la entrada codificada.</param>
+      <param name="encoding">El esquema de codificación de caracteres utilizado para interpretar el flujo de bytes decodificado.</param>
+      <param name="useUrlSafeEncoding">Si es true, analiza utilizando la sustitución de alfabeto segura para URL.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <param name="progress">El controlador invocado con (processedBytes, totalBytes) durante la decodificación.</param>
+      <returns>La cadena de texto plano decodificada.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si la entrada tiene un formato incorrecto para el formato solicitado, si un valor de enumeración es desconocido o si <paramref name="customAlphabet"/> contiene un carácter que no es ASCII.</exception>
+      <exception cref="T:Platform.NotImplementedException">Se lanza si <paramref name="computeMode"/> solicita un backend de hardware no admitido o todavía no implementado.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.AlStackBaseNProvider.IsValid(System.String,AlStack.Data.Encoding.BaseNType,System.Boolean,System.String)">
+      <summary>Valida si la cadena dada cumple estrictamente con el alfabeto BaseN especificado.</summary>
+      <param name="baseText">La cadena a validar.</param>
+      <param name="baseType">La base matemática contra la que validar.</param>
+      <param name="useUrlSafeEncoding">Si es true, valida contra la variante de alfabeto segura para URL.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <returns>True si la cadena contiene únicamente caracteres válidos; en caso contrario, false.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si un valor de enumeración es desconocido o si <paramref name="customAlphabet"/> contiene un carácter que no es ASCII.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.AlStackBaseNProvider.EncodeBytes(System.Byte[],AlStack.Data.Encoding.BaseNType,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode)">
+      <summary>Codifica una secuencia de bytes binarios sin procesar directamente en una cadena ASCII con formato BaseN, omitiendo cualquier capa de codificación de texto.</summary>
+      <param name="data">La secuencia de bytes binarios sin procesar contigua a codificar.</param>
+      <param name="baseType">La base posicional matemática de destino y el formato de alfabeto.</param>
+      <param name="useUrlSafeEncoding">Si es true, aplica sustituciones de alfabeto seguras para URL y nombres de archivo cuando se admiten.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <returns>Una cadena que contiene la carga codificada en BaseN.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si la entrada tiene un formato incorrecto para el formato solicitado, si un valor de enumeración es desconocido o si <paramref name="customAlphabet"/> contiene un carácter que no es ASCII.</exception>
+      <exception cref="T:Platform.NotImplementedException">Se lanza si <paramref name="computeMode"/> solicita un backend de hardware no admitido o todavía no implementado.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.AlStackBaseNProvider.EncodeBytes(System.Byte[],AlStack.Data.Encoding.BaseNType,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode,AlStack.Data.Encoding.EncodingProgressHandler)">
+      <summary>Codifica una secuencia de bytes binarios sin procesar directamente en una cadena ASCII con formato BaseN, notificando el progreso a través del controlador provisto a medida que avanza la operación.</summary>
+      <param name="data">La secuencia de bytes binarios sin procesar contigua a codificar.</param>
+      <param name="baseType">La base posicional matemática de destino y el formato de alfabeto.</param>
+      <param name="useUrlSafeEncoding">Si es true, aplica sustituciones de alfabeto seguras para URL y nombres de archivo cuando se admiten.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <param name="progress">El controlador invocado con (processedBytes, totalBytes) durante la codificación.</param>
+      <returns>Una cadena que contiene la carga codificada en BaseN.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si la entrada tiene un formato incorrecto para el formato solicitado, si un valor de enumeración es desconocido o si <paramref name="customAlphabet"/> contiene un carácter que no es ASCII.</exception>
+      <exception cref="T:Platform.NotImplementedException">Se lanza si <paramref name="computeMode"/> solicita un backend de hardware no admitido o todavía no implementado.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.AlStackBaseNProvider.DecodeStringToBytes(System.String,AlStack.Data.Encoding.BaseNType,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode)">
+      <summary>Decodifica una cadena con formato BaseN directamente en una secuencia de bytes binarios sin procesar, omitiendo cualquier capa de decodificación de texto.</summary>
+      <param name="baseText">La cadena codificada en BaseN a decodificar.</param>
+      <param name="baseType">La base matemática y el alfabeto de la entrada codificada.</param>
+      <param name="useUrlSafeEncoding">Si es true, analiza utilizando la sustitución de alfabeto segura para URL.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <returns>Una matriz de bytes que contiene la carga binaria decodificada.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si la entrada tiene un formato incorrecto para el formato solicitado, si un valor de enumeración es desconocido o si <paramref name="customAlphabet"/> contiene un carácter que no es ASCII.</exception>
+      <exception cref="T:Platform.NotImplementedException">Se lanza si <paramref name="computeMode"/> solicita un backend de hardware no admitido o todavía no implementado.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.AlStackBaseNProvider.DecodeStringToBytes(System.String,AlStack.Data.Encoding.BaseNType,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode,AlStack.Data.Encoding.EncodingProgressHandler)">
+      <summary>Decodifica una cadena con formato BaseN directamente en una secuencia de bytes binarios sin procesar, notificando el progreso a través del controlador provisto a medida que avanza la operación.</summary>
+      <param name="baseText">La cadena codificada en BaseN a decodificar.</param>
+      <param name="baseType">La base matemática y el alfabeto de la entrada codificada.</param>
+      <param name="useUrlSafeEncoding">Si es true, analiza utilizando la sustitución de alfabeto segura para URL.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <param name="progress">El controlador invocado con (processedBytes, totalBytes) durante la decodificación.</param>
+      <returns>Una matriz de bytes que contiene la carga binaria decodificada.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si la entrada tiene un formato incorrecto para el formato solicitado, si un valor de enumeración es desconocido o si <paramref name="customAlphabet"/> contiene un carácter que no es ASCII.</exception>
+      <exception cref="T:Platform.NotImplementedException">Se lanza si <paramref name="computeMode"/> solicita un backend de hardware no admitido o todavía no implementado.</exception>
+    </member>
+
+    <member name="T:AlStack.Data.Encoding.WinRTCryptographicProvider">
+      <summary>Proporciona un proveedor de codificación y decodificación BaseN que delega las transformaciones primitivas a los servicios criptográficos y del sistema de Windows Runtime, optimizado para escenarios seguros y de alto rendimiento.</summary>
+    </member>
+    <member name="M:AlStack.Data.Encoding.WinRTCryptographicProvider.#ctor">
+      <summary>Inicializa una nueva instancia de la clase WinRTCryptographicProvider.</summary>
+    </member>
+    <member name="M:AlStack.Data.Encoding.WinRTCryptographicProvider.Encode(System.String,AlStack.Data.Encoding.BaseNType,AlStack.Data.Encoding.TextEncoding,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode)">
+      <summary>Codifica una cadena de texto plano en una representación con formato BaseN.</summary>
+      <param name="plainText">La cadena de texto plano de origen a codificar.</param>
+      <param name="baseType">La base posicional matemática de destino y el formato de alfabeto.</param>
+      <param name="encoding">La codificación de caracteres utilizada para convertir el texto plano en bytes binarios sin procesar.</param>
+      <param name="useUrlSafeEncoding">Si es true, aplica sustituciones de alfabeto seguras para URL y nombres de archivo cuando se admiten.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <returns>La cadena BaseN codificada.</returns>
+      <exception cref="T:Platform.NotImplementedException">Se lanza si <paramref name="computeMode"/> no es <c>ComputeMode::Scalar</c>, o si <paramref name="baseType"/> no es <c>BaseNType::Base64</c> ni <c>BaseNType::Base16</c>.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.WinRTCryptographicProvider.Encode(System.String,AlStack.Data.Encoding.BaseNType,AlStack.Data.Encoding.TextEncoding,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode,AlStack.Data.Encoding.EncodingProgressHandler)">
+      <summary>Codifica una cadena de texto plano en una representación con formato BaseN, notificando el progreso a través del controlador provisto a medida que avanza la operación.</summary>
+      <param name="plainText">La cadena de texto plano de origen a codificar.</param>
+      <param name="baseType">La base posicional matemática de destino y el formato de alfabeto.</param>
+      <param name="encoding">La codificación de caracteres utilizada para convertir el texto plano en bytes binarios sin procesar.</param>
+      <param name="useUrlSafeEncoding">Si es true, aplica sustituciones de alfabeto seguras para URL y nombres de archivo cuando se admiten.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <param name="progress">El controlador invocado con (processedBytes, totalBytes) durante la codificación.</param>
+      <returns>La cadena BaseN codificada.</returns>
+      <exception cref="T:Platform.NotImplementedException">Se lanza si <paramref name="computeMode"/> no es <c>ComputeMode::Scalar</c>, o si <paramref name="baseType"/> no es <c>BaseNType::Base64</c> ni <c>BaseNType::Base16</c>.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.WinRTCryptographicProvider.Decode(System.String,AlStack.Data.Encoding.BaseNType,AlStack.Data.Encoding.TextEncoding,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode)">
+      <summary>Decodifica una cadena con formato BaseN de vuelta a su representación de texto plano original.</summary>
+      <param name="baseText">La cadena codificada en BaseN a decodificar.</param>
+      <param name="baseType">La base matemática y el alfabeto de la entrada codificada.</param>
+      <param name="encoding">El esquema de codificación de caracteres utilizado para interpretar el flujo de bytes decodificado.</param>
+      <param name="useUrlSafeEncoding">Si es true, analiza utilizando la sustitución de alfabeto segura para URL.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <returns>La cadena de texto plano decodificada.</returns>
+      <exception cref="T:Platform.NotImplementedException">Se lanza si <paramref name="computeMode"/> no es <c>ComputeMode::Scalar</c>, o si <paramref name="baseType"/> no es <c>BaseNType::Base64</c> ni <c>BaseNType::Base16</c>.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.WinRTCryptographicProvider.Decode(System.String,AlStack.Data.Encoding.BaseNType,AlStack.Data.Encoding.TextEncoding,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode,AlStack.Data.Encoding.EncodingProgressHandler)">
+      <summary>Decodifica una cadena con formato BaseN de vuelta a su representación de texto plano original, notificando el progreso a través del controlador provisto a medida que avanza la operación.</summary>
+      <param name="baseText">La cadena codificada en BaseN a decodificar.</param>
+      <param name="baseType">La base matemática y el alfabeto de la entrada codificada.</param>
+      <param name="encoding">El esquema de codificación de caracteres utilizado para interpretar el flujo de bytes decodificado.</param>
+      <param name="useUrlSafeEncoding">Si es true, analiza utilizando la sustitución de alfabeto segura para URL.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <param name="progress">El controlador invocado con (processedBytes, totalBytes) durante la decodificación.</param>
+      <returns>La cadena de texto plano decodificada.</returns>
+      <exception cref="T:Platform.NotImplementedException">Se lanza si <paramref name="computeMode"/> no es <c>ComputeMode::Scalar</c>, o si <paramref name="baseType"/> no es <c>BaseNType::Base64</c> ni <c>BaseNType::Base16</c>.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.WinRTCryptographicProvider.IsValid(System.String,AlStack.Data.Encoding.BaseNType,System.Boolean,System.String)">
+      <summary>Valida si la cadena dada cumple estrictamente con el alfabeto BaseN especificado.</summary>
+      <param name="baseText">La cadena a validar.</param>
+      <param name="baseType">La base matemática contra la que validar.</param>
+      <param name="useUrlSafeEncoding">Si es true, valida contra la variante de alfabeto segura para URL.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <returns>True si la cadena contiene únicamente caracteres válidos; en caso contrario, false.</returns>
+    </member>
+    <member name="M:AlStack.Data.Encoding.WinRTCryptographicProvider.EncodeBytes(System.Byte[],AlStack.Data.Encoding.BaseNType,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode)">
+      <summary>Codifica una secuencia de bytes binarios sin procesar directamente en una cadena ASCII con formato BaseN, omitiendo cualquier capa de codificación de texto.</summary>
+      <param name="data">La secuencia de bytes binarios sin procesar contigua a codificar.</param>
+      <param name="baseType">La base posicional matemática de destino y el formato de alfabeto.</param>
+      <param name="useUrlSafeEncoding">Si es true, aplica sustituciones de alfabeto seguras para URL y nombres de archivo cuando se admiten.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <returns>Una cadena que contiene la carga codificada en BaseN.</returns>
+      <exception cref="T:Platform.NotImplementedException">Se lanza si <paramref name="computeMode"/> no es <c>ComputeMode::Scalar</c>, o si <paramref name="baseType"/> no es <c>BaseNType::Base64</c> ni <c>BaseNType::Base16</c>.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.WinRTCryptographicProvider.EncodeBytes(System.Byte[],AlStack.Data.Encoding.BaseNType,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode,AlStack.Data.Encoding.EncodingProgressHandler)">
+      <summary>Codifica una secuencia de bytes binarios sin procesar directamente en una cadena ASCII con formato BaseN, notificando el progreso a través del controlador provisto a medida que avanza la operación.</summary>
+      <param name="data">La secuencia de bytes binarios sin procesar contigua a codificar.</param>
+      <param name="baseType">La base posicional matemática de destino y el formato de alfabeto.</param>
+      <param name="useUrlSafeEncoding">Si es true, aplica sustituciones de alfabeto seguras para URL y nombres de archivo cuando se admiten.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <param name="progress">El controlador invocado con (processedBytes, totalBytes) durante la codificación.</param>
+      <returns>Una cadena que contiene la carga codificada en BaseN.</returns>
+      <exception cref="T:Platform.NotImplementedException">Se lanza si <paramref name="computeMode"/> no es <c>ComputeMode::Scalar</c>, o si <paramref name="baseType"/> no es <c>BaseNType::Base64</c> ni <c>BaseNType::Base16</c>.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.WinRTCryptographicProvider.DecodeStringToBytes(System.String,AlStack.Data.Encoding.BaseNType,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode)">
+      <summary>Decodifica una cadena con formato BaseN directamente en una secuencia de bytes binarios sin procesar, omitiendo cualquier capa de decodificación de texto.</summary>
+      <param name="baseText">La cadena codificada en BaseN a decodificar.</param>
+      <param name="baseType">La base matemática y el alfabeto de la entrada codificada.</param>
+      <param name="useUrlSafeEncoding">Si es true, analiza utilizando la sustitución de alfabeto segura para URL.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <returns>Una matriz de bytes que contiene la carga binaria decodificada.</returns>
+      <exception cref="T:Platform.NotImplementedException">Se lanza si <paramref name="computeMode"/> no es <c>ComputeMode::Scalar</c>, o si <paramref name="baseType"/> no es <c>BaseNType::Base64</c> ni <c>BaseNType::Base16</c>.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.WinRTCryptographicProvider.DecodeStringToBytes(System.String,AlStack.Data.Encoding.BaseNType,System.Boolean,System.String,AlStack.Data.Encoding.ComputeMode,AlStack.Data.Encoding.EncodingProgressHandler)">
+      <summary>Decodifica una cadena con formato BaseN directamente en una secuencia de bytes binarios sin procesar, notificando el progreso a través del controlador provisto a medida que avanza la operación.</summary>
+      <param name="baseText">La cadena codificada en BaseN a decodificar.</param>
+      <param name="baseType">La base matemática y el alfabeto de la entrada codificada.</param>
+      <param name="useUrlSafeEncoding">Si es true, analiza utilizando la sustitución de alfabeto segura para URL.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de destino (Scalar, SIMD, GPU).</param>
+      <param name="progress">El controlador invocado con (processedBytes, totalBytes) durante la decodificación.</param>
+      <returns>Una matriz de bytes que contiene la carga binaria decodificada.</returns>
+      <exception cref="T:Platform.NotImplementedException">Se lanza si <paramref name="computeMode"/> no es <c>ComputeMode::Scalar</c>, o si <paramref name="baseType"/> no es <c>BaseNType::Base64</c> ni <c>BaseNType::Base16</c>.</exception>
+    </member>
+
+    <!-- Adapters -->
+    <member name="T:AlStack.Data.Encoding.UwpEncodingAdapter">
+      <summary>Proporciona rutinas de puente arquitectónico entre las estructuras de datos estándar de C++ nativo (std::vector&lt;uint8_t&gt;, std::wstring_view) y los tipos de proyección ABI de Windows Runtime (Platform::String^).</summary>
+    </member>
+    <member name="M:AlStack.Data.Encoding.UwpEncodingAdapter.#ctor">
+      <summary>Constructor predeterminado eliminado. El tipo expone únicamente operaciones estáticas.</summary>
+      <exception cref="T:Platform.AccessDeniedException">Siempre se produce porque el tipo no puede instanciarse.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.UwpEncodingAdapter.StringToBytes(System.String,AlStack.Data.Encoding.Native.TextEncoding)">
+      <summary>Convierte un segmento inmutable de cadena ancha en un vector de bytes sin procesar utilizando el esquema de codificación de caracteres especificado.</summary>
+      <param name="wstr">El segmento de cadena ancha de origen a convertir.</param>
+      <param name="encoding">El esquema de codificación de texto binario de destino.</param>
+      <returns>Un vector de bytes que contiene la representación binaria codificada.</returns>
+      <exception cref="T:std::invalid_argument">Se lanza si la entrada no es una secuencia válida en la codificación especificada.</exception>
+      <exception cref="T:std::system_error">Se lanza con <c>std::errc::not_supported</c> si la codificación no es compatible.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.UwpEncodingAdapter.BytesToString(std.vector{System.Byte}@,AlStack.Data.Encoding.Native.TextEncoding)">
+      <summary>Decodifica un vector de bytes sin procesar en una instancia de String de Windows Runtime utilizando el esquema de codificación de caracteres especificado.</summary>
+      <param name="bytes">El búfer de bytes contiguo a decodificar.</param>
+      <param name="encoding">El esquema de codificación de texto binario utilizado por el búfer de bytes.</param>
+      <returns>Un Platform::String^ administrado que contiene el texto decodificado.</returns>
+      <exception cref="T:std::invalid_argument">Se lanza si la entrada no es una secuencia válida en la codificación especificada.</exception>
+      <exception cref="T:std::system_error">Se lanza con <c>std::errc::not_supported</c> si la codificación no es compatible.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.UwpEncodingAdapter.MapTextEncoding(AlStack.Data.Encoding.TextEncoding)">
+      <summary>Asigna un valor público de TextEncoding de WinRT a su equivalente nativo del motor de C++.</summary>
+      <param name="encoding">El valor de enumeración del límite de WinRT.</param>
+      <returns>El valor de enumeración del motor nativo correspondiente.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si <paramref name="encoding"/> no es un valor definido de la enumeración.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.UwpEncodingAdapter.MapBaseNType(AlStack.Data.Encoding.BaseNType)">
+      <summary>Asigna un valor público de BaseNType de WinRT a su equivalente nativo del motor de C++.</summary>
+      <param name="baseNType">El valor de enumeración del límite de WinRT.</param>
+      <returns>El valor de enumeración del motor nativo correspondiente.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si <paramref name="baseNType"/> no es un valor definido de la enumeración.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.UwpEncodingAdapter.MapComputeMode(AlStack.Data.Encoding.ComputeMode)">
+      <summary>Asigna un valor público de ComputeMode de WinRT a su equivalente nativo del motor de C++.</summary>
+      <param name="computeMode">El valor de enumeración del límite de WinRT.</param>
+      <returns>El valor de enumeración del motor nativo correspondiente.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si <paramref name="computeMode"/> no es un valor definido de la enumeración.</exception>
+    </member>
+  </members>
+</doc>

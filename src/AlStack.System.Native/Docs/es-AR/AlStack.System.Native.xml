@@ -1,0 +1,351 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>AlStack.System.Native</name>
+  </assembly>
+  <members>
+    <!-- CpuFeatures -->
+    <member name="T:AlStack.System.Native.CpuFeature">
+      <summary>Máscara de bits fuertemente tipada de las extensiones del conjunto de instrucciones de CPU y los indicadores de características arquitectónicas detectados. Los bits se separan por familia de arquitectura de destino (x86/x64 frente a ARM64) dentro de un único entero de 64 bits.</summary>
+    </member>
+    <member name="F:AlStack.System.Native.CpuFeature.None">
+      <summary>Indica que no hay características de aceleración por hardware o que el conjunto de características no está inicializado.</summary>
+    </member>
+    <member name="F:AlStack.System.Native.CpuFeature.X86Sse2">
+      <summary>Streaming SIMD Extensions 2 (enteros de 128 bits y punto flotante de doble precisión).</summary>
+    </member>
+    <member name="F:AlStack.System.Native.CpuFeature.X86Sse3">
+      <summary>Streaming SIMD Extensions 3 (operaciones horizontales, aritmética compleja asimétrica).</summary>
+    </member>
+    <member name="F:AlStack.System.Native.CpuFeature.X86Ssse3">
+      <summary>Supplemental Streaming SIMD Extensions 3 (permutación de bytes mediante PSHUFB, alineación de enteros empaquetados).</summary>
+    </member>
+    <member name="F:AlStack.System.Native.CpuFeature.X86Sse41">
+      <summary>Streaming SIMD Extensions 4.1 (productos punto, operaciones de mezcla, instrucciones de redondeo).</summary>
+    </member>
+    <member name="F:AlStack.System.Native.CpuFeature.X86Sse42">
+      <summary>Streaming SIMD Extensions 4.2 (instrucciones de procesamiento de cadenas y texto, CRC32).</summary>
+    </member>
+    <member name="F:AlStack.System.Native.CpuFeature.X86Avx">
+      <summary>Advanced Vector Extensions (operaciones vectoriales de punto flotante de 256 bits, codificación de prefijo VEX).</summary>
+    </member>
+    <member name="F:AlStack.System.Native.CpuFeature.X86Avx2">
+      <summary>Advanced Vector Extensions 2 (operaciones vectoriales de enteros de 256 bits, difusión, desplazamientos por elemento).</summary>
+    </member>
+    <member name="F:AlStack.System.Native.CpuFeature.X86Avx512F">
+      <summary>AVX-512 Foundation (registros vectoriales de 512 bits ZMM0-ZMM31, registros de máscara de operaciones k0-k7, prefijo EVEX).</summary>
+    </member>
+    <member name="F:AlStack.System.Native.CpuFeature.X86Avx512Bw">
+      <summary>AVX-512 Byte and Word Instructions (operaciones vectoriales de 512 bits sobre enteros de 8 y 16 bits).</summary>
+    </member>
+    <member name="F:AlStack.System.Native.CpuFeature.X86Avx512Vbmi">
+      <summary>AVX-512 Vector Byte Manipulation Instructions (permutación y búsquedas en tablas de bytes entre carriles mediante VPERMB).</summary>
+    </member>
+    <member name="F:AlStack.System.Native.CpuFeature.X86Bmi1">
+      <summary>Bit Manipulation Instruction Set 1 (ANDN, BEXTR, BLSI, BLSMSK, BLSR, TZCNT).</summary>
+    </member>
+    <member name="F:AlStack.System.Native.CpuFeature.X86Bmi2">
+      <summary>Bit Manipulation Instruction Set 2 (BZHI, MULX, PDEP, PEXT, RORX, SARX, SHLX, SHRX).</summary>
+    </member>
+    <member name="F:AlStack.System.Native.CpuFeature.X86Popcnt">
+      <summary>Instrucción de conteo de población por hardware (POPCNT) para calcular pesos de Hamming.</summary>
+    </member>
+    <member name="F:AlStack.System.Native.CpuFeature.ArmNeon">
+      <summary>Unidad de ejecución vectorial de 128 bits ARM Advanced SIMD (NEON).</summary>
+    </member>
+    <member name="F:AlStack.System.Native.CpuFeature.ArmSve">
+      <summary>ARM Scalable Vector Extension (arquitectura vectorial de longitud variable de 128 a 2048 bits).</summary>
+    </member>
+    <member name="F:AlStack.System.Native.CpuFeature.ArmSve2">
+      <summary>ARM Scalable Vector Extension 2 (DSP de enteros extendido, manipulación de bits y procesamiento de cadenas).</summary>
+    </member>
+    <member name="M:AlStack.System.Native.operator|(AlStack.System.Native.CpuFeature,AlStack.System.Native.CpuFeature)">
+      <summary>Calcula la unión OR bit a bit de dos máscaras de características de CPU.</summary>
+      <param name="a">La primera máscara de características operando.</param>
+      <param name="b">La segunda máscara de características operando.</param>
+      <returns>Una nueva máscara CpuFeature que representa la unión de ambos operandos.</returns>
+    </member>
+    <member name="M:AlStack.System.Native.operator&amp;(AlStack.System.Native.CpuFeature,AlStack.System.Native.CpuFeature)">
+      <summary>Calcula la intersección AND bit a bit de dos máscaras de características de CPU.</summary>
+      <param name="a">La primera máscara de características operando.</param>
+      <param name="b">La segunda máscara de características operando.</param>
+      <returns>Una nueva máscara CpuFeature que representa las características comunes presentes en ambos operandos.</returns>
+    </member>
+    <member name="M:AlStack.System.Native.operator^(AlStack.System.Native.CpuFeature,AlStack.System.Native.CpuFeature)">
+      <summary>Calcula la diferencia simétrica XOR bit a bit de dos máscaras de características de CPU.</summary>
+      <param name="a">La primera máscara de características operando.</param>
+      <param name="b">La segunda máscara de características operando.</param>
+      <returns>Una nueva máscara CpuFeature que contiene las características presentes en exactamente un operando.</returns>
+    </member>
+    <member name="M:AlStack.System.Native.operator~(AlStack.System.Native.CpuFeature)">
+      <summary>Calcula la inversión NOT bit a bit de una máscara de características de CPU.</summary>
+      <param name="a">La máscara de características operando a invertir.</param>
+      <returns>La máscara CpuFeature invertida bit a bit.</returns>
+    </member>
+    <member name="M:AlStack.System.Native.operator|=(AlStack.System.Native.CpuFeature@,AlStack.System.Native.CpuFeature)">
+      <summary>Asigna la unión OR bit a bit de dos máscaras de características de CPU al operando izquierdo.</summary>
+      <param name="a">La máscara de características de destino.</param>
+      <param name="b">La máscara de características a combinar.</param>
+      <returns>Referencia a la máscara de destino actualizada.</returns>
+    </member>
+    <member name="M:AlStack.System.Native.operator&amp;=(AlStack.System.Native.CpuFeature@,AlStack.System.Native.CpuFeature)">
+      <summary>Asigna la intersección AND bit a bit de dos máscaras de características de CPU al operando izquierdo.</summary>
+      <param name="a">La máscara de características de destino.</param>
+      <param name="b">La máscara de características a intersectar.</param>
+      <returns>Referencia a la máscara de destino actualizada.</returns>
+    </member>
+    <member name="M:AlStack.System.Native.operator^=(AlStack.System.Native.CpuFeature@,AlStack.System.Native.CpuFeature)">
+      <summary>Asigna la diferencia XOR bit a bit de dos máscaras de características de CPU al operando izquierdo.</summary>
+      <param name="a">La máscara de características de destino.</param>
+      <param name="b">La máscara de características a diferenciar.</param>
+      <returns>Referencia a la máscara de destino actualizada.</returns>
+    </member>
+    <member name="M:AlStack.System.Native.HasFeature(AlStack.System.Native.CpuFeature,AlStack.System.Native.CpuFeature)">
+      <summary>Evalúa si todos los indicadores de características del procesador especificados en la máscara requerida están presentes en el conjunto de características.</summary>
+      <param name="features">La colección de indicadores de características del procesador disponibles.</param>
+      <param name="required">Los indicadores de características obligatorios a evaluar.</param>
+      <returns>True si cada bit de required está establecido en features y required no es None; en caso contrario, false.</returns>
+    </member>
+
+    <!-- CpuInformation -->
+    <member name="T:AlStack.System.Native.CpuInformation">
+      <summary>Interroga el procesador físico del host en tiempo de ejecución y actúa como la fuente de verdad autoritativa de las extensiones del conjunto de instrucciones del procesador, la topología física y los metadatos del proveedor.</summary>
+    </member>
+    <member name="M:AlStack.System.Native.CpuInformation.#ctor">
+      <summary>Constructor predeterminado eliminado. El tipo expone únicamente operaciones estáticas.</summary>
+      <exception cref="T:Platform.AccessDeniedException">Siempre se produce porque el tipo no puede instanciarse.</exception>
+    </member>
+    <member name="M:AlStack.System.Native.CpuInformation.GetFeatures">
+      <summary>Obtiene la unión de la máscara de bits de todas las extensiones del conjunto de instrucciones de hardware compatibles con la CPU actual. Los resultados se evalúan una vez en la primera invocación y se almacenan en caché de forma inmutable durante la vida útil del proceso.</summary>
+      <returns>Una máscara de bits CpuFeature que identifica las capacidades del procesador detectadas.</returns>
+    </member>
+    <member name="M:AlStack.System.Native.CpuInformation.IsSupported(AlStack.System.Native.CpuFeature)">
+      <summary>Determina si todas las extensiones del conjunto de instrucciones especificadas en la máscara requerida son físicamente compatibles con la CPU del host y están habilitadas por el kernel del sistema operativo subyacente.</summary>
+      <param name="required">Las características obligatorias del procesador a validar.</param>
+      <returns>True si todas las características solicitadas están disponibles y habilitadas; en caso contrario, false.</returns>
+    </member>
+    <member name="M:AlStack.System.Native.CpuInformation.GetLogicalProcessorCount">
+      <summary>Obtiene el recuento total de contextos de ejecución de procesadores lógicos visibles para el proceso actual.</summary>
+      <returns>El número de procesadores lógicos activos.</returns>
+    </member>
+    <member name="M:AlStack.System.Native.CpuInformation.GetPhysicalCoreCount">
+      <summary>Obtiene el recuento total de núcleos de ejecución físicos del procesador colapsando las unidades de Simultaneous Multithreading (SMT).</summary>
+      <returns>El número de núcleos físicos de CPU, o el recuento de procesadores lógicos si no se puede determinar la topología física.</returns>
+    </member>
+    <member name="M:AlStack.System.Native.CpuInformation.GetVendorAndBrand">
+      <summary>Obtiene la cadena de identificación completa de marca y modelo del procesador según lo informado por CPUID.</summary>
+      <returns>Una cadena ASCII formateada que contiene información del proveedor y la marca de la CPU.</returns>
+    </member>
+
+    <!-- ComputeBackend -->
+    <member name="T:AlStack.System.Native.ComputeBackend">
+      <summary>Identifica el backend de ejecución de hardware seleccionado para procesar tareas de cómputo. Define el nivel de ejecución de la CPU, abarcando lógica escalar portable y extensiones SIMD vectoriales.</summary>
+    </member>
+    <member name="F:AlStack.System.Native.ComputeBackend.AutoSelect">
+      <summary>Heurística dinámica que resuelve el backend de CPU compatible óptimo.</summary>
+    </member>
+    <member name="F:AlStack.System.Native.ComputeBackend.AutoSelectCpu">
+      <summary>Heurística dinámica que resuelve el conjunto de instrucciones vectorial o escalar más alto disponible en la CPU.</summary>
+    </member>
+    <member name="F:AlStack.System.Native.ComputeBackend.ScalarStandard">
+      <summary>Algoritmo escalar portable universal que opera sobre registros enteros estándar sin dependencias de SIMD.</summary>
+    </member>
+    <member name="F:AlStack.System.Native.ComputeBackend.ScalarBmi2">
+      <summary>Backend de manipulación de bits por hardware que aprovecha las instrucciones x86 PDEP y PEXT (BMI2).</summary>
+    </member>
+    <member name="F:AlStack.System.Native.ComputeBackend.SimdSse2">
+      <summary>Backend vectorial heredado de 128 bits que se ejecuta mediante Streaming SIMD Extensions 2.</summary>
+    </member>
+    <member name="F:AlStack.System.Native.ComputeBackend.SimdSsse3">
+      <summary>Backend vectorial de 128 bits que aprovecha las instrucciones de permutación de bytes (PSHUFB) mediante SSSE3.</summary>
+    </member>
+    <member name="F:AlStack.System.Native.ComputeBackend.SimdAvx2">
+      <summary>Backend vectorial de 256 bits que se ejecuta mediante Advanced Vector Extensions 2.</summary>
+    </member>
+    <member name="F:AlStack.System.Native.ComputeBackend.SimdAvx512">
+      <summary>Backend vectorial de 512 bits que aprovecha las extensiones AVX-512 Foundation, Byte/Word y VBMI.</summary>
+    </member>
+    <member name="F:AlStack.System.Native.ComputeBackend.SimdNeon">
+      <summary>Backend vectorial de 128 bits que se ejecuta mediante instrucciones ARM Advanced SIMD (NEON).</summary>
+    </member>
+    <member name="F:AlStack.System.Native.ComputeBackend.SimdSve">
+      <summary>Backend vectorial de longitud variable que se ejecuta mediante ARM Scalable Vector Extension.</summary>
+    </member>
+    <member name="F:AlStack.System.Native.ComputeBackend.SimdSve2">
+      <summary>Backend vectorial de longitud variable que se ejecuta mediante ARM Scalable Vector Extension 2.</summary>
+    </member>
+
+    <!-- ThreadingModel -->
+    <member name="T:AlStack.System.Native.ThreadingModel">
+      <summary>Especifica las políticas de concurrencia y asignación de subprocesos aplicadas durante el despacho de cargas de trabajo de cómputo.</summary>
+    </member>
+    <member name="F:AlStack.System.Native.ThreadingModel.Auto">
+      <summary>Determina automáticamente la concurrencia de subprocesos según el recuento de núcleos físicos de la CPU y el tamaño de la carga de trabajo.</summary>
+    </member>
+    <member name="F:AlStack.System.Native.ThreadingModel.SingleThreaded">
+      <summary>Impone la ejecución sincrónica de un solo subproceso en el subproceso llamador sin delegación al grupo de subprocesos.</summary>
+    </member>
+    <member name="F:AlStack.System.Native.ThreadingModel.AllThreads">
+      <summary>Distribuye la ejecución entre todos los procesadores lógicos disponibles visibles para el proceso.</summary>
+    </member>
+    <member name="F:AlStack.System.Native.ThreadingModel.CustomThreadCount">
+      <summary>Implementa la ejecución en un recuento de subprocesos personalizado especificado por el desarrollador en ExecutionConfig.</summary>
+    </member>
+
+    <!-- ExecutionConfig -->
+    <member name="T:AlStack.System.Native.ExecutionConfig">
+      <summary>Define la configuración canónica de ejecución y las opciones de despacho pasadas a los motores de cómputo, controlando la selección de backend, la concurrencia de subprocesos y la anulación del recuento de subprocesos.</summary>
+    </member>
+    <member name="F:AlStack.System.Native.ExecutionConfig.Backend">
+      <summary>Backend de cómputo de hardware de destino solicitado para la ejecución.</summary>
+    </member>
+    <member name="F:AlStack.System.Native.ExecutionConfig.Threading">
+      <summary>Política de concurrencia de subprocesos que guía la asignación del grupo de subprocesos.</summary>
+    </member>
+    <member name="F:AlStack.System.Native.ExecutionConfig.ThreadCount">
+      <summary>Recuento de subprocesos explícito solicitado cuando Threading está configurado como CustomThreadCount; ignorado en caso contrario.</summary>
+    </member>
+
+    <!-- Dispatcher -->
+    <member name="T:AlStack.System.Native.Dispatcher">
+      <summary>Motor de arbitraje de capacidades de hardware que resuelve las políticas de ComputeBackend y ThreadingModel solicitadas contra los indicadores de características de la CPU del host y la topología del sistema. Impone un comportamiento determinista de fallo inmediato: solicitar un backend no compatible genera std::system_error(errc::not_supported) sin reservas silenciosas.</summary>
+    </member>
+    <member name="M:AlStack.System.Native.Dispatcher.#ctor">
+      <summary>Constructor predeterminado eliminado. El tipo expone únicamente operaciones estáticas.</summary>
+      <exception cref="T:Platform.AccessDeniedException">Siempre se produce porque el tipo no puede instanciarse.</exception>
+    </member>
+    <member name="M:AlStack.System.Native.Dispatcher.ResolveBackend(AlStack.System.Native.ComputeBackend,AlStack.System.Native.CpuFeature)">
+      <summary>Resuelve un ComputeBackend solicitado en una ruta de ejecución de hardware concreta compatible con la CPU del host. Para AutoSelect y AutoSelectCpu, selecciona el nivel SIMD más alto disponible (por ejemplo, AVX-512 -> AVX2 -> SSSE3 -> SSE2 en x86, o SVE2 -> SVE -> NEON en ARM). Si se solicita un backend explícito pero no es compatible, genera std::system_error.</summary>
+      <param name="requested">El modo de backend de cómputo deseado.</param>
+      <param name="features">La máscara de características de CPU contra la que evaluar (por defecto, las características de hardware almacenadas en caché).</param>
+      <returns>El ComputeBackend concreto resuelto.</returns>
+      <exception cref="T:std::system_error">Se produce con errc::not_supported si el backend solicitado no puede ejecutarse en este hardware.</exception>
+    </member>
+    <member name="M:AlStack.System.Native.Dispatcher.IsBackendSupported(AlStack.System.Native.ComputeBackend,AlStack.System.Native.CpuFeature)">
+      <summary>Evalúa si un ComputeBackend específico es físicamente compatible y ejecutable en el hardware actual. Para SimdAvx512, requiere estrictamente que X86Avx512F, X86Avx512Bw y X86Avx512Vbmi estén todos presentes.</summary>
+      <param name="backend">El backend a inspeccionar.</param>
+      <param name="features">La máscara de características de CPU contra la que evaluar (por defecto, las características de hardware almacenadas en caché).</param>
+      <returns>True si el backend es ejecutable; en caso contrario, false.</returns>
+    </member>
+    <member name="M:AlStack.System.Native.Dispatcher.ResolveThreadCount(AlStack.System.Native.ExecutionConfig@)">
+      <summary>Resuelve el recuento efectivo de subprocesos de trabajo dictado por el ExecutionConfig especificado. Asigna SingleThreaded a 1, AllThreads al recuento de procesadores lógicos, CustomThreadCount a config.ThreadCount (mínimo 1) y Auto al recuento de núcleos físicos.</summary>
+      <param name="config">La configuración de ejecución que contiene las políticas de subprocesos.</param>
+      <returns>El recuento resuelto de subprocesos de trabajo activos.</returns>
+      <remarks>noexcept.</remarks>
+    </member>
+    <member name="M:AlStack.System.Native.Dispatcher.ToString(AlStack.System.Native.ComputeBackend)">
+      <summary>Obtiene la representación de cadena legible por humanos de un identificador ComputeBackend.</summary>
+      <param name="backend">El backend de cómputo a convertir en cadena.</param>
+      <returns>Una cadena terminada en nulo que contiene el nombre del backend, o "Unknown".</returns>
+    </member>
+
+    <!-- ThreadPool -->
+    <member name="T:AlStack.System.Native.ThreadPool">
+      <summary>Grupo de subprocesos de robo de trabajo de alto rendimiento que presenta colas por trabajador alineadas a la caché, afinidad de inserción del propietario local del subproceso, ejecución paralela por lotes colaborativa y suspensión inactiva sin sobrecarga. Diseñado para paralelizar bloques SIMD masivos y canalizaciones de cómputo con latencia mínima.</summary>
+    </member>
+    <member name="M:AlStack.System.Native.ThreadPool.#ctor(System.UInt32)">
+      <summary>Inicializa el grupo de subprocesos y genera el recuento especificado de subprocesos de trabajo. Si threadCount es 0, el grupo se dimensiona automáticamente para coincidir con el recuento de núcleos físicos del procesador.</summary>
+      <param name="threadCount">El número de subprocesos de trabajo a instanciar, o 0 para dimensionamiento automático.</param>
+      <exception cref="T:std::system_error">Se lanza si no se puede iniciar un hilo de trabajo.</exception>
+      <exception cref="T:std::bad_alloc">Se lanza si no se pueden asignar las colas o los hilos.</exception>
+    </member>
+    <member name="M:AlStack.System.Native.ThreadPool.~ThreadPool">
+      <summary>Destruye el grupo de subprocesos, garantizando que todos los subprocesos de trabajo pendientes se unan y terminen correctamente.</summary>
+    </member>
+    <member name="M:AlStack.System.Native.ThreadPool.Enqueue(std.function{void}@)">
+      <summary>Pone en cola una tarea asincrónica para su ejecución en el grupo de subprocesos. Si se invoca desde un subproceso de trabajo existente que pertenece a este grupo, la tarea se inserta directamente en la cola LIFO local del subproceso. Si se invoca externamente, se selecciona una cola de destino por turno rotativo.</summary>
+      <param name="task">El funtor de tarea a programar.</param>
+      <exception cref="T:std::system_error">Se lanza con <c>std::errc::operation_canceled</c> si el grupo ya se cerró.</exception>
+    </member>
+    <member name="M:AlStack.System.Native.ThreadPool.ParallelFor(System.UInt32,std.function{void,System.UInt32}@)">
+      <summary>Despacha una carga de trabajo dividida en fragmentos en chunkCount tareas, bloqueando el subproceso llamador hasta que todos los fragmentos hayan terminado su ejecución. El subproceso llamador colabora activamente en la ejecución de las tareas restantes mediante robo de trabajo mientras espera la finalización del lote.</summary>
+      <param name="chunkCount">El número total de fragmentos discretos a ejecutar.</param>
+      <param name="body">Funtor invocado para cada índice de fragmento desde 0 hasta chunkCount - 1.</param>
+      <remarks>Ejecuta todos los fragmentos en el hilo que llama cuando <paramref name="chunkCount"/> es 1, el grupo no tiene hilos de trabajo o el grupo ya se cerró.</remarks>
+      <exception cref="T:std::exception">Vuelve a lanzar la primera excepción producida por algún fragmento, una vez que terminaron todos.</exception>
+    </member>
+    <member name="M:AlStack.System.Native.ThreadPool.Shutdown">
+      <summary>Señala a todos los subprocesos de trabajo que terminen el procesamiento y los une de forma sincrónica. Es seguro llamarlo varias veces; las invocaciones posteriores no tienen efecto.</summary>
+    </member>
+    <member name="M:AlStack.System.Native.ThreadPool.Size">
+      <summary>Obtiene el número total de subprocesos de trabajo activos administrados por el grupo.</summary>
+      <returns>El tamaño del grupo de subprocesos.</returns>
+      <remarks>noexcept.</remarks>
+    </member>
+
+    <!-- WorkStealingQueue -->
+    <member name="T:AlStack.System.Native.WorkStealingQueue">
+      <summary>Cola de robo de trabajo basada en bloqueo diseñada para subprocesos de trabajo individuales dentro de un ThreadPool. Alineada a un límite de 64 bytes para erradicar por completo el falso uso compartido en las líneas de caché L1/L2 de las CPU modernas. Admite inserción y extracción LIFO de baja latencia para el subproceso propietario (maximizando la localidad de caché de la CPU) y robo FIFO concurrente para los subprocesos víctimas.</summary>
+    </member>
+    <member name="M:AlStack.System.Native.WorkStealingQueue.#ctor">
+      <summary>Construye una cola de robo de trabajo vacía.</summary>
+    </member>
+    <member name="M:AlStack.System.Native.WorkStealingQueue.~WorkStealingQueue">
+      <summary>Destruye la cola y libera todo el estado interno.</summary>
+    </member>
+    <member name="M:AlStack.System.Native.WorkStealingQueue.Push(std.function{void})">
+      <summary>Inserta una tarea al frente de la cola (orden LIFO para la localidad de caché del trabajador local). Seguro para subprocesos.</summary>
+      <param name="task">El funtor de tarea a insertar en la cola.</param>
+    </member>
+    <member name="M:AlStack.System.Native.WorkStealingQueue.TryPop">
+      <summary>Extrae una tarea del frente de la cola (LIFO para el subproceso propietario). Seguro para subprocesos.</summary>
+      <returns>La tarea extraída, o std::nullopt si la cola está vacía.</returns>
+    </member>
+    <member name="M:AlStack.System.Native.WorkStealingQueue.TrySteal">
+      <summary>Roba una tarea del final de la cola (orden FIFO para minimizar la contención con el propietario). Seguro para subprocesos.</summary>
+      <returns>La tarea robada, o std::nullopt si la cola está vacía.</returns>
+    </member>
+    <member name="M:AlStack.System.Native.WorkStealingQueue.Empty">
+      <summary>Comprueba si la cola contiene tareas pendientes. Seguro para subprocesos.</summary>
+      <returns>True si la cola no tiene tareas; en caso contrario, false.</returns>
+    </member>
+
+    <!-- AlignedAllocator -->
+    <member name="T:AlStack.System.Native.AlignedAllocator`2">
+      <summary>Asignador de memoria C++17 de alto rendimiento que garantiza una asignación de memoria alineada a un límite de bytes especificado. Esencial para cargas de trabajo SIMD vectoriales (por ejemplo, alineación de 32 bytes para AVX2, alineación de 64 bytes para AVX-512) para evitar penalizaciones por división de línea de caché y divisiones de límite de página. Cumple con el concepto Allocator de la biblioteca estándar de C++.</summary>
+      <typeparam name="T">El tipo de elementos asignados por este asignador.</typeparam>
+      <typeparam name="Alignment">El límite de bytes al que se alinean los bloques asignados. Debe ser una potencia de dos y al menos sizeof(void*).</typeparam>
+    </member>
+    <member name="M:AlStack.System.Native.AlignedAllocator`2.#ctor">
+      <summary>Construye una instancia de AlignedAllocator sin estado.</summary>
+      <remarks>noexcept.</remarks>
+    </member>
+    <member name="M:AlStack.System.Native.AlignedAllocator`2.#ctor(AlStack.System.Native.AlignedAllocator{`0,`1}@)">
+      <summary>Construye por copia un AlignedAllocator a partir de una instancia existente de un tipo de elemento diferente.</summary>
+      <remarks>noexcept.</remarks>
+    </member>
+    <member name="M:AlStack.System.Native.AlignedAllocator`2.allocate(System.UInt64)">
+      <summary>Asigna memoria no inicializada para n elementos de tipo T alineada al límite de bytes solicitado.</summary>
+      <param name="elementCount">El número de objetos contiguos de tipo T a asignar.</param>
+      <returns>Un puntero tipado al primer elemento del bloque de memoria alineado, o nullptr si n == 0.</returns>
+      <exception cref="T:std::bad_array_new_length">Se produce si el recuento total de bytes excede los límites numéricos.</exception>
+      <exception cref="T:std::bad_alloc">Se produce si el sistema operativo no proporciona memoria alineada.</exception>
+    </member>
+    <member name="M:AlStack.System.Native.AlignedAllocator`2.deallocate(System.IntPtr,System.UInt64)">
+      <summary>Libera memoria previamente asignada mediante allocate.</summary>
+      <param name="elementPointer">Puntero al bloque de memoria alineado a liberar. Si es nullptr, no se realiza ninguna operación.</param>
+      <param name="elementCount">El número de elementos solicitados previamente durante la asignación (no se utiliza para la desasignación alineada).</param>
+      <remarks>noexcept.</remarks>
+    </member>
+    <member name="M:AlStack.System.Native.AlignedAllocator`2.construct(`0*,``0)">
+      <summary>Construye un objeto de tipo U en el lugar de la dirección asignada mediante placement new.</summary>
+      <param name="elementPointer">Puntero a la ubicación de memoria no inicializada.</param>
+      <param name="args">Argumentos reenviados directamente al constructor de U.</param>
+    </member>
+    <member name="M:AlStack.System.Native.AlignedAllocator`2.destroy(`0*)">
+      <summary>Invoca el destructor del objeto ubicado en el puntero especificado sin desasignar memoria.</summary>
+      <param name="elementPointer">Puntero a la instancia del objeto activo.</param>
+      <remarks>noexcept.</remarks>
+    </member>
+    <member name="M:AlStack.System.Native.operator==(AlStack.System.Native.AlignedAllocator{`0,`1}@,AlStack.System.Native.AlignedAllocator{`0,`1}@)">
+      <summary>Operador de comparación de igualdad para especializaciones de AlignedAllocator. Como AlignedAllocator carece completamente de estado, dos instancias cualesquiera con alineación idéntica son intercambiables.</summary>
+      <returns>True incondicionalmente.</returns>
+      <remarks>noexcept.</remarks>
+    </member>
+    <member name="M:AlStack.System.Native.operator!=(AlStack.System.Native.AlignedAllocator{`0,`1}@,AlStack.System.Native.AlignedAllocator{`0,`1}@)">
+      <summary>Operador de comparación de desigualdad para especializaciones de AlignedAllocator.</summary>
+      <returns>False incondicionalmente.</returns>
+      <remarks>noexcept.</remarks>
+    </member>
+  </members>
+</doc>

@@ -1,4 +1,7 @@
-﻿name: Build, Test & Publish
+name: Build, Test & Publish
+
+permissions:
+  contents: read
 
 on:
   push:
@@ -12,11 +15,11 @@ on:
         type: boolean
         required: true
         default: false
-      version_number:
-        description: 'Version to publish (e.g., 0.1.0)'
+      packages:
+        description: 'Comma-separated package IDs to pack/publish (empty = all)'
         type: string
         required: false
-        default: '0.1.0'
+        default: 'AlStack.Text,AlStack.UI.Xaml.Controls'
 
 jobs:
   build-and-test:
@@ -43,67 +46,101 @@ jobs:
     - name: Restore NuGet Packages
       run: nuget restore AlStack.sln
 
-    - name: Build Library for Production (Release)
+    - name: Build Solution (Release)
       run: >
-        msbuild AlStack.UI.Xaml.Controls\AlStack.UI.Xaml.Controls.vcxproj 
-        /p:SolutionDir="${{ github.workspace }}\\" 
-        /p:Configuration=Release 
-        /p:Platform=${{ matrix.platform }} 
-        /p:UapAppxPackageBuildMode=CI 
-        /p:AppxBundle=Never 
-        /p:AppxPackageSigningEnabled=false 
-        /t:Rebuild
-
-    - name: Build UWP Unit Tests (Debug)
-      # Microsoft's UWP Unit Test framework does not support ARM64.
-      if: matrix.platform != 'ARM64'
-      run: >
-        msbuild AlStack.sln 
-        /p:Configuration=UnitTestDebug 
-        /p:Platform=${{ matrix.platform }} 
-        /p:UapAppxPackageBuildMode=CI 
-        /p:AppxPackageValidationEnabled=false 
-        /p:AppxBundle=Never 
-        /p:AppxPackageSigningEnabled=false 
+        msbuild AlStack.sln
+        /p:Configuration=Release
+        /p:Platform=${{ matrix.platform }}
+        /p:PlatformToolset=v143
+        /p:UapAppxPackageBuildMode=CI
+        /p:AppxBundle=Never
+        /p:AppxPackageSigningEnabled=false
+        /p:SignManifests=false
         /t:Build
+        /m
 
-    - name: Run UWP Unit Tests via VSTest
-      # Microsoft's UWP Unit Test framework does not support ARM64.
-      # If the runner is ARM64, execute the ARM 32-bit tests instead.
-      if: matrix.platform != 'ARM64' && ((runner.arch == 'X64' && (matrix.platform == 'x64' || matrix.platform == 'x86')) || (runner.arch == 'ARM64' && matrix.platform == 'ARM'))
+    - name: Build unit test profile
+      if: matrix.platform == 'x64'
+      run: >
+        msbuild AlStack.sln
+        /p:Configuration=UnitTestRelease
+        /p:Platform=x64
+        /p:PlatformToolset=v143
+        /p:UapAppxPackageBuildMode=CI
+        /p:AppxBundle=Never
+        /p:AppxPackageSigningEnabled=false
+        /p:SignManifests=false
+        /t:Build
+        /m
+
+    - name: Run UWP unit tests via VSTest
+      if: matrix.platform == 'x64'
       shell: pwsh
       run: |
-        $recipe = Get-ChildItem -Path . -Recurse -Filter "AlStack.UnitTests.build.appxrecipe" | Where-Object { $_.FullName -match "UnitTestDebug" } | Select-Object -First 1
-        if ($recipe) {
-            & vstest.console.exe $recipe.FullName /Framework:FrameworkUap10 /InIsolation /logger:trx
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-        } else {
-            Write-Error "Could not find appxrecipe for Unit Tests"
+        $testProjects = @(
+          "AlStack.Text.UnitTests",
+          "AlStack.Data.Encoding.UnitTests",
+          "AlStack.System.UnitTests"
+        )
+        foreach ($testProject in $testProjects) {
+          $projectOutput = Join-Path ".artifacts\bin\UnitTestRelease\x64" $testProject
+          $recipe = Get-ChildItem -Path $projectOutput -Filter "$testProject.build.appxrecipe" -File -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($null -eq $recipe) {
+            Write-Error "Could not find the UnitTestRelease appxrecipe for $testProject under $projectOutput"
             exit 1
+          }
+          & vstest.console.exe $recipe.FullName /Framework:FrameworkUap10 /InIsolation /logger:trx /ResultsDirectory:TestResults
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         }
 
-    - name: Gather Production Artifacts (DLL, PDB, XML)
+    - name: Upload test results
+      if: always() && matrix.platform == 'x64'
+      uses: actions/upload-artifact@v4
+      with:
+        name: test-results-${{ github.run_attempt }}
+        path: TestResults/**/*.trx
+        if-no-files-found: ignore
+        retention-days: 7
+
+    - name: Build unit test utilities (Debug)
+      if: github.event_name == 'workflow_dispatch' && inputs.publish_to_nuget == true
+      run: >
+        msbuild AlStack.sln
+        /p:Configuration=Debug
+        /p:Platform=${{ matrix.platform }}
+        /p:PlatformToolset=v143
+        /p:UapAppxPackageBuildMode=CI
+        /p:AppxBundle=Never
+        /p:AppxPackageSigningEnabled=false
+        /p:SignManifests=false
+        /t:Tests\AlStack_UnitTests_Utilities
+        /m
+
+    - name: Check Release Outputs
       if: github.event_name == 'workflow_dispatch' && inputs.publish_to_nuget == true
       shell: pwsh
       run: |
-        New-Item -Path "staging" -ItemType Directory -Force
-        # Recursively locates generated binaries to prevent issues with custom OutDir paths
-        Get-ChildItem -Path . -Recurse -File | Where-Object { 
-          $_.Extension -match '^\.(dll|winmd|pri|xml|pdb)$' -and $_.FullName -match 'Release' -and $_.FullName -notmatch 'obj|Intermediate|UnitTests' 
-        } | Copy-Item -Destination "staging\" -Force
+        $outputRoot = ".artifacts\bin\Release\${{ matrix.platform }}"
+        $firstOutput = Get-ChildItem -LiteralPath $outputRoot -Force -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($null -eq $firstOutput) {
+          throw "No Release outputs were found for ${{ matrix.platform }} at $outputRoot."
+        }
 
-    - name: Upload Release Artifacts to GitHub
+    - name: Upload architecture outputs
       if: github.event_name == 'workflow_dispatch' && inputs.publish_to_nuget == true
       uses: actions/upload-artifact@v4
       with:
-        name: binaries-${{ matrix.platform }}
-        path: staging/
+        name: release-${{ matrix.platform }}
+        path: |
+          .artifacts/bin/Release/${{ matrix.platform }}/
+          .artifacts/bin/Debug/${{ matrix.platform }}/AlStack.UnitTests.Utilities/
+        include-hidden-files: true
         retention-days: 1
 
   publish-nuget:
     name: Pack & Publish (OIDC)
     needs: build-and-test
-    if: github.event_name == 'workflow_dispatch' && inputs.publish_to_nuget == true
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_to_nuget == true && github.ref == 'refs/heads/main'
     runs-on: windows-2022
     permissions:
       id-token: write
@@ -116,40 +153,63 @@ jobs:
     - name: Download Artifacts
       uses: actions/download-artifact@v4
       with:
-        path: temp_artifacts
+        pattern: release-*
+        path: .artifacts/ci-build-outputs
+        merge-multiple: false
+
+    - name: Restore architecture output layout
+      shell: pwsh
+      run: |
+        $artifactRoot = ".artifacts\ci-build-outputs"
+        $binaryRoot = ".artifacts\bin"
+        $releaseArtifacts = @(Get-ChildItem -LiteralPath $artifactRoot -Directory -Filter "release-*")
+        if ($releaseArtifacts.Count -eq 0) {
+          throw "No architecture build artifacts were downloaded."
+        }
+        # Each artifact holds the Release/<architecture> and Debug/<architecture> folders of .artifacts/bin.
+        New-Item -ItemType Directory -Path $binaryRoot -Force | Out-Null
+        foreach ($releaseArtifact in $releaseArtifacts) {
+          Copy-Item -Path (Join-Path $releaseArtifact.FullName "*") -Destination $binaryRoot -Recurse -Force
+        }
 
     - name: Setup NuGet
       uses: nuget/setup-nuget@v2
 
-    - name: Prepare NuGet Folder Structure (lib/runtimes)
+    - name: Stage & Pack NuGet Packages
+      shell: pwsh
+      env:
+        PACKAGE_IDS: ${{ inputs.packages }}
+      run: |
+        $pkgList = @()
+        if (-not [string]::IsNullOrWhiteSpace($env:PACKAGE_IDS)) {
+          $pkgList = $env:PACKAGE_IDS.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" }
+        }
+        $params = @{
+          Action = "pack"
+          Config = "Release"
+          Pack   = $true
+        }
+        if ($pkgList.Count -gt 0) {
+          $params["Packages"] = $pkgList
+        }
+        & .\Packaging\NuGet\Stage-NuGet.ps1 @params
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+    - name: Read package version
+      id: package-version
       shell: pwsh
       run: |
-        New-Item -Path ".NuGet\lib\uap10.0" -ItemType Directory -Force
-        New-Item -Path ".NuGet\runtimes\win10-x86\native" -ItemType Directory -Force
-        New-Item -Path ".NuGet\runtimes\win10-x64\native" -ItemType Directory -Force
-        New-Item -Path ".NuGet\runtimes\win10-arm\native" -ItemType Directory -Force
-        New-Item -Path ".NuGet\runtimes\win10-arm64\native" -ItemType Directory -Force
-        
-        # Copy package metadata files (README)
-        Copy-Item -Path "README.md" -Destination ".NuGet\" -Force
-        
-        # Copy common files (winmd, pri, xml) to lib. We only need one copy since they are architecture-independent.
-        Copy-Item -Path "temp_artifacts\binaries-x64\*.winmd" -Destination ".NuGet\lib\uap10.0\" -Force
-        Copy-Item -Path "temp_artifacts\binaries-x64\*.pri" -Destination ".NuGet\lib\uap10.0\" -Force
-        Copy-Item -Path "temp_artifacts\binaries-x64\*.xml" -Destination ".NuGet\lib\uap10.0\" -Force
-        
-        # Copy native binaries (dll, pdb) to runtimes
-        Copy-Item -Path "temp_artifacts\binaries-x86\*.dll" -Destination ".NuGet\runtimes\win10-x86\native\" -Force
-        Copy-Item -Path "temp_artifacts\binaries-x86\*.pdb" -Destination ".NuGet\runtimes\win10-x86\native\" -Force
-        Copy-Item -Path "temp_artifacts\binaries-x64\*.dll" -Destination ".NuGet\runtimes\win10-x64\native\" -Force
-        Copy-Item -Path "temp_artifacts\binaries-x64\*.pdb" -Destination ".NuGet\runtimes\win10-x64\native\" -Force
-        Copy-Item -Path "temp_artifacts\binaries-ARM\*.dll" -Destination ".NuGet\runtimes\win10-arm\native\" -Force
-        Copy-Item -Path "temp_artifacts\binaries-ARM\*.pdb" -Destination ".NuGet\runtimes\win10-arm\native\" -Force
-        Copy-Item -Path "temp_artifacts\binaries-ARM64\*.dll" -Destination ".NuGet\runtimes\win10-arm64\native\" -Force
-        Copy-Item -Path "temp_artifacts\binaries-ARM64\*.pdb" -Destination ".NuGet\runtimes\win10-arm64\native\" -Force
-
-    - name: Create NuGet Package (.nupkg)
-      run: nuget pack .NuGet/AlStack.nuspec -Version ${{ inputs.version_number }} -OutputDirectory out/
+        $nuspecFiles = @(Get-ChildItem -LiteralPath "Packaging\NuGet" -Filter "*.nuspec" -File)
+        $packageVersions = @(
+          foreach ($nuspecFile in $nuspecFiles) {
+            [xml]$nuspec = Get-Content -LiteralPath $nuspecFile.FullName -Raw
+            $nuspec.package.metadata.version
+          }
+        ) | Select-Object -Unique
+        if ($packageVersions.Count -ne 1 -or [string]::IsNullOrWhiteSpace($packageVersions[0])) {
+          throw "All NuGet manifests must declare the same non-empty package version."
+        }
+        "value=$($packageVersions[0])" >> $env:GITHUB_OUTPUT
 
     - name: OIDC NuGet Login
       uses: NuGet/login@v1
@@ -157,16 +217,24 @@ jobs:
       with:
         user: AlexisGross
 
-    - name: Push Package to NuGet.org
-      run: >
-        dotnet nuget push out/*.nupkg 
-        --source https://api.nuget.org/v3/index.json 
-        --api-key "${{ steps.login.outputs.NUGET_API_KEY }}"
+    - name: Push Packages to NuGet.org
+      shell: pwsh
+      env:
+        NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+      run: |
+        $packages = @(Get-ChildItem -Path ".artifacts\NuGetOut\*.nupkg" -File)
+        if ($packages.Count -eq 0) {
+          throw "No NuGet packages were generated."
+        }
+        foreach ($package in $packages) {
+          dotnet nuget push $package.FullName --source https://api.nuget.org/v3/index.json --api-key $env:NUGET_API_KEY --skip-duplicate
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        }
 
-    - name: Create GitHub Release with Changelog
+    - name: Create GitHub Release
       uses: softprops/action-gh-release@v2
       with:
-        tag_name: v${{ inputs.version_number }}
-        name: Release v${{ inputs.version_number }}
-        files: out/*.nupkg
+        tag_name: v${{ steps.package-version.outputs.value }}
+        name: AlStack v${{ steps.package-version.outputs.value }}
+        files: .artifacts/NuGetOut/*.nupkg
         generate_release_notes: true

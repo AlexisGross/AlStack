@@ -1,0 +1,322 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>AlStack.Text</name>
+  </assembly>
+  <members>
+    <!-- ITextShapingProvider -->
+    <member name="T:AlStack.Text.ITextShapingProvider">
+      <summary>Define el contrato para un origen externo de modelado de texto capaz de resolver los límites físicos de los grupos de grafemas Unicode. Las implementaciones suelen basarse en un motor de modelado de fuentes (por ejemplo, las métricas de grupos de DirectWrite) para garantizar que la navegación del cursor y las operaciones de eliminación nunca dividan pares de subrogados, emojis combinados o ligaduras complejas.</summary>
+    </member>
+    <member name="M:AlStack.Text.ITextShapingProvider.GetGraphemeBoundaries(System.String)">
+      <summary>Calcula los índices de caracteres de base cero que representan los límites de todos los grupos de grafemas del texto proporcionado.</summary>
+      <param name="text">La cadena que se va a analizar para obtener los límites de grafemas.</param>
+      <returns>La matriz ordenada de índices de cursor aceptables.</returns>
+      <remarks>Las implementaciones deben garantizar que la matriz devuelta incluya tanto el inicio absoluto (0) como el final absoluto (longitud del texto) en orden estrictamente ascendente.</remarks>
+    </member>
+
+    <!-- TextEditResult -->
+    <member name="T:AlStack.Text.TextEditResult">
+      <summary>Tipo de valor que describe los efectos secundarios medibles de una mutación del documento. Proporciona todos los datos que las capas de presentación necesitan para realizar invalidaciones quirúrgicas de diseño y notificar a los servicios de texto.</summary>
+    </member>
+    <member name="F:AlStack.Text.TextEditResult.StartOffset">
+      <summary>El desplazamiento absoluto de caracteres donde comenzó la mutación (coordenada previa a la mutación).</summary>
+    </member>
+    <member name="F:AlStack.Text.TextEditResult.RemovedCharacters">
+      <summary>El número total de caracteres eliminados por la mutación.</summary>
+    </member>
+    <member name="F:AlStack.Text.TextEditResult.LinesRemoved">
+      <summary>El número de líneas lógicas eliminadas por la mutación.</summary>
+    </member>
+    <member name="F:AlStack.Text.TextEditResult.LinesAdded">
+      <summary>El número de líneas lógicas insertadas por la mutación.</summary>
+    </member>
+
+    <!-- DocumentSelection -->
+    <member name="T:AlStack.Text.DocumentSelection">
+      <summary>Tipo de valor que describe los límites normalizados y estrictamente ordenados de una selección de texto.</summary>
+    </member>
+    <member name="F:AlStack.Text.DocumentSelection.IsActive">
+      <summary>Indica si existe una selección activa que abarca uno o más caracteres.</summary>
+    </member>
+    <member name="F:AlStack.Text.DocumentSelection.StartLine">
+      <summary>El índice de la línea superior de la selección.</summary>
+    </member>
+    <member name="F:AlStack.Text.DocumentSelection.StartCharacter">
+      <summary>El índice del carácter situado más a la izquierda en la línea inicial.</summary>
+    </member>
+    <member name="F:AlStack.Text.DocumentSelection.EndLine">
+      <summary>El índice de la línea inferior de la selección.</summary>
+    </member>
+    <member name="F:AlStack.Text.DocumentSelection.EndCharacter">
+      <summary>El índice del carácter situado más a la derecha en la línea final.</summary>
+    </member>
+
+    <!-- TextRange -->
+    <member name="T:AlStack.Text.TextRange">
+      <summary>Tipo de valor que representa un rango de caracteres semiabierto dentro de una sola línea.</summary>
+    </member>
+    <member name="F:AlStack.Text.TextRange.StartIndex">
+      <summary>El índice de base cero del primer carácter del rango.</summary>
+    </member>
+    <member name="F:AlStack.Text.TextRange.EndIndex">
+      <summary>El índice de base cero inmediatamente posterior al último carácter del rango.</summary>
+    </member>
+
+    <!-- TextDocument -->
+    <member name="T:AlStack.Text.TextDocument">
+      <summary>Representa el núcleo de edición sin interfaz de la pila de texto de AlStack. Posee el búfer del documento, el estado de cursor y selección, y la indexación de desplazamientos absolutos, y los expone mediante una API invocable en tiempo de ejecución totalmente independiente de cualquier marco de interfaz de usuario. Las capas de presentación consumen este tipo como el único punto de entrada al motor de texto nativo.</summary>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.#ctor">
+      <summary>Inicializa una nueva instancia de la clase TextDocument. El documento se inicializa de forma determinista con una única línea vacía, el cursor en el origen y ninguna selección activa.</summary>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.Finalize">
+      <summary>Finaliza la instancia del documento, liberando de forma determinista todos los recursos del motor nativo.</summary>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.GetLength">
+      <summary>Obtiene la longitud total agregada de caracteres de todo el documento, incluidas las secuencias de nueva línea.</summary>
+      <returns>La longitud en caracteres.</returns>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.GetLineCount">
+      <summary>Obtiene el recuento total de líneas lógicas. Un documento contiene estrictamente al menos una línea.</summary>
+      <returns>El recuento total de líneas.</returns>
+      <exception cref="T:Platform.OutOfBoundsException">Se lanza si la cantidad de líneas supera <c>UINT32_MAX</c>.</exception>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.GetLineText(System.UInt32)">
+      <summary>Obtiene el contenido de texto de una línea lógica específica, excluyendo su secuencia de nueva línea final.</summary>
+      <param name="lineIndex">El índice de base cero de la línea.</param>
+      <returns>El contenido de texto de la línea.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si <paramref name="lineIndex"/> no es menor que la cantidad de líneas.</exception>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.GetLineLength(System.UInt32)">
+      <summary>Obtiene la longitud en caracteres de una línea lógica específica, excluyendo su secuencia de nueva línea final.</summary>
+      <param name="lineIndex">El índice de base cero de la línea.</param>
+      <returns>La longitud en caracteres de la línea.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si <paramref name="lineIndex"/> no es menor que la cantidad de líneas.</exception>
+      <exception cref="T:Platform.OutOfBoundsException">Se lanza si la longitud de la línea supera <c>UINT32_MAX</c>.</exception>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.GetTextRange(System.Int32,System.Int32)">
+      <summary>Obtiene un segmento acotado del documento direccionado por desplazamientos absolutos de caracteres, reconstruyendo las secuencias de nueva línea entre líneas.</summary>
+      <param name="startOffset">El índice absoluto del carácter inicial.</param>
+      <param name="length">El número de caracteres que se van a obtener.</param>
+      <returns>El segmento de texto solicitado.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si <paramref name="startOffset"/> es negativo o está más allá del final del documento.</exception>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.GetSelectedText">
+      <summary>Obtiene el texto seleccionado actualmente, uniendo las selecciones de varias líneas con secuencias de retorno de carro + avance de línea.</summary>
+      <returns>El texto seleccionado, o una cadena vacía cuando no hay ninguna selección activa.</returns>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.SetText(System.String)">
+      <summary>Borra todo el documento y lo reemplaza con la carga útil proporcionada, restableciendo el estado del cursor y de la selección.</summary>
+      <param name="text">La carga útil de texto completa.</param>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.InsertAtCaret(System.String)">
+      <summary>Inserta texto sin procesar en la posición activa del cursor, reemplazando de forma determinista cualquier texto seleccionado actualmente. El cursor se coloca al final de la carga insertada.</summary>
+      <param name="text">El texto que se va a insertar. Las secuencias de nueva línea dividen el búfer en líneas adicionales.</param>
+      <returns>Un descriptor de los efectos secundarios medibles de la mutación.</returns>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.DeleteSelection">
+      <summary>Elimina el texto seleccionado actualmente y colapsa el cursor en el origen de la eliminación.</summary>
+      <returns>Un descriptor de los efectos secundarios medibles de la mutación.</returns>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.HasSelection">
+      <summary>Determina si actualmente hay una selección de texto activa que abarca uno o más caracteres.</summary>
+      <returns>True si hay texto seleccionado; en caso contrario, false.</returns>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.GetSelection">
+      <summary>Obtiene los límites normalizados y estrictamente ordenados de la selección actual.</summary>
+      <returns>El descriptor de la selección.</returns>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.ClearSelection">
+      <summary>Borra la selección de texto activa, colapsando el ancla de selección en la posición actual del cursor.</summary>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.SelectAll">
+      <summary>Selecciona todo el contenido del documento.</summary>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.SetSelectionAnchor(System.UInt32,System.UInt32)">
+      <summary>Establece explícitamente el punto de anclaje donde comienza una selección de texto.</summary>
+      <param name="lineIndex">El índice de línea del ancla de selección.</param>
+      <param name="characterIndex">El índice de carácter del ancla de selección.</param>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.SetSelectionExtent(System.UInt32,System.UInt32)">
+      <summary>Establece explícitamente el punto terminal donde finaliza una selección de texto.</summary>
+      <param name="lineIndex">El índice de línea del extremo de selección.</param>
+      <param name="characterIndex">El índice de carácter del extremo de selección.</param>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.GetSelectionRange(System.Int32*,System.Int32*)">
+      <summary>Obtiene los desplazamientos absolutos de caracteres inicial y final de la selección actual, o del cursor colapsado.</summary>
+      <param name="startOffset">Puntero a un entero que recibe el desplazamiento inicial.</param>
+      <param name="endOffset">Puntero a un entero que recibe el desplazamiento final.</param>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si alguno de los punteros de salida es nulo.</exception>
+      <exception cref="T:Platform.OutOfBoundsException">Se lanza si un desplazamiento supera <c>INT32_MAX</c>.</exception>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.SetSelectionRange(System.Int32,System.Int32)">
+      <summary>Establece la selección actual en las coordenadas absolutas de caracteres especificadas.</summary>
+      <param name="startOffset">El índice absoluto del carácter inicial.</param>
+      <param name="endOffset">El índice absoluto del carácter final.</param>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si un desplazamiento es negativo, si <paramref name="startOffset"/> es mayor que <paramref name="endOffset"/> o si <paramref name="endOffset"/> supera la longitud del documento.</exception>
+    </member>
+    <member name="P:AlStack.Text.TextDocument.CaretLine">
+      <summary>Obtiene el índice de línea de base cero del cursor.</summary>
+      <returns>El índice de línea de base cero del cursor.</returns>
+    </member>
+    <member name="P:AlStack.Text.TextDocument.CaretCharacter">
+      <summary>Obtiene el índice de carácter de base cero inmediatamente posterior al cursor dentro de su línea.</summary>
+      <returns>El índice de carácter de base cero inmediatamente posterior al cursor dentro de su línea.</returns>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.SetCaretPosition(System.UInt32,System.UInt32)">
+      <summary>Reposiciona a la fuerza el cursor en coordenadas lógicas absolutas, omitiendo las comprobaciones de límites de grafemas.</summary>
+      <param name="lineIndex">El índice de línea de base cero de destino.</param>
+      <param name="characterIndex">El índice de carácter de base cero de destino.</param>
+      <remarks>Las coordenadas fuera del documento se ajustan a la última línea y al final de la línea de destino.</remarks>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.MoveCaret(System.Int64,System.Int64,System.Boolean)">
+      <summary>Desplaza el cursor mediante coordenadas delta relativas, respetando las restricciones de los grupos de grafemas Unicode.</summary>
+      <param name="lineDelta">Número de líneas a mover (positivo hacia abajo, negativo hacia arriba).</param>
+      <param name="characterDelta">Número de caracteres a mover (positivo hacia la derecha, negativo hacia la izquierda).</param>
+      <param name="extendSelection">True para extender la selección; false para colapsarla.</param>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.MoveCaretWord(System.Boolean,System.Boolean)">
+      <summary>Desplaza el cursor al límite de palabra más cercano en la dirección especificada.</summary>
+      <param name="movingForward">True para moverse a la siguiente palabra; false para moverse a la palabra anterior.</param>
+      <param name="extendSelection">True para extender la selección; false para colapsarla.</param>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.MoveToLineStart(System.Boolean)">
+      <summary>Mueve el cursor al inicio de la línea actual.</summary>
+      <param name="extendSelection">True para extender la selección; false para colapsarla.</param>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.MoveToLineEnd(System.Boolean)">
+      <summary>Mueve el cursor al final de la línea actual, después del último carácter.</summary>
+      <param name="extendSelection">True para extender la selección; false para colapsarla.</param>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.GetWordSelectionRange(System.UInt32,System.UInt32)">
+      <summary>Resuelve el rango de caracteres de la palabra completa que rodea una posición dentro de una línea, utilizado comúnmente para la selección de palabras con doble clic.</summary>
+      <param name="lineIndex">El índice de línea de base cero a analizar.</param>
+      <param name="characterIndex">El índice de carácter aproximado dentro de la línea.</param>
+      <returns>El rango de caracteres semiabierto de la palabra que lo engloba.</returns>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.SnapToGraphemeBoundary(System.UInt32,System.UInt32)">
+      <summary>Redondea un índice de carácter hacia arriba hasta el siguiente límite válido de grupo de grafemas, evitando la división del cursor.</summary>
+      <param name="lineIndex">El índice de línea de base cero a analizar.</param>
+      <param name="characterIndex">El índice de carácter sin procesar que se va a ajustar.</param>
+      <returns>El índice de cursor aceptable más cercano en la posición indicada o posterior.</returns>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.GetAbsoluteOffset(System.UInt32)">
+      <summary>Resuelve el desplazamiento absoluto de caracteres del primer carácter de la línea especificada.</summary>
+      <param name="lineIndex">El índice de línea de destino.</param>
+      <returns>El desplazamiento absoluto de caracteres desde el comienzo del documento.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si <paramref name="lineIndex"/> no es menor que la cantidad de líneas.</exception>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.GetLineFromOffset(System.UInt64)">
+      <summary>Resuelve qué línea lógica contiene el desplazamiento absoluto de caracteres especificado.</summary>
+      <param name="offset">El desplazamiento absoluto de caracteres que se va a localizar.</param>
+      <returns>El índice de base cero de la línea contenedora.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si <paramref name="offset"/> está más allá del final del documento.</exception>
+      <exception cref="T:Platform.OutOfBoundsException">Se lanza si el índice de línea supera <c>UINT32_MAX</c>.</exception>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.SetShapingProvider(AlStack.Text.ITextShapingProvider)">
+      <summary>Inyecta un origen de modelado externo utilizado para resolver los grupos de grafemas de escrituras complejas. Cuando no está presente, las escrituras complejas recurren al análisis algorítmico de límites.</summary>
+      <param name="provider">La implementación del proveedor de modelado, o null para desasociarlo.</param>
+    </member>
+
+    <!-- CompositeFormat -->
+    <member name="T:AlStack.Text.CompositeFormat">
+      <summary>Proporciona utilidades de proyección de Windows Runtime para el formato compuesto de cadenas mediante la sintaxis de marcador de posición {0}.</summary>
+      <remarks>Este tipo está sellado y no puede instanciarse directamente; todas las operaciones de formato son estáticas.</remarks>
+    </member>
+    <member name="M:AlStack.Text.CompositeFormat.#ctor">
+      <summary>Constructor privado. Este tipo expone únicamente operaciones estáticas.</summary>
+      <remarks>El constructor es inaccesible; nunca se crean instancias.</remarks>
+    </member>
+    <member name="M:AlStack.Text.CompositeFormat.Format(System.String)">
+      <summary>Formatea una cadena mediante formato compuesto sin argumentos.</summary>
+      <param name="format">La cadena de formato que contiene marcadores de posición {0}.</param>
+      <returns>La cadena formateada.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si <paramref name="format"/> es nulo o tiene un formato incorrecto (por ejemplo, una llave sin cerrar o un índice de marcador sin argumento correspondiente).</exception>
+    </member>
+    <member name="M:AlStack.Text.CompositeFormat.Format(System.String,System.String)">
+      <summary>Formatea una cadena mediante formato compuesto con un argumento.</summary>
+      <param name="format">La cadena de formato que contiene marcadores de posición {0}.</param>
+      <param name="arg0">El primer argumento que se va a formatear.</param>
+      <returns>La cadena formateada.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si <paramref name="format"/> es nulo o tiene un formato incorrecto (por ejemplo, una llave sin cerrar o un índice de marcador sin argumento correspondiente).</exception>
+    </member>
+    <member name="M:AlStack.Text.CompositeFormat.Format(System.String,System.String,System.String)">
+      <summary>Formatea una cadena mediante formato compuesto con dos argumentos.</summary>
+      <param name="format">La cadena de formato que contiene marcadores de posición {0}, {1}.</param>
+      <param name="arg0">El primer argumento que se va a formatear.</param>
+      <param name="arg1">El segundo argumento que se va a formatear.</param>
+      <returns>La cadena formateada.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si <paramref name="format"/> es nulo o tiene un formato incorrecto (por ejemplo, una llave sin cerrar o un índice de marcador sin argumento correspondiente).</exception>
+    </member>
+    <member name="M:AlStack.Text.CompositeFormat.Format(System.String,System.String,System.String,System.String)">
+      <summary>Formatea una cadena mediante formato compuesto con tres argumentos.</summary>
+      <param name="format">La cadena de formato que contiene marcadores de posición {0}, {1}, {2}.</param>
+      <param name="arg0">El primer argumento que se va a formatear.</param>
+      <param name="arg1">El segundo argumento que se va a formatear.</param>
+      <param name="arg2">El tercer argumento que se va a formatear.</param>
+      <returns>La cadena formateada.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si <paramref name="format"/> es nulo o tiene un formato incorrecto (por ejemplo, una llave sin cerrar o un índice de marcador sin argumento correspondiente).</exception>
+    </member>
+    <member name="M:AlStack.Text.CompositeFormat.Format(System.String,System.String[])">
+      <summary>Formatea una cadena mediante formato compuesto con una matriz de argumentos.</summary>
+      <param name="format">La cadena de formato que contiene marcadores de posición {0}, {1}, ...</param>
+      <param name="args">Matriz de argumentos que se van a formatear.</param>
+      <returns>La cadena formateada.</returns>
+      <remarks>Esta sobrecarga es la proyección predeterminada del método Format.</remarks>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza si <paramref name="format"/> es nulo o tiene un formato incorrecto (por ejemplo, una llave sin cerrar o un índice de marcador sin argumento correspondiente), o si <paramref name="args"/> contiene más de 10 elementos.</exception>
+    </member>
+
+    <!-- MimeFormatter -->
+    <member name="T:AlStack.Text.MimeFormatter">
+      <summary>Proporciona utilidades de proyección de Windows Runtime para formatear texto en fragmentos MIME (RFC 2045) de longitud fija.</summary>
+      <remarks>Este tipo está sellado y no puede instanciarse directamente; todas las operaciones de formato son estáticas.</remarks>
+    </member>
+    <member name="M:AlStack.Text.MimeFormatter.#ctor">
+      <summary>Constructor privado. Este tipo expone únicamente operaciones estáticas.</summary>
+      <remarks>El constructor es inaccesible; nunca se crean instancias.</remarks>
+    </member>
+    <member name="M:AlStack.Text.MimeFormatter.SplitInChunks(System.String,System.Int32)">
+      <summary>Divide una carga de cadena en fragmentos de ancho fijo unidos por secuencias de nueva línea CRLF.</summary>
+      <param name="text">La cadena de origen que se va a particionar.</param>
+      <param name="chunkSize">La longitud máxima en caracteres de cada fragmento. Si no es positiva, devuelve el texto original.</param>
+      <returns>Una cadena formateada que contiene fragmentos de línea separados por delimitadores CRLF.</returns>
+    </member>
+
+    <!-- NewLineNormalizer -->
+    <member name="T:AlStack.Text.NewLineNormalizer">
+      <summary>Proporciona utilidades de proyección de Windows Runtime para normalizar las secuencias de fin de línea en cargas de texto.</summary>
+      <remarks>Este tipo está sellado y no puede instanciarse directamente; todas las operaciones de normalización son estáticas.</remarks>
+    </member>
+    <member name="M:AlStack.Text.NewLineNormalizer.#ctor">
+      <summary>Constructor privado. Este tipo expone únicamente operaciones estáticas.</summary>
+      <remarks>El constructor es inaccesible; nunca se crean instancias.</remarks>
+    </member>
+    <member name="M:AlStack.Text.NewLineNormalizer.Normalize(System.String,AlStack.Text.NewLineType)">
+      <summary>Normaliza todas las secuencias de nueva línea del texto especificado al formato de nueva línea de destino.</summary>
+      <param name="text">La cadena de origen que se va a normalizar.</param>
+      <param name="destinationNewLine">El formato de delimitador de nueva línea de destino.</param>
+      <returns>Una cadena con los finales de línea normalizados, sin ningún salto de línea si destinationNewLine es NewLineType.Remove, o la cadena original si destinationNewLine es NewLineType.None.</returns>
+    </member>
+
+    <!-- NewLineType -->
+    <member name="T:AlStack.Text.NewLineType">
+      <summary>Especifica el formato de la secuencia de delimitador de nueva línea utilizado durante la normalización de texto y la serialización del búfer.</summary>
+    </member>
+    <member name="F:AlStack.Text.NewLineType.None">
+      <summary>No realiza ninguna normalización. El texto se devuelve sin cambios y conserva sus secuencias de nueva línea tal como aparecen.</summary>
+    </member>
+    <member name="F:AlStack.Text.NewLineType.CRLF">
+      <summary>Normaliza los finales de línea a la secuencia estándar de Windows de retorno de carro + avance de línea ("\r\n", 0x0D 0x0A).</summary>
+    </member>
+    <member name="F:AlStack.Text.NewLineType.CR">
+      <summary>Normaliza los finales de línea a los caracteres de retorno de carro heredados de Macintosh ("\r", 0x0D).</summary>
+    </member>
+    <member name="F:AlStack.Text.NewLineType.LF">
+      <summary>Normaliza los finales de línea a los caracteres estándar de avance de línea de Unix / POSIX ("\n", 0x0A).</summary>
+    </member>
+    <member name="F:AlStack.Text.NewLineType.Remove">
+      <summary>Elimina todas las secuencias de nueva línea ("\r\n", "\r" o "\n") del texto. Por lo tanto, la salida no contiene saltos de línea.</summary>
+    </member>
+  </members>
+</doc>

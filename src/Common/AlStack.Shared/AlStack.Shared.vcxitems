@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Global Configuration & Platform Metadata -->
+  <PropertyGroup Label="Globals">
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <ItemsProjectGuid>{52fde115-7d94-4bfc-9c79-26975d737583}</ItemsProjectGuid>
+  </PropertyGroup>
+
+  <!-- Baseline Compilation & Diagnostic Settings -->
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories);$(MSBuildThisFileDirectory)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+
+  <!-- Project Capabilities -->
+  <ItemGroup>
+    <ProjectCapability Include="SourceItemsFromImports" />
+  </ItemGroup>
+
+  <!-- Header File Declarations -->
+  <ItemGroup>
+    <ClInclude Include="$(MSBuildThisFileDirectory)Localization\LocalizationHelper.h" />
+  </ItemGroup>
+
+  <!-- Source File Implementations -->
+  <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)Localization\LocalizationHelper.cpp" />
+  </ItemGroup>
+
+  <!-- Documentation -->
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)README.md" />
+  </ItemGroup>
+</Project>

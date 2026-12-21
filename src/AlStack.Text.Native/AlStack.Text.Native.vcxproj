@@ -1,0 +1,231 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Global Configuration & Platform Metadata -->
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{a0a2d662-e45e-4103-ab86-898e7aa5829f}</ProjectGuid>
+    <MinimumVisualStudioVersion>14.0</MinimumVisualStudioVersion>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <AppContainerApplication>true</AppContainerApplication>
+    <ApplicationType>Windows Store</ApplicationType>
+    <RootNamespace>AlStack.Text.Native</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.19041.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformMinVersion>10.0.10240.0</WindowsTargetPlatformMinVersion>
+    <ApplicationTypeRevision>10.0</ApplicationTypeRevision>
+  </PropertyGroup>
+  <!-- Default Toolset and Platform Configuration -->
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <!-- Project Configurations Matrix -->
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|ARM">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM">
+      <Configuration>Release</Configuration>
+      <Platform>ARM</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="UnitTestDebug|ARM">
+      <Configuration>UnitTestDebug</Configuration>
+      <Platform>ARM</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="UnitTestDebug|ARM64">
+      <Configuration>UnitTestDebug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="UnitTestDebug|Win32">
+      <Configuration>UnitTestDebug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="UnitTestDebug|x64">
+      <Configuration>UnitTestDebug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="UnitTestRelease|ARM">
+      <Configuration>UnitTestRelease</Configuration>
+      <Platform>ARM</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="UnitTestRelease|ARM64">
+      <Configuration>UnitTestRelease</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="UnitTestRelease|Win32">
+      <Configuration>UnitTestRelease</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="UnitTestRelease|x64">
+      <Configuration>UnitTestRelease</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <!-- General Configuration Settings by Build Mode -->
+  <PropertyGroup Condition="'$(Configuration)'=='Debug' Or '$(Configuration)'=='UnitTestDebug'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release' Or '$(Configuration)'=='UnitTestRelease'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <!-- Core C++ Properties, Extension Settings, Shared Items & Property Sheets -->
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <!-- Custom User Macros -->
+  <PropertyGroup Label="UserMacros">
+  </PropertyGroup>
+  <!-- Output and Intermediate Directory Definitions -->
+  <PropertyGroup Condition="'$(Platform)'=='Win32' Or '$(Platform)'=='x86'">
+    <GenerateManifest>false</GenerateManifest>
+    <AppxPackageArchitecture>x86</AppxPackageArchitecture>
+    <PackageArchitecture>x86</PackageArchitecture>
+    <OutDir>$(SolutionDir).artifacts\bin\$(Configuration)\x86\$(MSBuildProjectName)\</OutDir>
+    <IntDir>$(SolutionDir).artifacts\obj\$(Configuration)\x86\$(MSBuildProjectName)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Platform)'!='Win32' And '$(Platform)'!='x86'">
+    <GenerateManifest>false</GenerateManifest>
+    <OutDir>$(SolutionDir).artifacts\bin\$(Configuration)\$(Platform)\$(MSBuildProjectName)\</OutDir>
+    <IntDir>$(SolutionDir).artifacts\obj\$(Configuration)\$(Platform)\$(MSBuildProjectName)\</IntDir>
+  </PropertyGroup>
+  <!-- Baseline Compilation & Diagnostic Settings -->
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>$(IntDir)pch.pch</PrecompiledHeaderOutputFile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <CompileAsWinRT>false</CompileAsWinRT>
+      <ConformanceMode>true</ConformanceMode>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <SDLCheck>true</SDLCheck>
+      <FloatingPointModel>Precise</FloatingPointModel>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <TreatAngleIncludeAsExternal>true</TreatAngleIncludeAsExternal>
+      <AdditionalOptions>/bigobj /FS /Brepro /volatile:iso /w44265 /w45038 /Zc:__cplusplus /Zc:inline /Zc:strictStrings /Zc:rvalueCast /Zc:throwingNew %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <GenerateWindowsMetadata>false</GenerateWindowsMetadata>
+    </Link>
+    <Lib>
+      <AdditionalOptions>/Brepro %(AdditionalOptions)</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <!-- Debug & UnitTestDebug Configuration Build Rules -->
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug' Or '$(Configuration)'=='UnitTestDebug'">
+    <ClCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <!-- UnitTestDebug Configuration Build Rules -->
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='UnitTestDebug'">
+    <ClCompile>
+      <PreprocessorDefinitions>TESTING;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <!-- Release & UnitTestRelease Configuration Build Rules -->
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release' Or '$(Configuration)'=='UnitTestRelease'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <OmitFramePointers>false</OmitFramePointers>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <!-- UnitTestRelease Configuration Build Rules -->
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='UnitTestRelease'">
+    <ClCompile>
+      <PreprocessorDefinitions>TESTING;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <!-- Header File Declarations -->
+  <ItemGroup>
+    <ClInclude Include="Commands\EditCommand.h">
+      <!-- Reserved for the future undo/redo stack; not implemented yet. -->
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="Document\EditorState.h" />
+    <ClInclude Include="Document\Internal\LineOffsetIndexer.h" />
+    <ClInclude Include="Document\TextModel.h" />
+    <ClInclude Include="TextAnalysis\CharacterCategory.h" />
+    <ClInclude Include="TextAnalysis\IGraphemeProvider.h" />
+    <ClInclude Include="TextAnalysis\UnicodeAnalyzer.h" />
+    <ClInclude Include="TextAnalysis\WordNavigationOptions.h" />
+    <ClInclude Include="TextProcessing\Internal\FormattedArg.h" />
+    <ClInclude Include="TextProcessing\MimeFormatter.h" />
+    <ClInclude Include="TextProcessing\NewLineNormalizer.h" />
+    <ClInclude Include="TextProcessing\NewLineType.h" />
+    <ClInclude Include="TextProcessing\StringFormatter.h" />
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="targetver.h" />
+  </ItemGroup>
+  <!-- Source File Implementations -->
+  <ItemGroup>
+    <ClCompile Include="Commands\EditCommand.cpp">
+      <!-- Reserved for the future undo/redo stack; not implemented yet. -->
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="Document\EditorState.cpp" />
+    <ClCompile Include="Document\Internal\LineOffsetIndexer.cpp" />
+    <ClCompile Include="Document\TextModel.cpp" />
+    <ClCompile Include="TextAnalysis\UnicodeAnalyzer.cpp" />
+    <ClCompile Include="TextProcessing\Internal\FormattedArg.cpp" />
+    <ClCompile Include="TextProcessing\MimeFormatter.cpp" />
+    <ClCompile Include="TextProcessing\StringFormatter.cpp" />
+    <ClCompile Include="TextProcessing\NewLineNormalizer.cpp" />
+    <ClCompile Include="pch.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+  </ItemGroup>
+  <!-- Documentation -->
+  <ItemGroup>
+    <None Include="README.md" />
+  </ItemGroup>
+  <!-- XML Documentation Contracts -->
+  <ItemGroup>
+    <Xml Include="Docs\en-US\AlStack.Text.Native.xml">
+      <DeploymentContent>false</DeploymentContent>
+    </Xml>
+    <Xml Include="Docs\es-AR\AlStack.Text.Native.xml">
+      <DeploymentContent>false</DeploymentContent>
+    </Xml>
+  </ItemGroup>
+  <!-- MSBuild Core Targets Import -->
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <!-- NuGet Extension Targets Import -->
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
