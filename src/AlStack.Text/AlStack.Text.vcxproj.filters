@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Editing">
+      <UniqueIdentifier>{6f2a4c9e-8b1d-4e3a-9f57-c0d84e21ab73}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TextProcessing">
+      <UniqueIdentifier>{2c95b7f4-6d18-4a52-8e30-b7f91c04da58}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs">
+      <UniqueIdentifier>{dcac4418-5200-4b9b-9688-dd29692276e1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs\es-AR">
+      <UniqueIdentifier>{f8055724-7ff8-4617-a981-7d7bbb08f851}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs\en-US">
+      <UniqueIdentifier>{90bc01eb-e2e0-4f23-a102-faf3592c08c5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Strings">
+      <UniqueIdentifier>{51ddce4d-9ad0-4484-9327-18a70fbd28bf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Strings\es-AR">
+      <UniqueIdentifier>{bec22f00-cf8f-43d2-9dd0-716bf878d9a0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Strings\en-US">
+      <UniqueIdentifier>{db10d73e-5748-4ea9-b489-bd2c5ef05194}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="pch.cpp" />
+    <ClCompile Include="Editing\Internal\TextDocumentGraphemeBridge.cpp">
+      <Filter>Editing</Filter>
+    </ClCompile>
+    <ClCompile Include="Editing\TextDocument.cpp">
+      <Filter>Editing</Filter>
+    </ClCompile>
+    <ClCompile Include="TextProcessing\CompositeFormat.cpp">
+      <Filter>TextProcessing</Filter>
+    </ClCompile>
+    <ClCompile Include="TextProcessing\MimeFormatter.cpp">
+      <Filter>TextProcessing</Filter>
+    </ClCompile>
+    <ClCompile Include="TextProcessing\NewLineNormalizer.cpp">
+      <Filter>TextProcessing</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="Editing\ITextShapingProvider.h">
+      <Filter>Editing</Filter>
+    </ClInclude>
+    <ClInclude Include="Editing\Internal\TextDocumentGraphemeBridge.h">
+      <Filter>Editing</Filter>
+    </ClInclude>
+    <ClInclude Include="Editing\TextDocument.h">
+      <Filter>Editing</Filter>
+    </ClInclude>
+    <ClInclude Include="TextProcessing\CompositeFormat.h">
+      <Filter>TextProcessing</Filter>
+    </ClInclude>
+    <ClInclude Include="TextProcessing\MimeFormatter.h">
+      <Filter>TextProcessing</Filter>
+    </ClInclude>
+    <ClInclude Include="TextProcessing\NewLineNormalizer.h">
+      <Filter>TextProcessing</Filter>
+    </ClInclude>
+    <ClInclude Include="TextProcessing\NewLineType.h">
+      <Filter>TextProcessing</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Xml Include="Docs\es-AR\AlStack.Text.xml">
+      <Filter>Docs\es-AR</Filter>
+    </Xml>
+    <Xml Include="Docs\en-US\AlStack.Text.xml">
+      <Filter>Docs\en-US</Filter>
+    </Xml>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <PRIResource Include="Strings\es-AR\Resources.resw">
+      <Filter>Strings\es-AR</Filter>
+    </PRIResource>
+    <PRIResource Include="Strings\en-US\Resources.resw">
+      <Filter>Strings\en-US</Filter>
+    </PRIResource>
+  </ItemGroup>
+</Project>

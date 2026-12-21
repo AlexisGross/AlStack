@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="pch.cpp" />
+    <ClCompile Include="Cpu\CpuInformation.cpp">
+      <Filter>Cpu</Filter>
+    </ClCompile>
+    <ClCompile Include="Dispatch\Dispatcher.cpp">
+      <Filter>Dispatch</Filter>
+    </ClCompile>
+    <ClCompile Include="Threading\ThreadPool.cpp">
+      <Filter>Threading</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="targetver.h" />
+    <ClInclude Include="Cpu\CpuFeatures.h">
+      <Filter>Cpu</Filter>
+    </ClInclude>
+    <ClInclude Include="Cpu\CpuInformation.h">
+      <Filter>Cpu</Filter>
+    </ClInclude>
+    <ClInclude Include="Dispatch\ComputeBackend.h">
+      <Filter>Dispatch</Filter>
+    </ClInclude>
+    <ClInclude Include="Dispatch\Dispatcher.h">
+      <Filter>Dispatch</Filter>
+    </ClInclude>
+    <ClInclude Include="Dispatch\ExecutionConfig.h">
+      <Filter>Dispatch</Filter>
+    </ClInclude>
+    <ClInclude Include="Dispatch\ThreadingModel.h">
+      <Filter>Dispatch</Filter>
+    </ClInclude>
+    <ClInclude Include="Memory\AlignedAllocator.h">
+      <Filter>Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="Threading\Internal\ParallelBatchState.h">
+      <Filter>Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="Threading\Internal\WorkerContext.h">
+      <Filter>Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="Threading\ThreadPool.h">
+      <Filter>Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="Threading\WorkStealingQueue.h">
+      <Filter>Threading</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Memory">
+      <UniqueIdentifier>{04b850fe-ae84-4dad-ac42-ec1c522b6e72}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Threading">
+      <UniqueIdentifier>{a7e74d3b-0c6d-42e5-8d23-3bea5ba56fad}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Dispatch">
+      <UniqueIdentifier>{b09b0137-a408-4fce-acf5-2c06d6c8bb42}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Cpu">
+      <UniqueIdentifier>{5ce39cad-aa64-4861-9cb7-383a2d712ccc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs">
+      <UniqueIdentifier>{fb9d0679-ec48-432f-b877-8b4602894fb5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs\es-AR">
+      <UniqueIdentifier>{bb75c377-586f-4d36-92ee-ae533c3a29cc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs\en-US">
+      <UniqueIdentifier>{b1e94239-7242-4429-8c02-59e084f39f3d}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Xml Include="Docs\es-AR\AlStack.System.Native.xml">
+      <Filter>Docs\es-AR</Filter>
+    </Xml>
+    <Xml Include="Docs\en-US\AlStack.System.Native.xml">
+      <Filter>Docs\en-US</Filter>
+    </Xml>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md" />
+  </ItemGroup>
+</Project>

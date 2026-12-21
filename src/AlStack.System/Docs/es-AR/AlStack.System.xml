@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>AlStack.System</name>
+  </assembly>
+  <members>
+    <!-- ReadOnlyObservableVectorView -->
+    <member name="T:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView">
+      <summary>Expone una proyección observable, de solo lectura y viva sobre un Windows.UI.Xaml.Interop.IBindableObservableVector subyacente. La vista delega cada lectura en el vector subyacente, reenvía las notificaciones de cambio y rechaza todas las mutaciones.</summary>
+      <remarks>La vista no declara afinidad de hilo y eleva VectorChanged en el hilo que muta el vector subyacente. Es un tipo de solo proyección: todo su contrato es interoperabilidad WinRT, por lo que no tiene contraparte Native.</remarks>
+    </member>
+    <member name="M:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.#ctor(Windows.UI.Xaml.Interop.IBindableObservableVector)">
+      <summary>Inicializa una nueva instancia de la clase ReadOnlyObservableVectorView sobre el vector de origen especificado.</summary>
+      <param name="innerVector">El vector observable mutable que se proyectará como solo lectura.</param>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza cuando innerVector es nulo.</exception>
+      <remarks>El constructor registra un controlador de reenvío que captura la vista de forma débil, de modo que el vector subyacente nunca mantiene viva la vista.</remarks>
+    </member>
+    <member name="E:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.VectorChanged">
+      <summary>Se produce cuando cambia el vector subyacente.</summary>
+      <remarks>El remitente es esta vista y los argumentos son la instancia original de Windows.UI.Xaml.Interop.IVectorChangedEventArgs producida por el vector subyacente. Los controladores se ejecutan de forma sincrónica en el hilo que muta. No se admite la reentrada: mutar el vector subyacente desde un controlador invalida la notificación que se está despachando.</remarks>
+    </member>
+    <member name="P:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.Size">
+      <summary>Obtiene la cantidad de elementos del vector subyacente.</summary>
+      <returns>La cantidad actual de elementos.</returns>
+      <remarks>Tiempo constante: el valor se delega en el vector subyacente.</remarks>
+    </member>
+    <member name="M:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.GetAt(System.UInt32)">
+      <summary>Devuelve el elemento ubicado en el índice especificado del vector subyacente.</summary>
+      <param name="index">El índice de base cero del elemento.</param>
+      <returns>El elemento ubicado en el índice especificado.</returns>
+      <exception cref="T:Platform.OutOfBoundsException">Se lanza cuando el índice es mayor o igual que Size.</exception>
+      <remarks>Tiempo constante: la lectura se delega en el vector subyacente.</remarks>
+    </member>
+    <member name="M:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.GetView">
+      <summary>Devuelve una vista de solo lectura viva del vector subyacente.</summary>
+      <returns>Un IBindableVectorView que refleja el vector subyacente.</returns>
+    </member>
+    <member name="M:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.IndexOf(System.Object,System.UInt32*)">
+      <summary>Recupera el índice del elemento especificado en el vector subyacente.</summary>
+      <param name="value">El elemento que se buscará.</param>
+      <param name="outIndex">Recibe el índice de base cero del elemento cuando se encuentra.</param>
+      <returns>Es verdadero cuando se encuentra el elemento; de lo contrario, es falso.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Se lanza cuando outIndex es nulo.</exception>
+      <remarks>Tiempo constante: la búsqueda se delega en el vector subyacente.</remarks>
+    </member>
+    <member name="M:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.First">
+      <summary>Devuelve un iterador vivo sobre el vector subyacente.</summary>
+      <returns>Un IBindableIterator posicionado antes del primer elemento.</returns>
+      <remarks>El iterador es vivo. Mutar el vector subyacente durante la enumeración invalida el iterador y hace que las llamadas de iteración posteriores fallen con Platform.ChangedStateException, igual que las implementaciones de colecciones de la plataforma.</remarks>
+    </member>
+    <member name="M:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.SetAt(System.UInt32,System.Object)">
+      <summary>No se admite en una vista de solo lectura. Siempre lanza Platform.AccessDeniedException sin alterar el vector subyacente.</summary>
+      <param name="index">El índice de base cero que recibiría el valor.</param>
+      <param name="value">El valor que se asignaría.</param>
+      <exception cref="T:Platform.AccessDeniedException">Siempre se lanza porque esta vista es de solo lectura.</exception>
+    </member>
+    <member name="M:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.InsertAt(System.UInt32,System.Object)">
+      <summary>No se admite en una vista de solo lectura. Siempre lanza Platform.AccessDeniedException sin alterar el vector subyacente.</summary>
+      <param name="index">El índice de base cero en el que se insertaría el valor.</param>
+      <param name="value">El valor que se insertaría.</param>
+      <exception cref="T:Platform.AccessDeniedException">Siempre se lanza porque esta vista es de solo lectura.</exception>
+    </member>
+    <member name="M:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.RemoveAt(System.UInt32)">
+      <summary>No se admite en una vista de solo lectura. Siempre lanza Platform.AccessDeniedException sin alterar el vector subyacente.</summary>
+      <param name="index">El índice de base cero del elemento que se quitaría.</param>
+      <exception cref="T:Platform.AccessDeniedException">Siempre se lanza porque esta vista es de solo lectura.</exception>
+    </member>
+    <member name="M:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.Append(System.Object)">
+      <summary>No se admite en una vista de solo lectura. Siempre lanza Platform.AccessDeniedException sin alterar el vector subyacente.</summary>
+      <param name="value">El valor que se anexaría.</param>
+      <exception cref="T:Platform.AccessDeniedException">Siempre se lanza porque esta vista es de solo lectura.</exception>
+    </member>
+    <member name="M:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.RemoveAtEnd">
+      <summary>No se admite en una vista de solo lectura. Siempre lanza Platform.AccessDeniedException sin alterar el vector subyacente.</summary>
+      <exception cref="T:Platform.AccessDeniedException">Siempre se lanza porque esta vista es de solo lectura.</exception>
+    </member>
+    <member name="M:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.Clear">
+      <summary>No se admite en una vista de solo lectura. Siempre lanza Platform.AccessDeniedException sin alterar el vector subyacente.</summary>
+      <exception cref="T:Platform.AccessDeniedException">Siempre se lanza porque esta vista es de solo lectura.</exception>
+    </member>
+    <!-- CpuFeature -->
+    <member name="T:AlStack.System.CpuFeature">
+      <summary>Máscara de bits de extensiones de conjuntos de instrucciones de CPU detectadas y banderas de características arquitectónicas.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.None">
+      <summary>Sin características de aceleración por hardware.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.X86Sse2">
+      <summary>x86/x64 SSE2.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.X86Sse3">
+      <summary>x86/x64 SSE3.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.X86Ssse3">
+      <summary>x86/x64 SSSE3.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.X86Sse41">
+      <summary>x86/x64 SSE4.1.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.X86Sse42">
+      <summary>x86/x64 SSE4.2.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.X86Avx">
+      <summary>x86/x64 AVX.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.X86Avx2">
+      <summary>x86/x64 AVX2.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.X86Avx512F">
+      <summary>x86/x64 AVX-512F.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.X86Bmi1">
+      <summary>x86/x64 BMI1.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.X86Bmi2">
+      <summary>x86/x64 BMI2.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.ArmNeon">
+      <summary>ARM NEON.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.ArmSve">
+      <summary>ARM SVE.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.ArmSve2">
+      <summary>ARM SVE2.</summary>
+    </member>
+    <!-- CpuInformation -->
+    <member name="T:AlStack.System.CpuInformation">
+      <summary>Proporciona detección de capacidades de CPU en tiempo de ejecución y consultas de topología para consumidores UWP.</summary>
+    </member>
+    <member name="M:AlStack.System.CpuInformation.GetFeatures">
+      <summary>Obtiene la máscara de bits de características de conjuntos de instrucciones de CPU admitidas.</summary>
+      <returns>Una máscara de bits CpuFeature que representa los conjuntos de instrucciones admitidos.</returns>
+    </member>
+    <member name="M:AlStack.System.CpuInformation.IsSupported(AlStack.System.CpuFeature)">
+      <summary>Determina si se admiten todas las características de CPU especificadas.</summary>
+      <param name="feature">Las banderas de características de CPU que se comprobarán.</param>
+      <returns>Es verdadero si se admiten todas las características especificadas; de lo contrario, es falso.</returns>
+    </member>
+    <member name="M:AlStack.System.CpuInformation.GetLogicalProcessorCount">
+      <summary>Obtiene la cantidad de procesadores lógicos.</summary>
+      <returns>La cantidad de procesadores lógicos.</returns>
+    </member>
+    <member name="M:AlStack.System.CpuInformation.GetPhysicalCoreCount">
+      <summary>Obtiene la cantidad de núcleos físicos del procesador.</summary>
+      <returns>La cantidad de núcleos físicos.</returns>
+    </member>
+    <member name="M:AlStack.System.CpuInformation.GetVendorAndBrand">
+      <summary>Obtiene la cadena identificadora de fabricante y marca de la CPU.</summary>
+      <returns>Una cadena que contiene el fabricante y la marca de la CPU.</returns>
+    </member>
+  </members>
+</doc>

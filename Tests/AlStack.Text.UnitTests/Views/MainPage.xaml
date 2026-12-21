@@ -1,0 +1,128 @@
+﻿<Page
+    x:Class="AlStack.Text.UnitTests.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:AlStack.Text.UnitTests"
+    xmlns:AlStack="using:AlStack.UI.Xaml.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+    Loaded="Page_Loaded">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <AlStack:TextBox x:Name="CustomTextBox"
+                         x:Uid="CustomTextBox"
+                         Grid.Row="0" Grid.RowSpan="5"
+                         Grid.Column="2"
+                         Margin="5,0,10,0"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center"
+                         AcceptsReturn="True"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+        <TextBox x:Name="NativeTextBox"
+                 x:Uid="NativeTextBox"
+                 Grid.Row="0" Grid.RowSpan="5"
+                 Grid.Column="0"
+                 Margin="10,0,5,0"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Center"
+                 AcceptsReturn="True"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+
+        <AppBarButton x:Name="AppBarButtonBenchmark"
+                      x:Uid="AppBarButtonBenchmark"
+                      Grid.Row="3"
+                      Grid.Column="1"
+                      Margin="0,0,0,5"
+                      Width="40"
+                      Height="40"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Bottom"
+                      Icon="Play"
+                      IsCompact="True"
+                      Visibility="Collapsed"
+                      d:Visibility="Visible"
+                      Click="AppBarButtonBenchmark_Click"/>
+
+        <AppBarButton x:Name="AppBarButtonShowMetrics"
+                      x:Uid="AppBarButtonShowMetrics"
+                      Grid.Row="4"
+                      Grid.Column="1"
+                      Margin="0,5,0,0"
+                      Width="40"
+                      Height="40"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Top"
+                      Icon="ShowResults"
+                      IsCompact="True"
+                      Visibility="Collapsed"
+                      d:Visibility="Visible"
+                      Click="AppBarButtonShowMetrics_Click"/>
+
+        <!-- Monitors (see Views/UiMonitor): semi-transparent gray boxes. Screen refresh rate at the top center, the UI frame counter.
+             Collapsed until the page starts the monitor, which it does not in the unit test profiles (TESTING). -->
+        <Border x:Name="DisplayRefreshRateBox"
+                Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="1"
+                Margin="0,0,0,0" Padding="10,2,10,2"
+                HorizontalAlignment="Center" VerticalAlignment="Top"
+                IsHitTestVisible="False"
+                Background="#B0505050"
+                Visibility="Collapsed" d:Visibility="Visible">
+            <StackPanel>
+                <TextBlock x:Name="DisplayRefreshRateText"
+                           HorizontalAlignment="Center"
+                           d:Text="60 Hz"
+                           Foreground="White"
+                           FontSize="16"
+                           FontWeight="SemiBold"/>
+                <TextBlock x:Name="DisplayResolutionText"
+                           HorizontalAlignment="Center"
+                           d:Text="Display 1 · 1920x1080"
+                           Foreground="#CCFFFFFF"
+                           FontSize="10"/>
+            </StackPanel>
+        </Border>
+        <Border x:Name="WindowFpsBox"
+                Grid.Row="1" Grid.Column="1"
+                Margin="0,15,0,0" Padding="8,2,8,2"
+                HorizontalAlignment="Center" VerticalAlignment="Top"
+                IsHitTestVisible="False"
+                Background="#B0505050"
+                Visibility="Collapsed" d:Visibility="Visible">
+            <TextBlock x:Name="WindowFpsText"
+                       HorizontalAlignment="Center"
+                       d:Text="60 FPS"
+                       Foreground="White"
+                       FontSize="14"/>
+        </Border>
+
+        <!-- Operation in progress (benchmark); on top of everything, hidden when empty. -->
+        <Border x:Name="OperationBox"
+                Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3"
+                Margin="0,15,0,0" Padding="10,3,10,3"
+                HorizontalAlignment="Center" VerticalAlignment="Top"
+                IsHitTestVisible="False"
+                Background="#B0505050"
+                Visibility="Collapsed" d:Visibility="Visible">
+            <TextBlock x:Name="OperationText"
+                       HorizontalAlignment="Center"
+                       d:Text="Test name: AlStack TextBox"
+                       Foreground="White"
+                       FontSize="13"/>
+        </Border>
+    </Grid>
+</Page>

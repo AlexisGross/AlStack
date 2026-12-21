@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="pch.cpp" />
+    <ClCompile Include="CpuInformation\CpuInformation.cpp">
+      <Filter>CpuInformation</Filter>
+    </ClCompile>
+    <ClCompile Include="Collections\ObjectModel\ReadOnlyObservableVectorView.cpp">
+      <Filter>Collections\ObjectModel</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="CpuInformation\CpuInformation.h">
+      <Filter>CpuInformation</Filter>
+    </ClInclude>
+    <ClInclude Include="CpuInformation\CpuFeature.h">
+      <Filter>CpuInformation</Filter>
+    </ClInclude>
+    <ClInclude Include="Collections\ObjectModel\ReadOnlyObservableVectorView.h">
+      <Filter>Collections\ObjectModel</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <PRIResource Include="Strings\en-US\Resources.resw">
+      <Filter>Strings\en-US</Filter>
+    </PRIResource>
+    <PRIResource Include="Strings\es-AR\Resources.resw">
+      <Filter>Strings\es-AR</Filter>
+    </PRIResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Docs">
+      <UniqueIdentifier>{d6837935-163d-40dc-9ac1-b8325e32c2ca}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs\es-AR">
+      <UniqueIdentifier>{ba083254-ae2e-4cd3-930b-86cf54e9d68b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs\en-US">
+      <UniqueIdentifier>{d76a338f-6030-4510-98b8-306e946a83b9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="CpuInformation">
+      <UniqueIdentifier>{9d2605e9-d941-46d0-95a1-e8a0236cd15c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Strings">
+      <UniqueIdentifier>{5a095e5f-3829-44f3-9fa8-3fc67b126cbc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Strings\es-AR">
+      <UniqueIdentifier>{1cc3769a-6339-4021-8ae5-acda3a8c0b87}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Strings\en-US">
+      <UniqueIdentifier>{ab911c80-6bec-441a-9f9d-e941c9d3e982}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Collections">
+      <UniqueIdentifier>{bcfab59e-9db9-48d4-819e-744ba573769f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Collections\ObjectModel">
+      <UniqueIdentifier>{ca25cd61-5a85-4459-b023-2c77463b7bd2}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Xml Include="Docs\en-US\AlStack.System.xml">
+      <Filter>Docs\en-US</Filter>
+    </Xml>
+    <Xml Include="Docs\es-AR\AlStack.System.xml">
+      <Filter>Docs\es-AR</Filter>
+    </Xml>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md" />
+  </ItemGroup>
+</Project>

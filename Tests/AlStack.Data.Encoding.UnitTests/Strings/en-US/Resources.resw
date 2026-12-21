@@ -1,0 +1,337 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ErrEncodeMismatch" xml:space="preserve">
+    <value>Encoding mismatch detected between the native and custom providers.</value>
+  </data>
+  <data name="ErrDecodeMismatch" xml:space="preserve">
+    <value>Decoding mismatch detected between the native and custom providers.</value>
+  </data>
+  <data name="ErrDecodeNotOriginal" xml:space="preserve">
+    <value>Data corruption detected: the decoded sequence does not match the original buffer.</value>
+  </data>
+  <data name="AppDisplayName" xml:space="preserve">
+    <value>AlStack.Data.Encoding (Unit Tests)</value>
+  </data>
+  <data name="AppDescription" xml:space="preserve">
+    <value>Unit testing application for the "AlStack.Data.Encoding" library.</value>
+  </data>
+  <data name="TestErr_FatalDeadlock" xml:space="preserve">
+    <value>A deadlock was detected on the UI thread.</value>
+  </data>
+  <data name="TestErr_FatalAccessViolation" xml:space="preserve">
+    <value>Access violation (0xC0000005) intercepted during execution.</value>
+  </data>
+  <data name="TestErr_RetryLimitExceeded" xml:space="preserve">
+    <value>The maximum retry limit for the latency operation was exhausted.</value>
+  </data>
+  <data name="TestExactnessInputString" xml:space="preserve">
+    <value>This is a test string to validate that Base64 encoding works 100% identically between Custom and Native. 🚀🚀🚀</value>
+  </data>
+  <data name="BenchStartEncode5MB" xml:space="preserve">
+    <value>=== Starting Benchmark (Encode 5MB) ===</value>
+  </data>
+  <data name="BenchNativeEncode" xml:space="preserve">
+    <value>Native Provider Encode</value>
+  </data>
+  <data name="BenchCustomEncode" xml:space="preserve">
+    <value>Custom Provider Encode</value>
+  </data>
+  <data name="BenchStartDecode5MB" xml:space="preserve">
+    <value>=== Starting Benchmark (Decode 5MB) ===</value>
+  </data>
+  <data name="BenchNativeDecode" xml:space="preserve">
+    <value>Native Provider Decode</value>
+  </data>
+  <data name="BenchCustomDecode" xml:space="preserve">
+    <value>Custom Provider Decode</value>
+  </data>
+  <data name="TestErr_Engine_RFC4648_Base16_Encode" xml:space="preserve">
+    <value>Failed to encode RFC4648 Base16.</value>
+  </data>
+  <data name="TestErr_Engine_RFC4648_Base16_Decode" xml:space="preserve">
+    <value>Failed to decode RFC4648 Base16.</value>
+  </data>
+  <data name="TestErr_Engine_RFC4648_Base32_Encode" xml:space="preserve">
+    <value>Failed to encode RFC4648 Base32.</value>
+  </data>
+  <data name="TestErr_Engine_RFC4648_Base32_Decode" xml:space="preserve">
+    <value>Failed to decode RFC4648 Base32.</value>
+  </data>
+  <data name="TestErr_Engine_RFC4648_Base64_Encode" xml:space="preserve">
+    <value>Failed to encode RFC4648 Base64.</value>
+  </data>
+  <data name="TestErr_Engine_RFC4648_Base64_Decode" xml:space="preserve">
+    <value>Failed to decode RFC4648 Base64.</value>
+  </data>
+  <data name="TestErr_Engine_RFC1924_Base85_Encode" xml:space="preserve">
+    <value>Failed to encode RFC1924 Base85.</value>
+  </data>
+  <data name="TestErr_Engine_RFC1924_Base85_Decode" xml:space="preserve">
+    <value>Failed to decode RFC1924 Base85.</value>
+  </data>
+  <data name="TestErr_Engine_Base58_Encode" xml:space="preserve">
+    <value>Failed to encode Base58.</value>
+  </data>
+  <data name="TestErr_Engine_Base58_Decode" xml:space="preserve">
+    <value>Failed to decode Base58.</value>
+  </data>
+  <data name="TestErr_Engine_CustomAlphabet_Encode" xml:space="preserve">
+    <value>Failed to encode with a custom alphabet.</value>
+  </data>
+  <data name="TestErr_Engine_CustomAlphabet_Decode" xml:space="preserve">
+    <value>Failed to decode with a custom alphabet.</value>
+  </data>
+  <data name="TestErr_Engine_InvalidChar_Base16" xml:space="preserve">
+    <value>An exception was expected due to an invalid character in Base16.</value>
+  </data>
+  <data name="TestErr_Engine_InvalidChar_Base58" xml:space="preserve">
+    <value>An exception was expected due to an invalid character in Base58.</value>
+  </data>
+  <data name="TestErr_Engine_InvalidPadding_Base64" xml:space="preserve">
+    <value>An exception was expected due to invalid padding in Base64.</value>
+  </data>
+  <data name="TestErr_Engine_EmptyInput_Base64Encode" xml:space="preserve">
+    <value>Encoding empty input in Base64 should return an empty string.</value>
+  </data>
+  <data name="TestErr_Engine_EmptyInput_Base64Decode" xml:space="preserve">
+    <value>Decoding empty input in Base64 should return an empty buffer.</value>
+  </data>
+  <data name="TestErr_Engine_EmptyInput_Base16Encode" xml:space="preserve">
+    <value>Encoding empty input in Base16 should return an empty string.</value>
+  </data>
+  <data name="TestErr_Engine_EmptyInput_Base16Decode" xml:space="preserve">
+    <value>Decoding empty input in Base16 should return an empty buffer.</value>
+  </data>
+  <data name="TestErr_Engine_LargePayload_Mismatch" xml:space="preserve">
+    <value>Encoded and decoded data do not match for a large payload.</value>
+  </data>
+  <data name="TestErr_Engine_CustomAlphabet_EmptyEncode" xml:space="preserve">
+    <value>std::invalid_argument was expected when encoding with an empty custom alphabet.</value>
+  </data>
+  <data name="TestErr_Engine_CustomAlphabet_EmptyDecode" xml:space="preserve">
+    <value>std::invalid_argument was expected when decoding with an empty custom alphabet.</value>
+  </data>
+  <data name="TestErr_Engine_CustomAlphabet_OneCharEncode" xml:space="preserve">
+    <value>std::invalid_argument was expected when encoding with a single-character alphabet.</value>
+  </data>
+  <data name="TestErr_Engine_MissingPadding_Base64" xml:space="preserve">
+    <value>An exception was expected due to missing padding in Base64.</value>
+  </data>
+  <data name="TestErr_Engine_ComputeMode_Scalar" xml:space="preserve">
+    <value>Encoding failed using the scalar compute mode.</value>
+  </data>
+  <data name="TestErr_Engine_ComputeMode_SIMD" xml:space="preserve">
+    <value>SIMD mode should throw system_error in this environment.</value>
+  </data>
+  <data name="TestErr_Engine_ComputeMode_GPU" xml:space="preserve">
+    <value>GPU mode should throw system_error in this environment.</value>
+  </data>
+  <data name="TestErr_Boundary_NativeEncodeNull" xml:space="preserve">
+    <value>Native provider encoding with nullptr should return nullptr.</value>
+  </data>
+  <data name="TestErr_Boundary_CustomEncodeNull" xml:space="preserve">
+    <value>Custom provider encoding with nullptr should return nullptr.</value>
+  </data>
+  <data name="TestErr_Boundary_NativeDecodeNull" xml:space="preserve">
+    <value>Native provider decoding with nullptr should return nullptr.</value>
+  </data>
+  <data name="TestErr_Boundary_CustomDecodeNull" xml:space="preserve">
+    <value>Custom provider decoding with nullptr should return nullptr.</value>
+  </data>
+  <data name="TestErr_Boundary_NativeEncodeEmpty" xml:space="preserve">
+    <value>Native provider encoding of an empty string should return an empty string.</value>
+  </data>
+  <data name="TestErr_Boundary_CustomEncodeEmpty" xml:space="preserve">
+    <value>Custom provider encoding of an empty string should return an empty string.</value>
+  </data>
+  <data name="TestErr_Boundary_NativeDecodeEmpty" xml:space="preserve">
+    <value>Native provider decoding of an empty string should return an empty buffer.</value>
+  </data>
+  <data name="TestErr_Boundary_CustomDecodeEmpty" xml:space="preserve">
+    <value>Custom provider decoding of an empty string should return an empty buffer.</value>
+  </data>
+  <data name="TestErr_Boundary_NativeCorruptDecodeFail" xml:space="preserve">
+    <value>NativeProvider should have thrown an exception on corrupted data.</value>
+  </data>
+  <data name="TestErr_Boundary_CustomCorruptDecodeFail" xml:space="preserve">
+    <value>AlStackBaseNProvider should have thrown InvalidArgumentException on corrupted data.</value>
+  </data>
+  <data name="TestErr_Boundary_AllBasesEncodeNull" xml:space="preserve">
+    <value>Encoding with nullptr failed to return nullptr for a given base.</value>
+  </data>
+  <data name="TestErr_Boundary_AllBasesDecodeNull" xml:space="preserve">
+    <value>Decoding with nullptr failed to return nullptr for a given base.</value>
+  </data>
+  <data name="TestErr_Boundary_UnsupportedTextEncoding" xml:space="preserve">
+    <value>InvalidArgumentException was expected when using an unsupported text encoding.</value>
+  </data>
+  <data name="TestErr_Boundary_UrlSafePaddingFail" xml:space="preserve">
+    <value>Failed to validate that padding is omitted when encoding or decoding in URL Safe mode within the provider.</value>
+  </data>
+  <data name="TestErr_Boundary_CloudflareBase65Fail" xml:space="preserve">
+    <value>Failed to validate the Cloudflare Base65 obfuscation scheme.</value>
+  </data>
+  <data name="TestErr_Hardware_NativeSIMD" xml:space="preserve">
+    <value>NotImplementedException was expected when using SIMD in the native provider.</value>
+  </data>
+  <data name="TestErr_Hardware_NativeGPU" xml:space="preserve">
+    <value>NotImplementedException was expected when using GPU in the native provider.</value>
+  </data>
+  <data name="TestErr_Hardware_CustomSIMD" xml:space="preserve">
+    <value>NotImplementedException was expected when using SIMD in the custom provider.</value>
+  </data>
+  <data name="TestErr_Text_NormCRLF" xml:space="preserve">
+    <value>Normalization to CRLF failed.</value>
+  </data>
+  <data name="TestErr_Text_NormCR" xml:space="preserve">
+    <value>Normalization to CR failed.</value>
+  </data>
+  <data name="TestErr_Text_NormLF" xml:space="preserve">
+    <value>Normalization to LF failed.</value>
+  </data>
+  <data name="TestErr_Text_UrlSafeConvert" xml:space="preserve">
+    <value>Failed to convert standard Base64 to UrlSafe format.</value>
+  </data>
+  <data name="TestErr_Text_UrlSafeRevert" xml:space="preserve">
+    <value>Failed to revert UrlSafe format back to standard Base64.</value>
+  </data>
+  <data name="TestErr_MimeFormat_Standard" xml:space="preserve">
+    <value>Failed to apply standard-size MIME formatting.</value>
+  </data>
+  <data name="TestErr_MimeFormat_Long" xml:space="preserve">
+    <value>Failed to apply extended MIME formatting (long input).</value>
+  </data>
+  <data name="TestErr_MimeReversal_Failed" xml:space="preserve">
+    <value>Failed to remove MIME formatting from the input string.</value>
+  </data>
+  <data name="TestErr_Text_NormEmpty" xml:space="preserve">
+    <value>NewLineNormalizer failed on an empty string.</value>
+  </data>
+  <data name="TestErr_Text_MimeEmpty" xml:space="preserve">
+    <value>MimeFormatter failed on an empty string.</value>
+  </data>
+  <data name="TestErr_Text_UrlSafeToEmpty" xml:space="preserve">
+    <value>UrlSafeConverter (To) failed on an empty string.</value>
+  </data>
+  <data name="TestErr_Text_UrlSafeFromEmpty" xml:space="preserve">
+    <value>UrlSafeConverter (From) failed on an empty string.</value>
+  </data>
+  <data name="TestErr_Engine_Utf7Empty" xml:space="preserve">
+    <value>UTF-7 failed on an empty string.</value>
+  </data>
+  <data name="TestErr_Engine_Utf7Malformed" xml:space="preserve">
+    <value>UTF-7 should throw invalid_argument on malformed input.</value>
+  </data>
+  <data name="TestErr_Engine_RFC4648_PadBits" xml:space="preserve">
+    <value>The engine must reject non-zero pad bits in Base64.</value>
+  </data>
+  <data name="TestErr_Engine_RFC4648_InvalidLen" xml:space="preserve">
+    <value>The engine must reject Base64 strings whose length mod 4 equals 1.</value>
+  </data>
+  <data name="TestErr_Engine_Base16_OddLength" xml:space="preserve">
+    <value>The engine must reject Base16 strings of odd length.</value>
+  </data>
+  <data name="TestErr_Engine_Base85_Overflow" xml:space="preserve">
+    <value>The engine must reject Base85 decoding that overflows 32-bit boundaries.</value>
+  </data>
+  <data name="TestErr_Engine_CustomDuplicate" xml:space="preserve">
+    <value>The engine must reject custom alphabets containing duplicate characters.</value>
+  </data>
+  <data name="TestErr_Engine_Base64_Whitespace" xml:space="preserve">
+    <value>The engine must tolerate and ignore whitespace in Base64 according to RFC 2045.</value>
+  </data>
+  <data name="TestErr_Engine_ComputeMode_AutoSelect" xml:space="preserve">
+    <value>AutoSelect compute mode must resolve cleanly and match Scalar output.</value>
+  </data>
+  <data name="TestErr_Engine_ComputeMode_AutoSelectCpu" xml:space="preserve">
+    <value>AutoSelectCpu compute mode must resolve cleanly and match Scalar output.</value>
+  </data>
+  <data name="TestErr_Engine_ComputeMode_AutoSelectDecode" xml:space="preserve">
+    <value>Decoding with AutoSelect compute mode must recover the original payload.</value>
+  </data>
+  <data name="TestErr_StringConverter_Utf8RoundTrip" xml:space="preserve">
+    <value>StringConverter UTF-8 round-trip failed to preserve Unicode text.</value>
+  </data>
+  <data name="TestErr_StringConverter_InvalidUtf8Lone" xml:space="preserve">
+    <value>StringConverter must reject lone UTF-8 continuation bytes.</value>
+  </data>
+  <data name="TestErr_StringConverter_InvalidUtf8Overlong" xml:space="preserve">
+    <value>StringConverter must reject overlong UTF-8 sequences.</value>
+  </data>
+  <data name="TestErr_StringConverter_InvalidUtf8Truncated" xml:space="preserve">
+    <value>StringConverter must reject truncated UTF-8 sequences.</value>
+  </data>
+  <data name="TestErr_StringConverter_InvalidUtf8Range" xml:space="preserve">
+    <value>StringConverter must reject out-of-range UTF-8 code points above U+10FFFF.</value>
+  </data>
+  <data name="TestErr_StringConverter_OrphanHighSurrogate" xml:space="preserve">
+    <value>StringConverter must reject orphan UTF-16 high surrogates.</value>
+  </data>
+  <data name="TestErr_StringConverter_OrphanLowSurrogate" xml:space="preserve">
+    <value>StringConverter must reject orphan UTF-16 low surrogates.</value>
+  </data>
+  <data name="TestErr_StringConverter_Utf16OddLength" xml:space="preserve">
+    <value>StringConverter must reject odd-length byte buffers for UTF-16.</value>
+  </data>
+  <data name="TestErr_StringConverter_UnsupportedEncoding" xml:space="preserve">
+    <value>StringConverter must throw std::system_error for unsupported legacy encodings.</value>
+  </data>
+</root>

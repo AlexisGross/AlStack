@@ -1,0 +1,557 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>AlStack.Text.Native</name>
+  </assembly>
+  <members>
+    <member name="T:AlStack.Text.Native.EditCommand">
+      <summary>
+      Abstract-by-convention base class reserved for atomic text editing operations.
+      </summary>
+      <remarks>
+      The class currently declares no operations: execution, undo, and redo are not yet part of its contract,
+      and no undo stack consumes it.
+      </remarks>
+    </member>
+    <member name="M:AlStack.Text.Native.EditCommand.#ctor">
+      <summary>
+      Initializes a new instance of the EditCommand class.
+      </summary>
+    </member>
+    <member name="M:AlStack.Text.Native.EditCommand.Finalize">
+      <summary>
+      Destroys the instance of the EditCommand class.
+      </summary>
+    </member>
+    <member name="T:AlStack.Text.Native.EditorState">
+      <summary>
+      Maintains the volatile spatial state of the editor. This includes cursor coordinates, text selection boundaries, and grapheme context.
+      Acts as the central authority for navigation logic, independent of the underlying text buffer or rendering pipeline.
+      </summary>
+    </member>
+    <member name="F:AlStack.Text.Native.EditorState.NoSelection">
+      <summary>
+      A sentinel value representing an inactive state, specifically used to denote the absence of a text selection anchor or terminus.
+      </summary>
+    </member>
+    <member name="M:AlStack.Text.Native.EditorState.#ctor">
+      <summary>
+      Initializes a new instance of the EditorState class.
+      The internal state is deterministically initialized with the caret at origin (0, 0) and an inactive selection state.
+      </summary>
+    </member>
+    <member name="M:AlStack.Text.Native.EditorState.SetGraphemeProvider(AlStack.Text.Native.IGraphemeProvider@)">
+      <summary>
+      Binds an external provider responsible for analyzing Unicode grapheme clusters.
+      Essential for ensuring that caret navigation respects physical character boundaries (e.g., emojis, ligatures) rather than raw code points.
+      </summary>
+      <param name="provider">The grapheme provider implementation. The state stores a non-owning pointer, so the provider must outlive this instance or be replaced before it is destroyed.</param>
+    </member>
+    <member name="M:AlStack.Text.Native.EditorState.GetCaretLine">
+      <summary>
+      Retrieves the zero-based, logical line index indicating the active row of the caret.
+      </summary>
+      <returns>The line index.</returns>
+    </member>
+    <member name="M:AlStack.Text.Native.EditorState.GetCaretChar">
+      <summary>
+      Retrieves the zero-based character index indicating the caret's column within the active row.
+      </summary>
+      <returns>The character index.</returns>
+    </member>
+    <member name="M:AlStack.Text.Native.EditorState.SetCaretPosition(System.UInt64,System.UInt64)">
+      <summary>
+      Forcibly repositions the caret to absolute logical coordinates, bypassing grapheme boundary checks.
+      Primarily utilized by programmable actions or absolute layout restoration algorithms.
+      </summary>
+      <param name="line">The target zero-based line index.</param>
+      <param name="character">The target zero-based character index.</param>
+    </member>
+    <member name="M:AlStack.Text.Native.EditorState.MoveCaret(AlStack.Text.Native.TextModel@,System.Int64,System.Int64,System.Boolean)">
+      <summary>
+      Translates the caret position by relative delta coordinates, strictly adhering to Unicode grapheme cluster constraints.
+      Automatically updates or anchors selection boundaries if the shift modifier is active.
+      </summary>
+      <param name="model">The underlying text model used for boundary validation.</param>
+      <param name="lineDelta">The number of lines to move (positive for down, negative for up).</param>
+      <param name="charDelta">The number of characters to move (positive for right, negative for left).</param>
+      <param name="shiftPressed">True if the shift key is held, extending the current selection.</param>
+    </member>
+    <member name="M:AlStack.Text.Native.EditorState.MoveCaretWord(AlStack.Text.Native.TextModel@,System.Boolean,System.Boolean)">
+      <summary>
+      Navigates the caret to the nearest word boundary in the specified direction.
+      </summary>
+      <param name="model">The underlying text model.</param>
+      <param name="movingRight">True to move forward to the next word; false to move backward.</param>
+      <param name="shiftPressed">True to extend the text selection.</param>
+    </member>
+    <member name="M:AlStack.Text.Native.EditorState.MoveCaretToLineStart(AlStack.Text.Native.TextModel@,System.Boolean)">
+      <summary>
+      Moves the caret to the very beginning of the current line.
+      </summary>
+      <param name="model">The underlying text model.</param>
+      <param name="shiftPressed">True to extend the text selection.</param>
+    </member>
+    <member name="M:AlStack.Text.Native.EditorState.MoveCaretToLineEnd(AlStack.Text.Native.TextModel@,System.Boolean)">
+      <summary>
+      Moves the caret to the very end of the current line, after the last character.
+      </summary>
+      <param name="model">The underlying text model.</param>
+      <param name="shiftPressed">True to extend the text selection.</param>
+    </member>
+    <member name="M:AlStack.Text.Native.EditorState.HasSelection">
+      <summary>
+      Determines whether there is currently an active text selection spanning one or more characters.
+      </summary>
+      <returns>True if text is selected; otherwise, false.</returns>
+    </member>
+    <member name="M:AlStack.Text.Native.EditorState.GetNormalizedSelection(System.UInt64@,System.UInt64@,System.UInt64@,System.UInt64@)">
+      <summary>
+      Retrieves the normalized, strictly ordered boundaries of the current selection.
+      Guarantees that the start coordinates appear before or at the end coordinates in the document.
+      </summary>
+      <param name="outStartLine">Populated with the top-most line index of the selection.</param>
+      <param name="outStartChar">Populated with the left-most character index of the start line.</param>
+      <param name="outEndLine">Populated with the bottom-most line index of the selection.</param>
+      <param name="outEndChar">Populated with the right-most character index of the end line.</param>
+    </member>
+    <member name="M:AlStack.Text.Native.EditorState.SelectAll(AlStack.Text.Native.TextModel@)">
+      <summary>
+      Selects the entire contents of the provided document model.
+      </summary>
+      <param name="model">The text model whose boundaries will define the selection.</param>
+    </member>
+    <member name="M:AlStack.Text.Native.EditorState.ClearSelection">
+      <summary>
+      Clears the active text selection, collapsing the selection anchor to the current caret position.
+      </summary>
+    </member>
+    <member name="M:AlStack.Text.Native.EditorState.SetSelectionStart(AlStack.Text.Native.TextModel@,System.UInt64,System.UInt64)">
+      <summary>
+      Explicitly sets the anchor point where a text selection begins.
+      </summary>
+      <param name="model">The underlying text model for validation.</param>
+      <param name="lineIndex">The line index for the selection start.</param>
+      <param name="characterIndex">The character index for the selection start.</param>
+    </member>
+    <member name="M:AlStack.Text.Native.EditorState.SetSelectionEnd(AlStack.Text.Native.TextModel@,System.UInt64,System.UInt64)">
+      <summary>
+      Explicitly sets the terminus point where a text selection ends.
+      </summary>
+      <param name="model">The underlying text model for validation.</param>
+      <param name="lineIndex">The line index for the selection end.</param>
+      <param name="characterIndex">The character index for the selection end.</param>
+    </member>
+    <member name="T:AlStack.Text.Native.TextModel">
+      <summary>
+      Owns the mutable text content of a document as a contiguous sequence of logical UTF-16 lines that never contain newline characters.
+      </summary>
+      <remarks>
+      Invariant: the model always holds at least one line. Coordinates are zero-based (line, UTF-16 code unit) pairs; the model performs no grapheme validation.
+      Preconditions are enforced with debug assertions only, so out-of-range coordinates are undefined behavior in release builds. The type is not thread-safe.
+      </remarks>
+    </member>
+    <member name="M:AlStack.Text.Native.TextModel.#ctor">
+      <summary>
+      Initializes a new instance of the TextModel class.
+      The model is deterministically initialized with a single, empty line to represent a blank document state.
+      </summary>
+    </member>
+    <member name="M:AlStack.Text.Native.TextModel.GetLine(System.UInt64)">
+      <summary>
+      Retrieves an immutable, constant reference to the underlying wide string data of a specific logical line.
+      </summary>
+      <param name="index">The zero-based index of the line to retrieve. Precondition: less than <see cref="GetLineCount"/>.</param>
+      <returns>A constant reference to the line's text, without its newline sequence. It is invalidated by the next mutation.</returns>
+      <remarks>Time: O(1).</remarks>
+    </member>
+    <member name="M:AlStack.Text.Native.TextModel.GetLineCount">
+      <summary>
+      Retrieves the total count of physical lines currently held within the document model.
+      A document strictly contains at least one line, even in an empty state.
+      </summary>
+      <returns>The total line count.</returns>
+    </member>
+    <member name="M:AlStack.Text.Native.TextModel.InsertText(System.UInt64,System.UInt64,std.wstring_view,System.UInt64@,System.UInt64@)">
+      <summary>
+      Injects a block of text into the document buffer at the specified logical coordinates.
+      The operation automatically parses and splits the incoming payload across multiple lines if newline sequences are detected.
+      </summary>
+      <param name="line">The target line index where insertion begins. Precondition: less than <see cref="GetLineCount"/>.</param>
+      <param name="character">The target character index within the line. Precondition: not greater than the line length.</param>
+      <param name="newText">The text to insert. CR, LF and CRLF sequences each start a new line. It must not alias the model's own storage.</param>
+      <param name="outEndLine">Populated with the line index where the insertion concluded.</param>
+      <param name="outEndChar">Populated with the character index where the insertion concluded.</param>
+      <exception cref="std::bad_alloc">Thrown if line storage cannot be allocated.</exception>
+      <remarks>Time: O(M + L + K), where M is the inserted length, L the length of the target line and K the number of lines after it (vector shift).</remarks>
+    </member>
+    <member name="M:AlStack.Text.Native.TextModel.DeleteText(System.UInt64,System.UInt64,System.UInt64,System.UInt64)">
+      <summary>
+      Erases a contiguous span of text from the document bounded by the specified start and end coordinates.
+      The operation automatically merges the remaining text fragments on adjacent lines if the deletion spans across line breaks.
+      </summary>
+      <param name="startLine">The line index where the deletion begins.</param>
+      <param name="startChar">The character index where the deletion begins.</param>
+      <param name="endLine">The line index where the deletion ends. Precondition: not less than <paramref name="startLine"/> and less than <see cref="GetLineCount"/>.</param>
+      <param name="endChar">The exclusive character index where the deletion ends. When both coordinates share a line it must not be less than <paramref name="startChar"/>.</param>
+      <remarks>Time: O(L + K), where L is the length of the merged lines and K the number of lines after the deleted span. Never throws once the preconditions hold.</remarks>
+    </member>
+    <member name="T:AlStack.Text.Native.CharacterCategory">
+      <summary>
+      Specifies the fundamental category of a character, utilized primarily for word boundary detection (e.g., Ctrl+Left/Right).
+      </summary>
+    </member>
+    <member name="F:AlStack.Text.Native.CharacterCategory.Alphanumeric">
+      <summary>
+      Represents letters and digits, the core constituents of a word.
+      The underscore belongs to this category only when <see cref="WordNavigationOptions::TreatUnderscoreAsAlphanumeric"/> is enabled; otherwise it is <see cref="Punctuation"/>.
+      </summary>
+    </member>
+    <member name="F:AlStack.Text.Native.CharacterCategory.Whitespace">
+      <summary>
+      Represents invisible spacing characters such as spaces, tabs, and line breaks.
+      </summary>
+    </member>
+    <member name="F:AlStack.Text.Native.CharacterCategory.Punctuation">
+      <summary>
+      Represents symbols used for punctuation and structural formatting, which break words.
+      </summary>
+    </member>
+    <member name="F:AlStack.Text.Native.CharacterCategory.Other">
+      <summary>
+      A catch-all category for characters that do not neatly fit into other linguistic classifications.
+      </summary>
+    </member>
+    <member name="T:AlStack.Text.Native.IGraphemeProvider">
+      <summary>
+      Defines the strict contract for a provider that resolves physical Unicode grapheme cluster boundaries within a logical string.
+      Essential for ensuring UI operations (like caret navigation or backspace deletion) do not arbitrarily split surrogate pairs, combined emojis, or complex ligatures.
+      </summary>
+    </member>
+    <member name="M:AlStack.Text.Native.IGraphemeProvider.Finalize">
+      <summary>
+      Destroys the provider through a pointer to the interface, guaranteeing that the destructor of the derived implementation runs.
+      </summary>
+    </member>
+    <member name="M:AlStack.Text.Native.IGraphemeProvider.GetGraphemeBoundaries(std.wstring_view,std.vector{System.UInt64}@)">
+      <summary>
+      Computes the zero-based UTF-16 indices of every grapheme cluster boundary in <paramref name="text"/>.
+      </summary>
+      <param name="text">The single logical line to analyze. It contains no newline characters.</param>
+      <param name="outBoundaries">
+      Receives the boundaries. Implementations must replace its previous contents and produce a strictly ascending sequence whose first element is 0
+      and whose last element is <c>text.length()</c> (a single 0 for empty text). Reusing the caller's capacity avoids per-call allocations.
+      </param>
+      <remarks>Implementations may throw only <c>std::bad_alloc</c>. Expected time: O(N) in the length of <paramref name="text"/>.</remarks>
+    </member>
+    <member name="T:AlStack.Text.Native.UnicodeAnalyzer">
+      <summary>
+      Exposes a static utility suite dedicated to low-level Unicode text analysis and classification.
+      Encapsulates detection algorithms for surrogate pairs, complex scripts, emojis, variation selectors, and logical boundaries.
+      </summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.HighSurrogateStart">
+      <summary>The starting character code for UTF-16 High Surrogates.</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.HighSurrogateEnd">
+      <summary>The ending character code for UTF-16 High Surrogates.</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.LowSurrogateStart">
+      <summary>The starting character code for UTF-16 Low Surrogates.</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.LowSurrogateEnd">
+      <summary>The ending character code for UTF-16 Low Surrogates.</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.ZeroWidthJoiner">
+      <summary>The invisible character (ZWJ) used to join distinct emojis into a single glyph.</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.VariationSelectorStart">
+      <summary>The starting character code for Unicode Variation Selectors.</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.VariationSelectorEnd">
+      <summary>The ending character code for Unicode Variation Selectors.</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.SharedModifierHighSurrogate">
+      <summary>The high surrogate prefix shared by many emoji modifiers.</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.EmojiModifierLowStart">
+      <summary>The starting character code for emoji modifier low surrogates (e.g., skin tones).</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.EmojiModifierLowEnd">
+      <summary>The ending character code for emoji modifier low surrogates.</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.RegionalIndicatorLowStart">
+      <summary>The starting character code for regional indicator symbol low surrogates (used in flag emojis).</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.RegionalIndicatorLowEnd">
+      <summary>The ending character code for regional indicator symbol low surrogates.</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.ArabicRangeStart">
+      <summary>Start of the Arabic Unicode block.</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.ArabicRangeEnd">
+      <summary>End of the Arabic Unicode block.</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.SyriacRangeStart">
+      <summary>Start of the Syriac Unicode block.</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.SyriacRangeEnd">
+      <summary>End of the Syriac Unicode block.</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.IndicRangeStart">
+      <summary>Start of the contiguous range of Indic Unicode blocks, from Devanagari (U+0900) through Sinhala (U+0DFF).</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.IndicRangeEnd">
+      <summary>End of the contiguous range of Indic Unicode blocks (last code point of the Sinhala block).</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.ThaiRangeStart">
+      <summary>Start of the Thai Unicode block.</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.ThaiRangeEnd">
+      <summary>End of the Thai Unicode block.</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.HangulJamoStart">
+      <summary>Start of the Hangul Jamo Unicode block (Korean).</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.HangulJamoEnd">
+      <summary>End of the Hangul Jamo Unicode block.</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.HebrewRangeStart">
+      <summary>Start of the Hebrew Unicode block.</summary>
+    </member>
+    <member name="F:AlStack.Text.Native.UnicodeAnalyzer.HebrewRangeEnd">
+      <summary>End of the Hebrew Unicode block.</summary>
+    </member>
+    <member name="M:AlStack.Text.Native.UnicodeAnalyzer.IsHighSurrogate(System.Char)">
+      <summary>
+      Determines whether a specific wide character constitutes the high surrogate portion of a UTF-16 surrogate pair.
+      </summary>
+      <param name="character">The wide character to evaluate.</param>
+      <returns>True if it is a high surrogate; otherwise, false.</returns>
+    </member>
+    <member name="M:AlStack.Text.Native.UnicodeAnalyzer.IsLowSurrogate(System.Char)">
+      <summary>
+      Determines whether a specific wide character constitutes the low surrogate portion of a UTF-16 surrogate pair.
+      </summary>
+      <param name="character">The wide character to evaluate.</param>
+      <returns>True if it is a low surrogate; otherwise, false.</returns>
+    </member>
+    <member name="M:AlStack.Text.Native.UnicodeAnalyzer.IsZeroWidthJoiner(System.Char)">
+      <summary>
+      Determines whether a character is the Zero-Width Joiner (ZWJ), utilized to concatenate independent emoji code points into a single composite glyph.
+      </summary>
+      <param name="character">The wide character to evaluate.</param>
+      <returns>True if it is a ZWJ; otherwise, false.</returns>
+    </member>
+    <member name="M:AlStack.Text.Native.UnicodeAnalyzer.IsVariationSelector(System.Char)">
+      <summary>
+      Determines whether a character operates as an invisible Variation Selector, altering the visual presentation of the preceding character.
+      </summary>
+      <param name="character">The wide character to evaluate.</param>
+      <returns>True if it is a variation selector; otherwise, false.</returns>
+    </member>
+    <member name="M:AlStack.Text.Native.UnicodeAnalyzer.IsEmojiModifier(System.Char,System.Char)">
+      <summary>
+      Evaluates whether a specified surrogate pair constitutes a skin tone or stylistic emoji modifier according to the Unicode standard.
+      </summary>
+      <param name="highSurrogate">The leading surrogate.</param>
+      <param name="lowSurrogate">The trailing surrogate.</param>
+      <returns>True if the pair is an emoji modifier; otherwise, false.</returns>
+    </member>
+    <member name="M:AlStack.Text.Native.UnicodeAnalyzer.IsRegionalIndicator(System.Char,System.Char)">
+      <summary>
+      Evaluates whether a surrogate pair represents a regional indicator symbol, utilized in sequence to construct flag emojis.
+      </summary>
+      <param name="highSurrogate">The leading surrogate.</param>
+      <param name="lowSurrogate">The trailing surrogate.</param>
+      <returns>True if the pair is a regional indicator; otherwise, false.</returns>
+    </member>
+    <member name="M:AlStack.Text.Native.UnicodeAnalyzer.IsComplexScript(std.wstring_view)">
+      <summary>
+      Scans the provided text slice to detect the presence of complex scripts (e.g., Arabic, Thai, Indic) that mandate operating-system-level text shaping engines.
+      </summary>
+      <param name="text">The string to analyze.</param>
+      <returns>True if a complex script character is found; otherwise, false.</returns>
+    </member>
+    <member name="M:AlStack.Text.Native.UnicodeAnalyzer.IsValidGraphemeBoundary(std.wstring_view,System.UInt64)">
+      <summary>
+      Verifies whether the specified absolute character index represents a safe grapheme boundary, guaranteeing it does not bisect a surrogate pair or composite sequence.
+      </summary>
+      <param name="text">The string context.</param>
+      <param name="index">The candidate boundary index.</param>
+      <returns>True if the boundary is valid; otherwise, false.</returns>
+    </member>
+    <member name="M:AlStack.Text.Native.UnicodeAnalyzer.SnapToValidGraphemeBoundary(std.wstring_view,System.UInt64)">
+      <summary>
+      Resolves a potentially invalid character index to the nearest mathematically safe grapheme boundary offset.
+      </summary>
+      <param name="text">The string context.</param>
+      <param name="index">The initial, potentially invalid, index.</param>
+      <returns>The nearest valid boundary index.</returns>
+    </member>
+    <member name="M:AlStack.Text.Native.UnicodeAnalyzer.GetPreviousGraphemeBoundary(std.wstring_view,System.UInt64)">
+      <summary>
+      Retreats to the closest valid grapheme boundary preceding the given index.
+      </summary>
+      <param name="text">The string context.</param>
+      <param name="currentIndex">The starting index.</param>
+      <returns>The preceding boundary index.</returns>
+    </member>
+    <member name="M:AlStack.Text.Native.UnicodeAnalyzer.GetNextGraphemeBoundary(std.wstring_view,System.UInt64)">
+      <summary>
+      Advances to the closest valid grapheme boundary following the given index.
+      </summary>
+      <param name="text">The string context.</param>
+      <param name="currentIndex">The starting index.</param>
+      <returns>The succeeding boundary index.</returns>
+    </member>
+    <member name="M:AlStack.Text.Native.UnicodeAnalyzer.GetCharacterClass(System.Char,AlStack.Text.Native.WordNavigationOptions@)">
+      <summary>
+      Classifies a character into its functional category (Whitespace, Punctuation, Alphanumeric).
+      </summary>
+      <param name="character">The character to evaluate.</param>
+      <param name="options">The semantic rules used to modify standard character classification (e.g., treating underscores as alphanumeric).</param>
+      <returns>The evaluated character category.</returns>
+    </member>
+    <member name="M:AlStack.Text.Native.UnicodeAnalyzer.GetNextWordBoundary(std.wstring_view,System.UInt64,AlStack.Text.Native.WordNavigationOptions@)">
+      <summary>
+      Calculates the character index of the next word boundary, leaping over character clusters of the same class.
+      </summary>
+      <param name="text">The string context.</param>
+      <param name="currentIndex">The starting index.</param>
+      <param name="options">The specific navigation options (e.g., whitespace absorption, symbol merging).</param>
+      <returns>The index corresponding to the next word boundary.</returns>
+    </member>
+    <member name="M:AlStack.Text.Native.UnicodeAnalyzer.GetPreviousWordBoundary(std.wstring_view,System.UInt64,AlStack.Text.Native.WordNavigationOptions@)">
+      <summary>
+      Calculates the character index of the previous word boundary, leaping backward over characters of the same class.
+      </summary>
+      <param name="text">The string context.</param>
+      <param name="currentIndex">The starting index.</param>
+      <param name="options">The specific navigation options (e.g., preceding whitespace skipping).</param>
+      <returns>The index corresponding to the previous word boundary.</returns>
+    </member>
+    <member name="T:AlStack.Text.Native.WordNavigationOptions">
+      <summary>
+      Defines highly customizable rules for word boundary detection, enabling the text engine
+      to effortlessly adapt to drastically different scenarios like Natural Language TextBoxes or Source Code Editors.
+      </summary>
+    </member>
+    <member name="F:AlStack.Text.Native.WordNavigationOptions.MergeSymbolsAndEmojis">
+      <summary>
+      If true, contiguous symbols or emojis (Category::Other) are merged into a single boundary.
+      If false, each symbol or emoji grapheme is treated as an isolated boundary.
+      (e.g., Standard Text = true, Source Code = false)
+      </summary>
+    </member>
+    <member name="F:AlStack.Text.Native.WordNavigationOptions.AbsorbTrailingWhitespace">
+      <summary>
+      If true, the next word boundary will absorb any trailing whitespace following the word.
+      If false, the boundary stops strictly at the end of the non-whitespace characters.
+      (e.g., Standard Text = true, Source Code = false)
+      </summary>
+    </member>
+    <member name="F:AlStack.Text.Native.WordNavigationOptions.SkipPrecedingWhitespace">
+      <summary>
+      If true, the previous word boundary will skip any preceding whitespace to land on the preceding word.
+      If false, encountering whitespace will treat the whitespace block itself as the boundary.
+      (e.g., Caret Navigation (Ctrl+Left) = true, Pointer Selection (Double Click) = false)
+      </summary>
+    </member>
+    <member name="F:AlStack.Text.Native.WordNavigationOptions.TreatUnderscoreAsAlphanumeric">
+      <summary>
+      If true, underscores ('_') are classified as Alphanumeric characters rather than Punctuation.
+      This ensures that identifiers like "my_variable" are treated as a single word.
+      (e.g., Standard Text = false, Source Code = true)
+      </summary>
+    </member>
+    <member name="M:AlStack.Text.Native.WordNavigationOptions.Standard">
+      <summary>
+      Returns a pre-configured set of options tailored for standard UI text input (TextBox).
+      </summary>
+    </member>
+    <member name="M:AlStack.Text.Native.WordNavigationOptions.SourceCode">
+      <summary>
+      Returns a pre-configured set of options tailored for source code editing (CodeEditBox).
+      </summary>
+    </member>
+    <member name="T:AlStack.Text.Native.MimeFormatter">
+      <summary>
+      Provides formatted chunking routines to partition contiguous text streams
+      into fixed-width lines separated by standard MIME (RFC 2045) newline delimiters.
+      </summary>
+    </member>
+    <member name="M:AlStack.Text.Native.MimeFormatter.SplitInChunks(std.wstring_view,System.UInt64)">
+      <summary>
+      Splits an input wide-string view into discrete chunks of a specified maximum size,
+      concatenating each block with standard CRLF sequences without leaving a trailing newline at the end.
+      </summary>
+      <param name="text">The source wide-string slice to partition.</param>
+      <param name="chunkSize">The maximum character length for each line chunk. If 0 or greater than string length, returns the original text unmodified.</param>
+      <returns>A wide string containing the chunked text formatted with CRLF line breaks.</returns>
+    </member>
+    <member name="T:AlStack.Text.Native.NewLineNormalizer">
+      <summary>
+      Rewrites every newline sequence (CR, LF or CRLF) of a text to a single target convention using one pre-sized output allocation.
+      </summary>
+    </member>
+    <member name="M:AlStack.Text.Native.NewLineNormalizer.NormalizeNewLines(std.wstring_view,AlStack.Text.Native.NewLineType)">
+      <summary>
+      Normalizes all newline sequences within the input wide-string view to the specified newline convention.
+      The output capacity is reserved up front (twice the input length for CRLF, the input length otherwise), so no reallocation occurs while writing.
+      </summary>
+      <param name="input">The immutable wide-string slice to process.</param>
+      <param name="targetNewLineType">The target newline delimiter format to enforce.</param>
+      <returns>A new string in which every newline sequence equals the target convention, from which every newline sequence is removed when the target is <see cref="NewLineType::Remove"/>, or an unchanged copy of <paramref name="input"/> when the target is <see cref="NewLineType::None"/>.</returns>
+      <exception cref="std::bad_alloc">Thrown if the output buffer cannot be allocated.</exception>
+      <remarks>Time: O(N). Space: O(N).</remarks>
+    </member>
+    <member name="T:AlStack.Text.Native.NewLineType">
+      <summary>
+      Specifies the newline delimiter sequence format used during text normalization and buffer serialization.
+      </summary>
+    </member>
+    <member name="F:AlStack.Text.Native.NewLineType.None">
+      <summary>
+      Performs no normalization. The text is returned unchanged, with its newline sequences preserved exactly as they appear.
+      </summary>
+    </member>
+    <member name="F:AlStack.Text.Native.NewLineType.CRLF">
+      <summary>
+      Normalizes line endings to the standard Windows carriage return + line feed sequence ("\r\n", 0x0D 0x0A).
+      </summary>
+    </member>
+    <member name="F:AlStack.Text.Native.NewLineType.CR">
+      <summary>
+      Normalizes line endings to legacy Macintosh carriage return characters ("\r", 0x0D).
+      </summary>
+    </member>
+    <member name="F:AlStack.Text.Native.NewLineType.LF">
+      <summary>
+      Normalizes line endings to standard Unix / POSIX line feed characters ("\n", 0x0A).
+      </summary>
+    </member>
+    <member name="F:AlStack.Text.Native.NewLineType.Remove">
+      <summary>
+      Removes every newline sequence ("\r\n", "\r", or "\n") from the text. The emitted output therefore contains no line breaks.
+      </summary>
+    </member>
+    <member name="T:AlStack.Text.Native.StringFormatter">
+      <summary>
+      High-performance, two-pass composite string formatter with a single heap allocation.
+      </summary>
+    </member>
+    <member name="M:AlStack.Text.Native.StringFormatter.Format``2(std.basic_string_view{``0},``1@)">
+      <summary>
+      Formats a composite format string using the provided arguments in O(N) time with a single heap allocation.
+      </summary>
+      <typeparam name="CharT">Character type (<c>char</c> or <c>wchar_t</c>).</typeparam>
+      <typeparam name="Args">Variadic argument types convertible to <see cref="AlStack::Text::Native::Internal::FormattedArg{CharT}"/>.</typeparam>
+      <param name="formatString">Composite format string containing indexed placeholders (e.g., <c>"{0}"</c>) and escaped braces (<c>"{{"</c>, <c>"}}"</c>).</param>
+      <param name="args">Arguments to substitute into the format string.</param>
+      <returns>The formatted string.</returns>
+      <exception cref="std::invalid_argument">Thrown when <paramref name="formatString"/> contains unbalanced or unescaped braces.</exception>
+      <exception cref="std::out_of_range">Thrown when a placeholder index exceeds the number of supplied arguments.</exception>
+    </member>
+  </members>
+</doc>

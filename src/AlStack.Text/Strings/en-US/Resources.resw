@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>1.3</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="ErrLineCountOverflow.Text" xml:space="preserve">
+		<value>TextDocument: the document line count exceeds the range of the WinRT API (UInt32).</value>
+	</data>
+	<data name="ErrLineLengthOverflow.Text" xml:space="preserve">
+		<value>TextDocument: the line length exceeds the range of the WinRT API (UInt32).</value>
+	</data>
+	<data name="ErrLineIndexOutOfRange.Text" xml:space="preserve">
+		<value>TextDocument: the line index must be less than the document line count.</value>
+	</data>
+	<data name="ErrStartOffsetOutOfRange.Text" xml:space="preserve">
+		<value>TextDocument: the start offset must be non-negative and must not exceed the document length.</value>
+	</data>
+	<data name="ErrSelectionOutputNull.Text" xml:space="preserve">
+		<value>TextDocument: the selection range output pointers (startOffset, endOffset) cannot be null.</value>
+	</data>
+	<data name="ErrSelectionRangeOverflow.Text" xml:space="preserve">
+		<value>TextDocument: the selection offsets exceed the range of the WinRT API (Int32).</value>
+	</data>
+	<data name="ErrSelectionOffsetsInvalid.Text" xml:space="preserve">
+		<value>TextDocument: the selection offsets must be non-negative, and the start offset must not exceed the end offset.</value>
+	</data>
+	<data name="ErrSelectionEndOutOfRange.Text" xml:space="preserve">
+		<value>TextDocument: the selection end offset exceeds the document length.</value>
+	</data>
+	<data name="ErrOffsetOutOfRange.Text" xml:space="preserve">
+		<value>TextDocument: the offset exceeds the document length.</value>
+	</data>
+	<data name="ErrLineIndexOverflow.Text" xml:space="preserve">
+		<value>TextDocument: the line index exceeds the range of the WinRT API (UInt32).</value>
+	</data>
+	<data name="ErrFormatNull.Text" xml:space="preserve">
+		<value>CompositeFormat: the format string cannot be null.</value>
+	</data>
+	<data name="ErrTooManyFormatArguments.Text" xml:space="preserve">
+		<value>CompositeFormat: at most 10 format arguments are supported.</value>
+	</data>
+</root>

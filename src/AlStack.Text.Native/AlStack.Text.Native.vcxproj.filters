@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="pch.cpp" />
+    <ClCompile Include="Document\EditorState.cpp">
+      <Filter>Document</Filter>
+    </ClCompile>
+    <ClCompile Include="Document\TextModel.cpp">
+      <Filter>Document</Filter>
+    </ClCompile>
+    <ClCompile Include="Commands\EditCommand.cpp">
+      <Filter>Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="TextAnalysis\UnicodeAnalyzer.cpp">
+      <Filter>TextAnalysis</Filter>
+    </ClCompile>
+    <ClCompile Include="TextProcessing\MimeFormatter.cpp">
+      <Filter>TextProcessing</Filter>
+    </ClCompile>
+    <ClCompile Include="TextProcessing\NewLineNormalizer.cpp">
+      <Filter>TextProcessing</Filter>
+    </ClCompile>
+    <ClCompile Include="TextProcessing\StringFormatter.cpp">
+      <Filter>TextProcessing</Filter>
+    </ClCompile>
+    <ClCompile Include="TextProcessing\Internal\FormattedArg.cpp">
+      <Filter>TextProcessing\Internal</Filter>
+    </ClCompile>
+    <ClCompile Include="Document\Internal\LineOffsetIndexer.cpp">
+      <Filter>Document\Internal</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="targetver.h" />
+    <ClInclude Include="Document\EditorState.h">
+      <Filter>Document</Filter>
+    </ClInclude>
+    <ClInclude Include="TextAnalysis\IGraphemeProvider.h">
+      <Filter>TextAnalysis</Filter>
+    </ClInclude>
+    <ClInclude Include="Document\TextModel.h">
+      <Filter>Document</Filter>
+    </ClInclude>
+    <ClInclude Include="Commands\EditCommand.h">
+      <Filter>Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="TextAnalysis\UnicodeAnalyzer.h">
+      <Filter>TextAnalysis</Filter>
+    </ClInclude>
+    <ClInclude Include="TextAnalysis\CharacterCategory.h">
+      <Filter>TextAnalysis</Filter>
+    </ClInclude>
+    <ClInclude Include="TextAnalysis\WordNavigationOptions.h">
+      <Filter>TextAnalysis</Filter>
+    </ClInclude>
+    <ClInclude Include="TextProcessing\StringFormatter.h">
+      <Filter>TextProcessing</Filter>
+    </ClInclude>
+    <ClInclude Include="TextProcessing\MimeFormatter.h">
+      <Filter>TextProcessing</Filter>
+    </ClInclude>
+    <ClInclude Include="TextProcessing\NewLineNormalizer.h">
+      <Filter>TextProcessing</Filter>
+    </ClInclude>
+    <ClInclude Include="TextProcessing\NewLineType.h">
+      <Filter>TextProcessing</Filter>
+    </ClInclude>
+    <ClInclude Include="TextProcessing\Internal\FormattedArg.h">
+      <Filter>TextProcessing\Internal</Filter>
+    </ClInclude>
+    <ClInclude Include="Document\Internal\LineOffsetIndexer.h">
+      <Filter>Document\Internal</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Document">
+      <UniqueIdentifier>{25f81d5c-55ab-4478-a7fa-452d69bbd507}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Commands">
+      <UniqueIdentifier>{3e40bc39-74ef-4c90-ad69-10c99205b7d2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TextAnalysis">
+      <UniqueIdentifier>{1ee90d2b-411c-4f67-a8a9-14c5282e13e0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TextProcessing">
+      <UniqueIdentifier>{7a3f2c91-8b64-4d0e-9a25-c31f88d47e6b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs">
+      <UniqueIdentifier>{91bb3e59-a0a7-420c-b36f-6e475385e82c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs\en-US">
+      <UniqueIdentifier>{30863cf8-f24a-4d92-8720-5d222e9b5d79}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs\es-AR">
+      <UniqueIdentifier>{b8177793-a8c7-4231-af2f-d78f54809cbc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TextProcessing\Internal">
+      <UniqueIdentifier>{16d86e1f-8965-4cf2-a207-6aa4a65042f3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Document\Internal">
+      <UniqueIdentifier>{96b85fe0-b597-462c-b45a-e29a8cbc3c7a}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Xml Include="Docs\es-AR\AlStack.Text.Native.xml">
+      <Filter>Docs\es-AR</Filter>
+    </Xml>
+    <Xml Include="Docs\en-US\AlStack.Text.Native.xml">
+      <Filter>Docs\en-US</Filter>
+    </Xml>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md" />
+  </ItemGroup>
+</Project>

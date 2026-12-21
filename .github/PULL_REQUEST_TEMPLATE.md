@@ -1,22 +1,25 @@
-## Description
-<!-- Please include a summary of the change and which issue is fixed. Please also include relevant motivation and context. -->
+﻿## Summary
 
-Fixes # (issue)
+<!-- Describe the change, its motivation, and the affected modules or layers. -->
 
-## Type of change
-<!-- Please check the option that is most relevant with an 'x' inside the brackets: [x] -->
-- [ ] Bug fix (`bugfix/` branch)
-- [ ] New feature (`feature/` branch)
-- [ ] Performance improvement (`perf/` branch)
-- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
-- [ ] Maintenance / Chore (`chore/`, `docs/`, `test/`)
+## Related issue
 
-## Quality Checklist:
-<!-- Please check all the boxes that apply. -->
-- [ ] I have read the **CONTRIBUTING** document.
-- [ ] My code follows the style guidelines of this project (C++/CX Naming Conventions).
-- [ ] I have performed a self-review of my own code.
-- [ ] I have commented my code, particularly in hard-to-understand areas.
-- [ ] I have updated the XML Documentation (`/// <summary>`) for all new and modified C++ headers.
-- [ ] I have added tests that prove my fix is effective or that my feature works.
-- [ ] New and existing unit tests pass locally with my changes.
+<!-- Link an issue when applicable (e.g. Fixes #123). -->
+
+## Change type
+
+- [ ] Bug fix
+- [ ] Feature
+- [ ] Performance improvement
+- [ ] Refactoring
+- [ ] Documentation, tests, or build/packaging maintenance
+- [ ] Breaking change
+
+## Validation
+
+- [ ] `::Native` changes remain pure ISO C++ 17 with no WinRT, C++/CX, XAML, or Win2D dependencies.
+- [ ] Windows 10 Build 10240 compatibility is preserved (newer OS APIs are guarded via `ApiInformation`).
+- [ ] Built cleanly without errors or warnings across target architectures (`x86`, `x64`, `ARM`, `ARM64`).
+- [ ] XML documentation, standalone `.xml` files (if applicable), and relevant `README.md` files are updated.
+
+<!-- Record the exact configurations, platforms, and test suites used for validation. -->

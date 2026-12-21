@@ -1,22 +1,34 @@
-﻿name: Feature Request
-about: Suggest an idea for this project
-title: '[FEATURE] '
-labels: enhancement
-assignees: ''
-
----
-
-**Is your feature request related to a problem? Please describe.**
-A clear and concise description of what the problem is. Ex. I'm always frustrated when [...]
-
-**Describe the solution you'd like**
-A clear and concise description of what you want to happen. How should this new control or engine feature behave?
-
-**Describe alternatives you've considered**
-A clear and concise description of any alternative solutions or workarounds you've considered (e.g. using native UWP RichEditBox).
-
-**Proposed Architecture (Optional)**
-If you have an idea of how this could be implemented in C++/Win2D, briefly describe the architecture or which classes might be affected.
-
-**Additional context**
-Add any other context or mockups about the feature request here.
+﻿name: Feature request
+description: Suggest a new capability or improvement for AlStack.
+title: "Feature: "
+labels: ["enhancement"]
+assignees: []
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: Describe what you are trying to do and what is currently missing or limiting you.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Requested behavior
+      description: Describe what you would like AlStack to support from your application's point of view.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example usage (optional)
+      description: If helpful, share a short XAML, C++, or C# snippet showing how you would expect to use it.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Workarounds or alternatives (optional)
+      description: Mention any workarounds you have tried or why existing options do not fit.
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional context

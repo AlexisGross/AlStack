@@ -1,0 +1,322 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>AlStack.Text</name>
+  </assembly>
+  <members>
+    <!-- ITextShapingProvider -->
+    <member name="T:AlStack.Text.ITextShapingProvider">
+      <summary>Defines the contract for an external text shaping source capable of resolving physical Unicode grapheme cluster boundaries. Implementations typically rely on a font shaping engine (e.g., DirectWrite cluster metrics) to guarantee that caret navigation and deletion operations never split surrogate pairs, combined emojis, or complex ligatures.</summary>
+    </member>
+    <member name="M:AlStack.Text.ITextShapingProvider.GetGraphemeBoundaries(System.String)">
+      <summary>Computes the zero-based character indices representing the boundaries of all grapheme clusters in the provided text.</summary>
+      <param name="text">The string to analyze for grapheme boundaries.</param>
+      <returns>The ordered array of acceptable caret indices.</returns>
+      <remarks>Implementations must guarantee that the returned array includes both the absolute beginning (0) and the absolute end (text length) indices, in strictly ascending order.</remarks>
+    </member>
+
+    <!-- TextEditResult -->
+    <member name="T:AlStack.Text.TextEditResult">
+      <summary>Value type describing the measurable side effects of a document mutation. Provides every datum required by presentation layers to perform surgical layout invalidations and to notify text services.</summary>
+    </member>
+    <member name="F:AlStack.Text.TextEditResult.StartOffset">
+      <summary>The absolute character offset where the mutation began (pre-mutation coordinate).</summary>
+    </member>
+    <member name="F:AlStack.Text.TextEditResult.RemovedCharacters">
+      <summary>The total number of characters removed by the mutation.</summary>
+    </member>
+    <member name="F:AlStack.Text.TextEditResult.LinesRemoved">
+      <summary>The number of logical lines eliminated by the mutation.</summary>
+    </member>
+    <member name="F:AlStack.Text.TextEditResult.LinesAdded">
+      <summary>The number of logical lines injected by the mutation.</summary>
+    </member>
+
+    <!-- DocumentSelection -->
+    <member name="T:AlStack.Text.DocumentSelection">
+      <summary>Value type describing the normalized, strictly ordered boundaries of a text selection.</summary>
+    </member>
+    <member name="F:AlStack.Text.DocumentSelection.IsActive">
+      <summary>Indicates whether an active selection spanning one or more characters exists.</summary>
+    </member>
+    <member name="F:AlStack.Text.DocumentSelection.StartLine">
+      <summary>The top-most line index of the selection.</summary>
+    </member>
+    <member name="F:AlStack.Text.DocumentSelection.StartCharacter">
+      <summary>The left-most character index on the start line.</summary>
+    </member>
+    <member name="F:AlStack.Text.DocumentSelection.EndLine">
+      <summary>The bottom-most line index of the selection.</summary>
+    </member>
+    <member name="F:AlStack.Text.DocumentSelection.EndCharacter">
+      <summary>The right-most character index on the end line.</summary>
+    </member>
+
+    <!-- TextRange -->
+    <member name="T:AlStack.Text.TextRange">
+      <summary>Value type representing a half-open character range within a single line.</summary>
+    </member>
+    <member name="F:AlStack.Text.TextRange.StartIndex">
+      <summary>The zero-based index of the first character in the range.</summary>
+    </member>
+    <member name="F:AlStack.Text.TextRange.EndIndex">
+      <summary>The zero-based index immediately after the last character in the range.</summary>
+    </member>
+
+    <!-- TextDocument -->
+    <member name="T:AlStack.Text.TextDocument">
+      <summary>Represents the headless editing core of the AlStack text stack. Owns the document buffer, caret/selection state, and absolute offset indexing, exposing them through a runtime-callable API that is fully independent of any UI framework. Presentation layers consume this type as the single entry point into the native text engine.</summary>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.#ctor">
+      <summary>Initializes a new instance of the TextDocument class. The document is deterministically initialized with a single empty line, the caret at origin, and no active selection.</summary>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.Finalize">
+      <summary>Finalizes the document instance, releasing all native engine resources deterministically.</summary>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.GetLength">
+      <summary>Retrieves the total aggregate character length of the entire document, including newline sequences.</summary>
+      <returns>The character length.</returns>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.GetLineCount">
+      <summary>Retrieves the total count of logical lines. A document strictly contains at least one line.</summary>
+      <returns>The total line count.</returns>
+      <exception cref="T:Platform.OutOfBoundsException">Thrown if the line count exceeds <c>UINT32_MAX</c>.</exception>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.GetLineText(System.UInt32)">
+      <summary>Retrieves the text content of a specific logical line, excluding its trailing newline sequence.</summary>
+      <param name="lineIndex">The zero-based index of the line.</param>
+      <returns>The line's text content.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Thrown if <paramref name="lineIndex"/> is not less than the line count.</exception>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.GetLineLength(System.UInt32)">
+      <summary>Retrieves the character length of a specific logical line, excluding its trailing newline sequence.</summary>
+      <param name="lineIndex">The zero-based index of the line.</param>
+      <returns>The line's character length.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Thrown if <paramref name="lineIndex"/> is not less than the line count.</exception>
+      <exception cref="T:Platform.OutOfBoundsException">Thrown if the line length exceeds <c>UINT32_MAX</c>.</exception>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.GetTextRange(System.Int32,System.Int32)">
+      <summary>Retrieves a bounded slice of the document addressed by absolute character offsets, reconstructing newline sequences across lines.</summary>
+      <param name="startOffset">The absolute starting character index.</param>
+      <param name="length">The number of characters to retrieve.</param>
+      <returns>The requested text slice.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Thrown if <paramref name="startOffset"/> is negative or beyond the end of the document.</exception>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.GetSelectedText">
+      <summary>Retrieves the currently selected text, joining multi-line selections with carriage return + line feed sequences.</summary>
+      <returns>The selected text, or an empty string when no selection is active.</returns>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.SetText(System.String)">
+      <summary>Wipes the entire document and replaces it with the provided payload, resetting caret and selection state.</summary>
+      <param name="text">The complete text payload.</param>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.InsertAtCaret(System.String)">
+      <summary>Inserts raw text at the active caret position, deterministically replacing any currently selected text. The caret is positioned at the end of the inserted payload.</summary>
+      <param name="text">The text to insert. Newline sequences split the buffer into additional lines.</param>
+      <returns>A descriptor of the mutation's measurable side effects.</returns>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.DeleteSelection">
+      <summary>Deletes the currently selected text and collapses the caret at the deletion origin.</summary>
+      <returns>A descriptor of the mutation's measurable side effects.</returns>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.HasSelection">
+      <summary>Determines whether there is currently an active text selection spanning one or more characters.</summary>
+      <returns>True if text is selected; otherwise, false.</returns>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.GetSelection">
+      <summary>Retrieves the normalized, strictly ordered boundaries of the current selection.</summary>
+      <returns>The selection descriptor.</returns>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.ClearSelection">
+      <summary>Clears the active text selection, collapsing the selection anchor to the current caret position.</summary>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.SelectAll">
+      <summary>Selects the entire contents of the document.</summary>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.SetSelectionAnchor(System.UInt32,System.UInt32)">
+      <summary>Explicitly sets the anchor point where a text selection begins.</summary>
+      <param name="lineIndex">The line index for the selection anchor.</param>
+      <param name="characterIndex">The character index for the selection anchor.</param>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.SetSelectionExtent(System.UInt32,System.UInt32)">
+      <summary>Explicitly sets the terminus point where a text selection ends.</summary>
+      <param name="lineIndex">The line index for the selection terminus.</param>
+      <param name="characterIndex">The character index for the selection terminus.</param>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.GetSelectionRange(System.Int32*,System.Int32*)">
+      <summary>Gets the start and end absolute character offsets of the current selection, or of the collapsed caret.</summary>
+      <param name="startOffset">Pointer to an integer that receives the start offset.</param>
+      <param name="endOffset">Pointer to an integer that receives the end offset.</param>
+      <exception cref="T:Platform.InvalidArgumentException">Thrown if either output pointer is null.</exception>
+      <exception cref="T:Platform.OutOfBoundsException">Thrown if an offset exceeds <c>INT32_MAX</c>.</exception>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.SetSelectionRange(System.Int32,System.Int32)">
+      <summary>Sets the current selection to the specified absolute character coordinates.</summary>
+      <param name="startOffset">The absolute starting character index.</param>
+      <param name="endOffset">The absolute ending character index.</param>
+      <exception cref="T:Platform.InvalidArgumentException">Thrown if an offset is negative, if <paramref name="startOffset"/> is greater than <paramref name="endOffset"/>, or if <paramref name="endOffset"/> exceeds the document length.</exception>
+    </member>
+    <member name="P:AlStack.Text.TextDocument.CaretLine">
+      <summary>Gets the zero-based line index of the caret.</summary>
+      <returns>The zero-based line index of the caret.</returns>
+    </member>
+    <member name="P:AlStack.Text.TextDocument.CaretCharacter">
+      <summary>Gets the zero-based character index immediately following the caret within its line.</summary>
+      <returns>The zero-based character index immediately following the caret within its line.</returns>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.SetCaretPosition(System.UInt32,System.UInt32)">
+      <summary>Forcibly repositions the caret to absolute logical coordinates, bypassing grapheme boundary checks.</summary>
+      <param name="lineIndex">The target zero-based line index.</param>
+      <param name="characterIndex">The target zero-based character index.</param>
+      <remarks>Coordinates beyond the document are clamped to the last line and to the end of the target line.</remarks>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.MoveCaret(System.Int64,System.Int64,System.Boolean)">
+      <summary>Translates the caret by relative delta coordinates, adhering to Unicode grapheme cluster constraints.</summary>
+      <param name="lineDelta">Number of lines to move (positive for down, negative for up).</param>
+      <param name="characterDelta">Number of characters to move (positive for right, negative for left).</param>
+      <param name="extendSelection">True to extend the selection; false to collapse it.</param>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.MoveCaretWord(System.Boolean,System.Boolean)">
+      <summary>Navigates the caret to the nearest word boundary in the specified direction.</summary>
+      <param name="movingForward">True to move to the next word; false to move to the previous word.</param>
+      <param name="extendSelection">True to extend the selection; false to collapse it.</param>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.MoveToLineStart(System.Boolean)">
+      <summary>Moves the caret to the very beginning of the current line.</summary>
+      <param name="extendSelection">True to extend the selection; false to collapse it.</param>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.MoveToLineEnd(System.Boolean)">
+      <summary>Moves the caret to the very end of the current line, after the last character.</summary>
+      <param name="extendSelection">True to extend the selection; false to collapse it.</param>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.GetWordSelectionRange(System.UInt32,System.UInt32)">
+      <summary>Resolves the full-word character range surrounding a position within a line, commonly utilized for double-click word selection.</summary>
+      <param name="lineIndex">The zero-based line index to analyze.</param>
+      <param name="characterIndex">The approximate character index within the line.</param>
+      <returns>The half-open character range of the encompassing word.</returns>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.SnapToGraphemeBoundary(System.UInt32,System.UInt32)">
+      <summary>Rounds a character index upward to the next valid grapheme cluster boundary, preventing cursor splitting.</summary>
+      <param name="lineIndex">The zero-based line index to analyze.</param>
+      <param name="characterIndex">The raw character index to snap.</param>
+      <returns>The nearest acceptable caret index at or after the provided position.</returns>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.GetAbsoluteOffset(System.UInt32)">
+      <summary>Resolves the absolute character offset of the first character of the specified line.</summary>
+      <param name="lineIndex">The target line index.</param>
+      <returns>The absolute character offset from the beginning of the document.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Thrown if <paramref name="lineIndex"/> is not less than the line count.</exception>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.GetLineFromOffset(System.UInt64)">
+      <summary>Resolves which logical line contains the specified absolute character offset.</summary>
+      <param name="offset">The absolute character offset to locate.</param>
+      <returns>The zero-based index of the containing line.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Thrown if <paramref name="offset"/> is beyond the end of the document.</exception>
+      <exception cref="T:Platform.OutOfBoundsException">Thrown if the line index exceeds <c>UINT32_MAX</c>.</exception>
+    </member>
+    <member name="M:AlStack.Text.TextDocument.SetShapingProvider(AlStack.Text.ITextShapingProvider)">
+      <summary>Injects an external shaping source used to resolve complex-script grapheme clusters. When absent, complex scripts fall back to algorithmic boundary analysis.</summary>
+      <param name="provider">The shaping provider implementation, or null to detach.</param>
+    </member>
+
+    <!-- CompositeFormat -->
+    <member name="T:AlStack.Text.CompositeFormat">
+      <summary>Provides Windows Runtime projection utilities for composite formatting of strings using the {0} placeholder syntax.</summary>
+      <remarks>This type is sealed and cannot be instantiated directly; all formatting operations are static.</remarks>
+    </member>
+    <member name="M:AlStack.Text.CompositeFormat.#ctor">
+      <summary>Private constructor. This type exposes only static operations.</summary>
+      <remarks>The constructor is inaccessible; instances are never created.</remarks>
+    </member>
+    <member name="M:AlStack.Text.CompositeFormat.Format(System.String)">
+      <summary>Formats a string using composite formatting with zero arguments.</summary>
+      <param name="format">The format string containing {0} placeholders.</param>
+      <returns>The formatted string.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Thrown if <paramref name="format"/> is null or malformed (for example, an unbalanced brace or a placeholder index without a matching argument).</exception>
+    </member>
+    <member name="M:AlStack.Text.CompositeFormat.Format(System.String,System.String)">
+      <summary>Formats a string using composite formatting with one argument.</summary>
+      <param name="format">The format string containing {0} placeholders.</param>
+      <param name="arg0">The first argument to format.</param>
+      <returns>The formatted string.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Thrown if <paramref name="format"/> is null or malformed (for example, an unbalanced brace or a placeholder index without a matching argument).</exception>
+    </member>
+    <member name="M:AlStack.Text.CompositeFormat.Format(System.String,System.String,System.String)">
+      <summary>Formats a string using composite formatting with two arguments.</summary>
+      <param name="format">The format string containing {0}, {1} placeholders.</param>
+      <param name="arg0">The first argument to format.</param>
+      <param name="arg1">The second argument to format.</param>
+      <returns>The formatted string.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Thrown if <paramref name="format"/> is null or malformed (for example, an unbalanced brace or a placeholder index without a matching argument).</exception>
+    </member>
+    <member name="M:AlStack.Text.CompositeFormat.Format(System.String,System.String,System.String,System.String)">
+      <summary>Formats a string using composite formatting with three arguments.</summary>
+      <param name="format">The format string containing {0}, {1}, {2} placeholders.</param>
+      <param name="arg0">The first argument to format.</param>
+      <param name="arg1">The second argument to format.</param>
+      <param name="arg2">The third argument to format.</param>
+      <returns>The formatted string.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Thrown if <paramref name="format"/> is null or malformed (for example, an unbalanced brace or a placeholder index without a matching argument).</exception>
+    </member>
+    <member name="M:AlStack.Text.CompositeFormat.Format(System.String,System.String[])">
+      <summary>Formats a string using composite formatting with an array of arguments.</summary>
+      <param name="format">The format string containing {0}, {1}, ... placeholders.</param>
+      <param name="args">Array of arguments to format.</param>
+      <returns>The formatted string.</returns>
+      <remarks>This overload is the default projection for the Format method.</remarks>
+      <exception cref="T:Platform.InvalidArgumentException">Thrown if <paramref name="format"/> is null or malformed (for example, an unbalanced brace or a placeholder index without a matching argument), or if <paramref name="args"/> contains more than 10 elements.</exception>
+    </member>
+
+    <!-- MimeFormatter -->
+    <member name="T:AlStack.Text.MimeFormatter">
+      <summary>Provides Windows Runtime projection utilities for formatting text into fixed-length MIME (RFC 2045) chunks.</summary>
+      <remarks>This type is sealed and cannot be instantiated directly; all formatting operations are static.</remarks>
+    </member>
+    <member name="M:AlStack.Text.MimeFormatter.#ctor">
+      <summary>Private constructor. This type exposes only static operations.</summary>
+      <remarks>The constructor is inaccessible; instances are never created.</remarks>
+    </member>
+    <member name="M:AlStack.Text.MimeFormatter.SplitInChunks(System.String,System.Int32)">
+      <summary>Splits a string payload into fixed-width chunks joined by CRLF newline sequences.</summary>
+      <param name="text">The source string to partition.</param>
+      <param name="chunkSize">The maximum character length of each chunk. If non-positive, returns the original text.</param>
+      <returns>A formatted string containing line chunks separated by CRLF delimiters.</returns>
+    </member>
+
+    <!-- NewLineNormalizer -->
+    <member name="T:AlStack.Text.NewLineNormalizer">
+      <summary>Provides Windows Runtime projection utilities for normalizing line-ending sequences across text payloads.</summary>
+      <remarks>This type is sealed and cannot be instantiated directly; all normalization operations are static.</remarks>
+    </member>
+    <member name="M:AlStack.Text.NewLineNormalizer.#ctor">
+      <summary>Private constructor. This type exposes only static operations.</summary>
+      <remarks>The constructor is inaccessible; instances are never created.</remarks>
+    </member>
+    <member name="M:AlStack.Text.NewLineNormalizer.Normalize(System.String,AlStack.Text.NewLineType)">
+      <summary>Normalizes all newline sequences in the specified text to the target newline format.</summary>
+      <param name="text">The source string to normalize.</param>
+      <param name="destinationNewLine">The target newline delimiter format.</param>
+      <returns>A string with normalized line endings, with every newline removed if destinationNewLine is NewLineType.Remove, or the original string if destinationNewLine is NewLineType.None.</returns>
+    </member>
+
+    <!-- NewLineType -->
+    <member name="T:AlStack.Text.NewLineType">
+      <summary>Specifies the newline delimiter sequence format used during text normalization and buffer serialization.</summary>
+    </member>
+    <member name="F:AlStack.Text.NewLineType.None">
+      <summary>Performs no normalization. The text is returned unchanged, with its newline sequences preserved exactly as they appear.</summary>
+    </member>
+    <member name="F:AlStack.Text.NewLineType.CRLF">
+      <summary>Normalizes line endings to the standard Windows carriage return + line feed sequence ("\r\n", 0x0D 0x0A).</summary>
+    </member>
+    <member name="F:AlStack.Text.NewLineType.CR">
+      <summary>Normalizes line endings to legacy Macintosh carriage return characters ("\r", 0x0D).</summary>
+    </member>
+    <member name="F:AlStack.Text.NewLineType.LF">
+      <summary>Normalizes line endings to standard Unix / POSIX line feed characters ("\n", 0x0A).</summary>
+    </member>
+    <member name="F:AlStack.Text.NewLineType.Remove">
+      <summary>Removes every newline sequence ("\r\n", "\r", or "\n") from the text. The emitted output therefore contains no line breaks.</summary>
+    </member>
+  </members>
+</doc>

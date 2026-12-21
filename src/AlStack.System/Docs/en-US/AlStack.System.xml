@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>AlStack.System</name>
+  </assembly>
+  <members>
+    <!-- ReadOnlyObservableVectorView -->
+    <member name="T:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView">
+      <summary>Exposes a live, read-only, observable projection over an underlying Windows.UI.Xaml.Interop.IBindableObservableVector. The view delegates every read to the underlying vector, forwards change notifications, and rejects all mutations.</summary>
+      <remarks>The view declares no thread affinity and raises VectorChanged on the thread that mutates the underlying vector. It is a projection-only type: its entire contract is WinRT interop, so it has no Native counterpart.</remarks>
+    </member>
+    <member name="M:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.#ctor(Windows.UI.Xaml.Interop.IBindableObservableVector)">
+      <summary>Initializes a new instance of the ReadOnlyObservableVectorView class over the specified source vector.</summary>
+      <param name="innerVector">The mutable observable vector to project as read-only.</param>
+      <exception cref="T:Platform.InvalidArgumentException">Thrown when innerVector is null.</exception>
+      <remarks>The constructor registers a forwarding handler that captures the view weakly, so the underlying vector never keeps the view alive.</remarks>
+    </member>
+    <member name="E:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.VectorChanged">
+      <summary>Occurs when the underlying vector changes.</summary>
+      <remarks>The sender is this view and the arguments are the original Windows.UI.Xaml.Interop.IVectorChangedEventArgs instance produced by the underlying vector. Handlers run synchronously on the mutating thread. Reentrancy is not supported: mutating the underlying vector from a handler invalidates the notification currently being dispatched.</remarks>
+    </member>
+    <member name="P:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.Size">
+      <summary>Gets the number of elements in the underlying vector.</summary>
+      <returns>The current element count.</returns>
+      <remarks>Constant time: the value is delegated to the underlying vector.</remarks>
+    </member>
+    <member name="M:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.GetAt(System.UInt32)">
+      <summary>Returns the item at the specified index of the underlying vector.</summary>
+      <param name="index">The zero-based index of the item.</param>
+      <returns>The item at the specified index.</returns>
+      <exception cref="T:Platform.OutOfBoundsException">Thrown when the index is greater than or equal to Size.</exception>
+      <remarks>Constant time: the read is delegated to the underlying vector.</remarks>
+    </member>
+    <member name="M:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.GetView">
+      <summary>Returns a live read-only view of the underlying vector.</summary>
+      <returns>An IBindableVectorView that reflects the underlying vector.</returns>
+    </member>
+    <member name="M:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.IndexOf(System.Object,System.UInt32*)">
+      <summary>Retrieves the index of the specified item in the underlying vector.</summary>
+      <param name="value">The item to locate.</param>
+      <param name="outIndex">Receives the zero-based index of the item when it is found.</param>
+      <returns>True when the item is found; otherwise, false.</returns>
+      <exception cref="T:Platform.InvalidArgumentException">Thrown when outIndex is null.</exception>
+      <remarks>Constant time: the search is delegated to the underlying vector.</remarks>
+    </member>
+    <member name="M:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.First">
+      <summary>Returns a live iterator over the underlying vector.</summary>
+      <returns>An IBindableIterator positioned before the first item.</returns>
+      <remarks>The iterator is live. Mutating the underlying vector while enumerating invalidates the iterator and makes subsequent iteration calls fail with Platform.ChangedStateException, matching the platform collection implementations.</remarks>
+    </member>
+    <member name="M:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.SetAt(System.UInt32,System.Object)">
+      <summary>Unsupported on a read-only view. Always throws Platform.AccessDeniedException without altering the underlying vector.</summary>
+      <param name="index">The zero-based index that would receive the value.</param>
+      <param name="value">The value that would be assigned.</param>
+      <exception cref="T:Platform.AccessDeniedException">Always thrown because this view is read-only.</exception>
+    </member>
+    <member name="M:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.InsertAt(System.UInt32,System.Object)">
+      <summary>Unsupported on a read-only view. Always throws Platform.AccessDeniedException without altering the underlying vector.</summary>
+      <param name="index">The zero-based index at which the value would be inserted.</param>
+      <param name="value">The value that would be inserted.</param>
+      <exception cref="T:Platform.AccessDeniedException">Always thrown because this view is read-only.</exception>
+    </member>
+    <member name="M:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.RemoveAt(System.UInt32)">
+      <summary>Unsupported on a read-only view. Always throws Platform.AccessDeniedException without altering the underlying vector.</summary>
+      <param name="index">The zero-based index of the item that would be removed.</param>
+      <exception cref="T:Platform.AccessDeniedException">Always thrown because this view is read-only.</exception>
+    </member>
+    <member name="M:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.Append(System.Object)">
+      <summary>Unsupported on a read-only view. Always throws Platform.AccessDeniedException without altering the underlying vector.</summary>
+      <param name="value">The value that would be appended.</param>
+      <exception cref="T:Platform.AccessDeniedException">Always thrown because this view is read-only.</exception>
+    </member>
+    <member name="M:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.RemoveAtEnd">
+      <summary>Unsupported on a read-only view. Always throws Platform.AccessDeniedException without altering the underlying vector.</summary>
+      <exception cref="T:Platform.AccessDeniedException">Always thrown because this view is read-only.</exception>
+    </member>
+    <member name="M:AlStack.System.Collections.ObjectModel.ReadOnlyObservableVectorView.Clear">
+      <summary>Unsupported on a read-only view. Always throws Platform.AccessDeniedException without altering the underlying vector.</summary>
+      <exception cref="T:Platform.AccessDeniedException">Always thrown because this view is read-only.</exception>
+    </member>
+    <!-- CpuFeature -->
+    <member name="T:AlStack.System.CpuFeature">
+      <summary>Bitmask of detected CPU instruction set extensions and architectural feature flags.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.None">
+      <summary>No hardware acceleration features.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.X86Sse2">
+      <summary>x86/x64 SSE2.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.X86Sse3">
+      <summary>x86/x64 SSE3.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.X86Ssse3">
+      <summary>x86/x64 SSSE3.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.X86Sse41">
+      <summary>x86/x64 SSE4.1.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.X86Sse42">
+      <summary>x86/x64 SSE4.2.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.X86Avx">
+      <summary>x86/x64 AVX.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.X86Avx2">
+      <summary>x86/x64 AVX2.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.X86Avx512F">
+      <summary>x86/x64 AVX-512F.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.X86Bmi1">
+      <summary>x86/x64 BMI1.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.X86Bmi2">
+      <summary>x86/x64 BMI2.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.ArmNeon">
+      <summary>ARM NEON.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.ArmSve">
+      <summary>ARM SVE.</summary>
+    </member>
+    <member name="F:AlStack.System.CpuFeature.ArmSve2">
+      <summary>ARM SVE2.</summary>
+    </member>
+    <!-- CpuInformation -->
+    <member name="T:AlStack.System.CpuInformation">
+      <summary>Provides runtime CPU capability detection and topology queries for UWP consumers.</summary>
+    </member>
+    <member name="M:AlStack.System.CpuInformation.GetFeatures">
+      <summary>Gets the bitmask of supported CPU instruction set features.</summary>
+      <returns>A CpuFeature bitmask representing supported instruction sets.</returns>
+    </member>
+    <member name="M:AlStack.System.CpuInformation.IsSupported(AlStack.System.CpuFeature)">
+      <summary>Determines whether all specified CPU features are supported.</summary>
+      <param name="feature">The CPU feature flags to check.</param>
+      <returns>True if all specified features are supported; otherwise, false.</returns>
+    </member>
+    <member name="M:AlStack.System.CpuInformation.GetLogicalProcessorCount">
+      <summary>Gets the number of logical processors.</summary>
+      <returns>The logical processor count.</returns>
+    </member>
+    <member name="M:AlStack.System.CpuInformation.GetPhysicalCoreCount">
+      <summary>Gets the number of physical processor cores.</summary>
+      <returns>The physical core count.</returns>
+    </member>
+    <member name="M:AlStack.System.CpuInformation.GetVendorAndBrand">
+      <summary>Gets the CPU vendor and brand identifier string.</summary>
+      <returns>A string containing the CPU vendor and brand.</returns>
+    </member>
+  </members>
+</doc>

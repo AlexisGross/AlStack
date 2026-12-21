@@ -361,3 +361,8 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# AI Agent temporary artifacts and backups
+.artifacts/
+
+# NuGet staging and local tooling are generated under .artifacts.

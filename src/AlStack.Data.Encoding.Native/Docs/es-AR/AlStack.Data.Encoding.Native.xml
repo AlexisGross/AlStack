@@ -1,0 +1,470 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>AlStack.Data.Encoding.Native</name>
+  </assembly>
+  <members>
+    <!-- Enums -->
+    <member name="T:AlStack.Data.Encoding.Native.BaseNType">
+      <summary>Define los sistemas numéricos posicionales y los formatos de alfabeto compatibles con el motor de codificación nativo. Utiliza el esquema canónico (Radix * 100) + VariantId, lo que permite extraer la raíz de forma determinista mediante (valor / 100).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.BaseNType.AutoDetect">
+      <summary>Detecta automáticamente la base matemática y el alfabeto a partir de la carga de entrada.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.BaseNType.Base2">
+      <summary>Codificación Base2 (binaria) con alfabeto '0', '1' (raíz 2).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.BaseNType.Base8">
+      <summary>Codificación Base8 (octal) con alfabeto '0'-'7' (raíz 8).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.BaseNType.Base16">
+      <summary>Codificación Base16 (hexadecimal) en mayúsculas (RFC 4648 sección 8, raíz 16).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.BaseNType.Base16Lower">
+      <summary>Variante de codificación Base16 (hexadecimal) en minúsculas (raíz 16).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.BaseNType.Base32">
+      <summary>Codificación Base32 con alfabeto estándar (RFC 4648 sección 6, raíz 32).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.BaseNType.Base32Hex">
+      <summary>Codificación Base32 con alfabeto hexadecimal extendido (RFC 4648 sección 7, raíz 32).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.BaseNType.Base32Crockford">
+      <summary>Base32 de Crockford con su alfabeto reducido de ambigüedad y alias de decodificación tolerantes (raíz 32).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.BaseNType.Base32ZBase">
+      <summary>Alfabeto de codificación z-base-32 orientado a humanos (Tahoe-LAFS, raíz 32).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.BaseNType.Base32Geohash">
+      <summary>Alfabeto de indexación geoespacial Base32 Geohash (raíz 32).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.BaseNType.Base36">
+      <summary>Codificación Base36 alfanumérica insensible a mayúsculas '0'-'9', 'A'-'Z' (raíz 36).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.BaseNType.Base45">
+      <summary>Codificación Base45 alfanumérica con símbolos (RFC 9285, raíz 45).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.BaseNType.Base58Bitcoin">
+      <summary>Codificación Base58 con el alfabeto de Bitcoin (Satoshi Nakamoto, raíz 58).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.BaseNType.Base58Ripple">
+      <summary>Codificación Base58 con el alfabeto de Ripple (raíz 58).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.BaseNType.Base58Flickr">
+      <summary>Codificación Base58 con el alfabeto de Flickr (raíz 58).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.BaseNType.Base62">
+      <summary>Codificación Base62 alfanumérica segura para URL '0'-'9', 'a'-'z', 'A'-'Z' (raíz 62).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.BaseNType.Base64">
+      <summary>Codificación Base64 con alfabeto estándar (RFC 4648 sección 4, raíz 64).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.BaseNType.Base85Rfc1924">
+      <summary>Codificación Base85 con el alfabeto de representación IPv6 de RFC 1924 (raíz 85).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.BaseNType.Base85Ascii85">
+      <summary>Codificación Adobe Ascii85 (btoa / PostScript / PDF) con compresión de ceros/espacios por longitud de ejecución (raíz 85).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.BaseNType.Base85Z85">
+      <summary>Codificación de la especificación ZeroMQ Z85 segura para cadenas C (raíz 85).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.BaseNType.Base91">
+      <summary>Codificación de alta densidad basE91 de binario a ASCII (raíz 91).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.BaseNType.Custom">
+      <summary>Base matemática personalizada calculada mediante un alfabeto arbitrario provisto por el llamador.</summary>
+    </member>
+
+    <member name="T:AlStack.Data.Encoding.Native.ComputeMode">
+      <summary>Especifica el backend de ejecución de hardware a utilizar para los algoritmos de codificación y decodificación de alto rendimiento.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.ComputeMode.Scalar">
+      <summary>Ejecución escalar de un solo subproceso en CPU de propósito general.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.ComputeMode.ScalarBitManipulation">
+      <summary>Ejecución escalar en CPU acelerada por hardware utilizando instrucciones avanzadas de manipulación de bits (BMI1, BMI2, POPCNT, LZCNT, TZCNT).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.ComputeMode.SimdSse2">
+      <summary>Vectorización en CPU acelerada por hardware mediante instrucciones SSE2 (línea base para x64).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.ComputeMode.SimdSse3">
+      <summary>Vectorización en CPU acelerada por hardware mediante instrucciones SSE3.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.ComputeMode.SimdSsse3">
+      <summary>Vectorización en CPU acelerada por hardware mediante instrucciones SSSE3 (crucial para permutaciones de 128 bits).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.ComputeMode.SimdSse41">
+      <summary>Vectorización en CPU acelerada por hardware mediante instrucciones SSE4.1.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.ComputeMode.SimdSse42">
+      <summary>Vectorización en CPU acelerada por hardware mediante instrucciones SSE4.2.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.ComputeMode.SimdAvx">
+      <summary>Vectorización en CPU acelerada por hardware mediante instrucciones AVX.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.ComputeMode.SimdAvx2">
+      <summary>Vectorización en CPU acelerada por hardware mediante instrucciones AVX2 (estándar para 256 bits).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.ComputeMode.SimdAvx512">
+      <summary>Vectorización en CPU acelerada por hardware mediante instrucciones AVX-512.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.ComputeMode.SimdNeon">
+      <summary>Vectorización en CPU acelerada por hardware mediante instrucciones ARM NEON.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.ComputeMode.SimdSve">
+      <summary>Vectorización en CPU acelerada por hardware mediante ARM SVE (Scalable Vector Extension).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.ComputeMode.SimdSve2">
+      <summary>Vectorización en CPU acelerada por hardware mediante ARM SVE2.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.ComputeMode.GPU">
+      <summary>Pipeline de cómputo acelerado por hardware utilizando DirectCompute / GPU.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.ComputeMode.AutoSelectCpu">
+      <summary>Determina y selecciona automáticamente el conjunto de instrucciones de CPU óptimo (ignorando la GPU) según la interrogación de la CPU en tiempo de ejecución (CPUID).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.ComputeMode.AutoSelect">
+      <summary>Determina y selecciona automáticamente el backend óptimo absoluto, incluida la GPU si está disponible.</summary>
+    </member>
+
+    <member name="T:AlStack.Data.Encoding.Native.TextEncoding">
+      <summary>Especifica el formato de codificación de caracteres utilizado para las conversiones nativas entre cadenas y bytes. Utiliza los identificadores de página de códigos (CPID) oficiales de Windows y .NET para la interoperabilidad directa con el sistema.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.TextEncoding.Default">
+      <summary>Codificación de reserva predeterminada del sistema.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.TextEncoding.UTF8">
+      <summary>Formato de Transformación Unicode (UTF) de longitud variable de 8 bits (CP_UTF8, RFC 3629).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.TextEncoding.UTF16LE">
+      <summary>Formato de Transformación Unicode de 16 bits en orden de bytes Little-Endian.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.TextEncoding.UTF16BE">
+      <summary>Formato de Transformación Unicode de 16 bits en orden de bytes Big-Endian.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.TextEncoding.UTF32LE">
+      <summary>Formato de Transformación Unicode de 32 bits de longitud fija en orden de bytes Little-Endian.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.TextEncoding.UTF32BE">
+      <summary>Formato de Transformación Unicode de 32 bits de longitud fija en orden de bytes Big-Endian.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.TextEncoding.ASCII">
+      <summary>Codificación de caracteres US-ASCII de 7 bits (ANSI X3.4).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.TextEncoding.UTF7">
+      <summary>Codificación UTF-7 modificada de 7 bits para mecanismos de transporte heredados (RFC 2152).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.TextEncoding.Windows1252">
+      <summary>Página de códigos ANSI Latin-1 de Europa Occidental de Windows (Windows-1252).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.TextEncoding.ISO_8859_1">
+      <summary>Codificación de caracteres de 8 bits ISO 8859-1 Latin-1 de Europa Occidental.</summary>
+    </member>
+
+    <!-- Engine callbacks and options -->
+    <member name="T:AlStack.Data.Encoding.Native.ProgressCallback">
+      <summary>Notifica el progreso de una operación de codificación o decodificación prolongada.</summary>
+      <param name="processed">La cantidad de unidades de origen procesadas hasta el momento.</param>
+      <param name="total">La cantidad total de unidades de origen a procesar.</param>
+      <exception cref="T:std::system_error">Se lanza con <c>std::errc::not_supported</c> si este convertidor no admite <paramref name="encoding"/>.</exception>
+      <remarks>La devolución de llamada se invoca de forma sincrónica en el subproceso llamador. No debe lanzar excepciones; cualquier excepción se propaga al llamador del motor.</remarks>
+    </member>
+    <member name="T:AlStack.Data.Encoding.Native.EncodeOptions">
+      <summary>Configuración canónica y extensible para las operaciones de codificación (principio Abierto/Cerrado).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.EncodeOptions.baseType">
+      <summary>La base posicional matemática de destino y el alfabeto.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.EncodeOptions.urlSafe">
+      <summary>Si es true, utiliza la variante de alfabeto segura para URL y nombres de archivo cuando el formato la define.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.EncodeOptions.padding">
+      <summary>Si es true, agrega los caracteres de relleno '=' estándar cuando el formato los define.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.EncodeOptions.customAlphabet">
+      <summary>El alfabeto personalizado utilizado cuando baseType es BaseNType::Custom; ignorado en caso contrario.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.EncodeOptions.computeMode">
+      <summary>El backend de ejecución de destino.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.EncodeOptions.progress">
+      <summary>Devolución de llamada de progreso opcional; nullptr desactiva la notificación de progreso.</summary>
+    </member>
+    <member name="T:AlStack.Data.Encoding.Native.DecodeOptions">
+      <summary>Configuración canónica y extensible para las operaciones de decodificación (principio Abierto/Cerrado).</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.DecodeOptions.baseType">
+      <summary>La base matemática y el alfabeto de la entrada.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.DecodeOptions.urlSafe">
+      <summary>Si es true, analiza la variante de alfabeto segura para URL y nombres de archivo cuando el formato la define.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.DecodeOptions.customAlphabet">
+      <summary>El alfabeto personalizado utilizado cuando baseType es BaseNType::Custom; ignorado en caso contrario.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.DecodeOptions.computeMode">
+      <summary>El backend de ejecución de destino.</summary>
+    </member>
+    <member name="F:AlStack.Data.Encoding.Native.DecodeOptions.progress">
+      <summary>Devolución de llamada de progreso opcional; nullptr desactiva la notificación de progreso.</summary>
+    </member>
+
+    <!-- ConstSpan -->
+    <member name="T:AlStack.Data.Encoding.Native.span`1">
+      <summary>Vista de arreglo contiguo (tipo span) mínima y sin dependencias de C++17 utilizada para el límite de codificación sin copia. Proporciona el subconjunto de la semántica de std::span que necesita BaseNEngine sin requerir C++20.</summary>
+      <typeparam name="T">El tipo de elemento. La vista nunca posee los elementos referenciados.</typeparam>
+      <remarks>
+        <para>La vista no posee los datos: el llamador debe garantizar que el búfer referenciado sobreviva a la vista y permanezca válido para cada acceso.</para>
+        <para>Todos los observadores son constexpr y noexcept; ninguna operación asigna memoria.</para>
+      </remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.span`1.#ctor">
+      <summary>Construye una vista vacía con puntero de datos nulo.</summary>
+      <remarks>Postcondición: empty() es true y size() es 0. noexcept; O(1).</remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.span`1.#ctor(`0*,System.UInt64)">
+      <summary>Construye una vista sobre size elementos a partir de data.</summary>
+      <param name="data">Puntero al primer elemento, o nullptr cuando size es 0.</param>
+      <param name="size">Cantidad de elementos en la vista.</param>
+      <remarks>Precondición: el rango [data, data + size) debe ser válido. noexcept; O(1).</remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.span`1.#ctor(`0*,`0*)">
+      <summary>Construye una vista sobre el rango semiabierto [first, last).</summary>
+      <param name="first">Iterador al primer elemento.</param>
+      <param name="last">Iterador una posición después del último elemento.</param>
+      <remarks>Precondición: last debe ser alcanzable desde first. noexcept; O(1).</remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.span`1.size">
+      <summary>Obtiene la cantidad de elementos de la vista.</summary>
+      <returns>La cantidad de elementos.</returns>
+      <remarks>noexcept; O(1).</remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.span`1.empty">
+      <summary>Determina si la vista no contiene elementos.</summary>
+      <returns>true cuando size() es 0; en caso contrario, false.</returns>
+      <remarks>noexcept; O(1).</remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.span`1.data">
+      <summary>Obtiene un puntero al primer elemento.</summary>
+      <returns>El puntero de datos almacenado, que puede ser nullptr para una vista vacía.</returns>
+      <remarks>noexcept; O(1).</remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.span`1.begin">
+      <summary>Obtiene un iterador al primer elemento.</summary>
+      <returns>El iterador al primer elemento.</returns>
+      <remarks>noexcept; O(1).</remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.span`1.end">
+      <summary>Obtiene un iterador una posición después del último elemento.</summary>
+      <returns>El iterador posterior al final.</returns>
+      <remarks>noexcept; O(1).</remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.span`1.cbegin">
+      <summary>Obtiene un iterador constante al primer elemento.</summary>
+      <returns>El iterador constante al primer elemento.</returns>
+      <remarks>noexcept; O(1).</remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.span`1.cend">
+      <summary>Obtiene un iterador constante una posición después del último elemento.</summary>
+      <returns>El iterador constante posterior al final.</returns>
+      <remarks>noexcept; O(1).</remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.span`1.operator[](System.UInt64)">
+      <summary>Obtiene una referencia al elemento en el índice especificado sin verificación de límites.</summary>
+      <param name="i">El índice de elemento de base cero.</param>
+      <returns>Una referencia al elemento en i.</returns>
+      <remarks>Precondición: i debe ser menor que size(). noexcept; O(1).</remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.span`1.front">
+      <summary>Obtiene una referencia al primer elemento.</summary>
+      <returns>Una referencia al primer elemento.</returns>
+      <remarks>Precondición: la vista no debe estar vacía. noexcept; O(1).</remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.span`1.back">
+      <summary>Obtiene una referencia al último elemento.</summary>
+      <returns>Una referencia al último elemento.</returns>
+      <remarks>Precondición: la vista no debe estar vacía. noexcept; O(1).</remarks>
+    </member>
+
+    <!-- BaseNEngine -->
+    <member name="T:AlStack.Data.Encoding.Native.BaseNEngine">
+      <summary>Proporciona algoritmos de codificación y decodificación BaseN de alto rendimiento, independientes del sistema operativo y con reconocimiento de asignación cero. Admite Base2, Base8, Base16, Base32, Base32Hex, Crockford Base32, z-base-32, Geohash, Base36, Base45, Base58 (Bitcoin, Ripple, Flickr), Base62, Base64, Base85 (RFC 1924, Ascii85, Z85), Base91 y alfabetos personalizados.</summary>
+      <remarks>
+        <para>El motor no tiene estado: cada operación pública es una función estática y ninguna configuración se almacena globalmente.</para>
+        <para>Los backends SIMD solicitados explícitamente fallan de inmediato cuando el hardware no los admite; solo ComputeMode::AutoSelectCpu y ComputeMode::AutoSelect enrutan automáticamente.</para>
+      </remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.BaseNEngine.#ctor">
+      <summary>Constructor predeterminado eliminado. El motor expone únicamente operaciones estáticas.</summary>
+      <exception cref="T:Platform.AccessDeniedException">Siempre se produce porque el motor no puede instanciarse.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.BaseNEngine.Encode(std.vector{System.Byte}@,AlStack.Data.Encoding.Native.BaseNType,System.Boolean,System.Boolean,std.string_view,AlStack.Data.Encoding.Native.ComputeMode,AlStack.Data.Encoding.Native.ProgressCallback@)">
+      <summary>Codifica un vector de bytes binarios sin procesar en una cadena ASCII con formato BaseN.</summary>
+      <param name="data">La secuencia de bytes binarios contigua a codificar.</param>
+      <param name="baseType">La base posicional matemática de destino y el alfabeto.</param>
+      <param name="isUrlSafe">Si es true, utiliza variantes de alfabeto seguras para URL y nombres de archivo cuando corresponda (por ejemplo, Base64 RFC 4648 sección 5).</param>
+      <param name="insertPadding">Si es true, agrega caracteres de relleno '=' estándar cuando el formato lo especifica.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de hardware de destino (Scalar, SIMD, GPU).</param>
+      <param name="progress">Devolución de llamada opcional invocada con (processedBytes, totalBytes) durante la codificación.</param>
+      <returns>Una cadena ASCII estándar que contiene la carga codificada.</returns>
+      <exception cref="T:std::invalid_argument">Se produce cuando se requiere un alfabeto personalizado pero falta o no es válido, o cuando la base solicitada no es compatible.</exception>
+      <exception cref="T:std::system_error">Se produce cuando un backend SIMD solicitado explícitamente no es compatible con el hardware actual.</exception>
+      <exception cref="T:std::bad_alloc">Se produce cuando no se puede asignar el búfer de salida.</exception>
+      <remarks>No es noexcept. Complejidad temporal: O(N). Complejidad espacial: O(N), donde N es la longitud de entrada en bytes.</remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.BaseNEngine.Decode(std.wstring_view,AlStack.Data.Encoding.Native.BaseNType,System.Boolean,std.string_view,AlStack.Data.Encoding.Native.ComputeMode)">
+      <summary>Decodifica una cadena ancha con formato BaseN en un vector de bytes binarios sin procesar.</summary>
+      <param name="input">La cadena BaseN a decodificar. Acepta cadenas anchas, analizando puntos de código ASCII.</param>
+      <param name="baseType">La base matemática y el alfabeto de la entrada.</param>
+      <param name="isUrlSafe">Si es true, analiza utilizando la sustitución de alfabeto segura para URL.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <param name="computeMode">El backend de ejecución de hardware de destino (Scalar, SIMD, GPU).</param>
+      <returns>Un vector de bytes que contiene la carga binaria decodificada.</returns>
+      <exception cref="T:std::invalid_argument">Se produce cuando la entrada contiene caracteres fuera del alfabeto válido para la base especificada, o cuando la entrada está truncada.</exception>
+      <exception cref="T:std::system_error">Se produce cuando un backend SIMD solicitado explícitamente no es compatible con el hardware actual.</exception>
+      <exception cref="T:std::bad_alloc">Se produce cuando no se puede asignar el búfer de salida.</exception>
+      <remarks>No es noexcept. Complejidad temporal: O(N). Complejidad espacial: O(N), donde N es la longitud de entrada en unidades de código.</remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.BaseNEngine.Encode(AlStack.Data.Encoding.Native.span{System.Byte},AlStack.Data.Encoding.Native.EncodeOptions@)">
+      <summary>Codifica un span de bytes binarios sin procesar en una cadena ASCII con formato BaseN utilizando una estructura de opciones.</summary>
+      <param name="data">La secuencia de bytes binarios contigua a codificar. El span se consume sin copia.</param>
+      <param name="opts">La configuración de ejecución completa para esta operación.</param>
+      <returns>Una cadena ASCII estándar que contiene la carga codificada.</returns>
+      <exception cref="T:std::invalid_argument">Se produce cuando se requiere un alfabeto personalizado pero falta o no es válido, o cuando la base solicitada no es compatible.</exception>
+      <exception cref="T:std::system_error">Se produce cuando un backend SIMD solicitado explícitamente no es compatible con el hardware actual.</exception>
+      <exception cref="T:std::bad_alloc">Se produce cuando no se puede asignar el búfer de salida.</exception>
+      <remarks>No es noexcept. Complejidad temporal: O(N). Complejidad espacial: O(N).</remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.BaseNEngine.Decode(std.wstring_view,AlStack.Data.Encoding.Native.DecodeOptions@)">
+      <summary>Decodifica una cadena ancha con formato BaseN en un vector de bytes binarios sin procesar utilizando una estructura de opciones.</summary>
+      <param name="input">La cadena BaseN a decodificar. Acepta cadenas anchas, analizando puntos de código ASCII.</param>
+      <param name="opts">La configuración de ejecución completa para esta operación.</param>
+      <returns>Un vector de bytes que contiene la carga binaria decodificada.</returns>
+      <exception cref="T:std::invalid_argument">Se produce cuando la entrada contiene caracteres fuera del alfabeto válido para la base especificada, o cuando la entrada está truncada.</exception>
+      <exception cref="T:std::system_error">Se produce cuando un backend SIMD solicitado explícitamente no es compatible con el hardware actual.</exception>
+      <exception cref="T:std::bad_alloc">Se produce cuando no se puede asignar el búfer de salida.</exception>
+      <remarks>No es noexcept. Complejidad temporal: O(N). Complejidad espacial: O(N).</remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.BaseNEngine.IsValidBaseN(std.wstring_view,AlStack.Data.Encoding.Native.BaseNType,System.Boolean,std.string_view)">
+      <summary>Valida si la cadena proporcionada consta exclusivamente de caracteres de alfabeto válidos para el formato BaseN especificado sin asignar memoria.</summary>
+      <param name="input">La vista de cadena a validar.</param>
+      <param name="baseType">La base matemática de destino contra la que validar.</param>
+      <param name="isUrlSafe">Si es true, valida contra la variante de alfabeto segura para URL.</param>
+      <param name="customAlphabet">La cadena de alfabeto personalizada (requerida cuando baseType es BaseNType::Custom).</param>
+      <returns>True si la cadena contiene únicamente caracteres válidos; en caso contrario, false.</returns>
+      <exception cref="T:std::invalid_argument">Se produce cuando se requiere un alfabeto personalizado pero falta o no es válido.</exception>
+      <remarks>No es noexcept. Complejidad temporal: O(N). Complejidad espacial: O(1).</remarks>
+    </member>
+
+    <!-- StringConverter -->
+    <member name="T:AlStack.Data.Encoding.Native.StringConverter">
+      <summary>Proporciona utilidades de bajo nivel para la codificación y transcodificación de texto entre cadenas de caracteres anchos (UTF-16) y flujos de bytes binarios discretos en los formatos de codificación de caracteres estándar.</summary>
+      <remarks>
+        <para>Este tipo es una clase de utilidad sin estado y no puede instanciarse.</para>
+        <para>Todas las operaciones son sincrónicas y asignan un búfer de salida dimensionado según la carga convertida.</para>
+      </remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.StringConverter.#ctor">
+      <summary>Constructor predeterminado eliminado. El tipo expone únicamente operaciones estáticas.</summary>
+      <exception cref="T:Platform.AccessDeniedException">Siempre se produce porque el tipo no puede instanciarse.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.StringConverter.StringToBytes(std.wstring_view,AlStack.Data.Encoding.Native.TextEncoding)">
+      <summary>Convierte un segmento inmutable de cadena de caracteres anchos en una secuencia contigua de bytes según la codificación de texto especificada.</summary>
+      <param name="str">La vista de cadena ancha de origen. La vista debe permanecer válida durante la llamada y no debe ser alias del búfer devuelto.</param>
+      <param name="encoding">El formato de codificación de caracteres de destino.</param>
+      <returns>Un vector de bytes que contiene la representación binaria codificada. El vector está vacío cuando str está vacío.</returns>
+      <exception cref="T:std::invalid_argument">Se produce cuando el origen contiene una secuencia de subrogados UTF-16 inválida o no emparejada, o cuando la codificación solicitada no puede representar la entrada.</exception>
+      <exception cref="T:std::bad_alloc">Se produce cuando no se puede asignar el búfer de salida.</exception>
+      <remarks>
+        <para>Precondición: encoding debe ser un valor definido por TextEncoding.</para>
+        <para>Postcondición: los bytes devueltos se decodifican de vuelta al texto original con la misma codificación.</para>
+        <para>No es noexcept. Complejidad temporal: O(N). Complejidad espacial: O(N), donde N es la longitud de origen en unidades de código.</para>
+      </remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.StringConverter.BytesToString(std.vector{System.Byte}@,AlStack.Data.Encoding.Native.TextEncoding)">
+      <summary>Decodifica un búfer de bytes contiguo en una cadena de caracteres anchos (UTF-16) según la codificación de texto especificada.</summary>
+      <param name="bytes">El vector de bytes sin procesar a decodificar. El vector debe permanecer válido durante la llamada.</param>
+      <param name="encoding">El formato de codificación de caracteres que representa el flujo de bytes.</param>
+      <returns>Una cadena de caracteres anchos que contiene el texto decodificado. La cadena está vacía cuando bytes está vacío.</returns>
+      <exception cref="T:std::invalid_argument">Se produce cuando el flujo de bytes contiene secuencias inválidas, unidades de código truncadas o un punto de código no representable.</exception>
+      <exception cref="T:std::bad_alloc">Se produce cuando no se puede asignar la cadena de salida.</exception>
+      <exception cref="T:std::system_error">Se lanza con <c>std::errc::not_supported</c> si este convertidor no admite <paramref name="encoding"/>.</exception>
+      <remarks>
+        <para>Precondición: encoding debe ser un valor definido por TextEncoding.</para>
+        <para>Postcondición: la cadena ancha devuelta es una secuencia UTF-16 válida.</para>
+        <para>No es noexcept. Complejidad temporal: O(N). Complejidad espacial: O(N), donde N es la longitud de entrada en bytes.</para>
+      </remarks>
+    </member>
+
+    <!-- Utf7Converter -->
+    <member name="T:AlStack.Data.Encoding.Native.Utf7Converter">
+      <summary>Proporciona rutinas de conversión de bajo nivel para el Formato de Transformación Unicode de 7 bits modificado (UTF-7, RFC 2152), requerido principalmente por compatibilidad con el transporte de correo heredado (IMAP/SMTP).</summary>
+      <remarks>
+        <para>Este tipo es una clase de utilidad sin estado y no puede instanciarse.</para>
+        <para>UTF-7 no es una codificación de propósito general; está destinado únicamente a la interoperabilidad con protocolos heredados.</para>
+      </remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.Utf7Converter.#ctor">
+      <summary>Constructor predeterminado eliminado. El tipo expone únicamente operaciones estáticas.</summary>
+      <exception cref="T:Platform.AccessDeniedException">Siempre se produce porque el tipo no puede instanciarse.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.Utf7Converter.EncodeUTF7(std.wstring_view)">
+      <summary>Codifica un segmento de cadena de caracteres anchos (UTF-16) en un flujo de bytes UTF-7.</summary>
+      <param name="wideString">La vista de cadena ancha de origen. La vista debe permanecer válida durante la llamada.</param>
+      <returns>Un vector de bytes que contiene la representación binaria codificada en UTF-7. El vector está vacío cuando la entrada está vacía.</returns>
+      <exception cref="T:std::invalid_argument">Se produce cuando el origen contiene una secuencia de subrogados UTF-16 inválida.</exception>
+      <exception cref="T:std::bad_alloc">Se produce cuando no se puede asignar el búfer de salida.</exception>
+      <remarks>
+        <para>Postcondición: los caracteres del conjunto directo se emiten literalmente y los caracteres no directos se emiten como secuencias Base64 modificadas.</para>
+        <para>No es noexcept. Complejidad temporal: O(N). Complejidad espacial: O(N), donde N es la longitud de origen en unidades de código.</para>
+      </remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.Utf7Converter.DecodeUTF7(std.vector{System.Byte}@)">
+      <summary>Decodifica un flujo de bytes UTF-7 en una cadena nativa de caracteres anchos (UTF-16).</summary>
+      <param name="bytes">El vector de bytes sin procesar en formato UTF-7. El vector debe permanecer válido durante la llamada.</param>
+      <returns>Una cadena de caracteres anchos que contiene el texto UTF-16 decodificado. La cadena está vacía cuando la entrada está vacía.</returns>
+      <exception cref="T:std::invalid_argument">Se produce cuando el flujo contiene secuencias Base64 mal formadas, desplazamientos truncados o secuencias de salida UTF-16 inválidas.</exception>
+      <exception cref="T:std::bad_alloc">Se produce cuando no se puede asignar la cadena de salida.</exception>
+      <remarks>
+        <para>Postcondición: la cadena ancha devuelta es una secuencia UTF-16 válida.</para>
+        <para>No es noexcept. Complejidad temporal: O(N). Complejidad espacial: O(N), donde N es la longitud de entrada en bytes.</para>
+      </remarks>
+    </member>
+
+    <!-- UrlSafeConverter -->
+    <member name="T:AlStack.Data.Encoding.Native.UrlSafeConverter">
+      <summary>Proporciona utilidades de transcodificación de cadenas de alto rendimiento entre las variantes de alfabeto Base64 estándar (RFC 4648 sección 4) y Base64 segura para URL y nombres de archivo (RFC 4648 sección 5).</summary>
+      <remarks>
+        <para>Este tipo es una clase de utilidad sin estado y no puede instanciarse.</para>
+        <para>Las conversiones operan sobre texto ya codificado y no validan la carga Base64 subyacente.</para>
+      </remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.UrlSafeConverter.#ctor">
+      <summary>Constructor predeterminado eliminado. El tipo expone únicamente operaciones estáticas.</summary>
+      <exception cref="T:Platform.AccessDeniedException">Siempre se produce porque el tipo no puede instanciarse.</exception>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.UrlSafeConverter.ToUrlSafeBase64(std.wstring_view)">
+      <summary>Traduce una cadena ancha codificada en Base64 estándar a la variante de alfabeto segura para URL y nombres de archivo (RFC 4648 sección 5). Sustituye '+' por '-', '/' por '_' y elimina todos los caracteres de relleno '=' finales.</summary>
+      <param name="base64">La cadena Base64 estándar RFC 4648 sección 4 a transformar. La vista debe permanecer válida durante la llamada.</param>
+      <returns>Una cadena ancha que cumple con las especificaciones URL-safe de RFC 4648 sección 5. El resultado está vacío cuando la entrada está vacía.</returns>
+      <exception cref="T:std::bad_alloc">Se produce cuando no se puede asignar la cadena de salida.</exception>
+      <remarks>
+        <para>Precondición: se asume que la entrada es texto Base64 canónico; los caracteres inválidos se conservan sin cambios.</para>
+        <para>Postcondición: FromUrlSafeBase64 restaura la carga original excepto el relleno eliminado, que se reconstruye de forma determinista.</para>
+        <para>No es noexcept. Complejidad temporal: O(N). Complejidad espacial: O(N).</para>
+      </remarks>
+    </member>
+    <member name="M:AlStack.Data.Encoding.Native.UrlSafeConverter.FromUrlSafeBase64(std.wstring_view)">
+      <summary>Restaura una cadena ancha codificada en Base64 segura para URL y nombres de archivo al alfabeto Base64 estándar (RFC 4648 sección 4). Sustituye '-' por '+', '_' por '/' y reconstruye los caracteres de relleno '=' apropiados para la decodificación nativa.</summary>
+      <param name="urlSafeBase64">La cadena Base64 URL-safe RFC 4648 sección 5 a restaurar. La vista debe permanecer válida durante la llamada.</param>
+      <returns>Una cadena Base64 estándar preparada para los decodificadores nativos. El resultado está vacío cuando la entrada está vacía.</returns>
+      <exception cref="T:std::bad_alloc">Se produce cuando no se puede asignar la cadena de salida.</exception>
+      <remarks>
+        <para>Precondición: se asume que la entrada es texto Base64 URL-safe; los caracteres inválidos se conservan sin cambios.</para>
+        <para>Postcondición: la cadena devuelta contiene el relleno requerido por RFC 4648 sección 4.</para>
+        <para>No es noexcept. Complejidad temporal: O(N). Complejidad espacial: O(N).</para>
+      </remarks>
+    </member>
+  </members>
+</doc>

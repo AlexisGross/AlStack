@@ -1,0 +1,318 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Assets">
+      <UniqueIdentifier>4bea2373-764f-4baf-a636-e2bc484b019b</UniqueIdentifier>
+      <Extensions>bmp;fbx;gif;jpg;jpeg;tga;tiff;tif;png</Extensions>
+    </Filter>
+    <Filter Include="Strings">
+      <UniqueIdentifier>{2c937916-90fc-41eb-99c9-7011909c43b1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Strings\es-AR">
+      <UniqueIdentifier>{c72a8eee-0b99-47cc-8dfd-002562c72d37}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Strings\en-US">
+      <UniqueIdentifier>{e83b5b19-b2a3-4ed4-ac53-0916f0bd4602}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs">
+      <UniqueIdentifier>{4a69f16f-7751-4e17-a749-d896f92e2ec2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs\en-US">
+      <UniqueIdentifier>{95c55b26-4437-4832-9804-07a58f17541d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs\es-AR">
+      <UniqueIdentifier>{f44a0f62-b1b6-46d3-b6b3-4417153b6035}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TextProcessing">
+      <UniqueIdentifier>{e4d81a67-3f52-4c9b-8a14-6c25f0b93d71}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine">
+      <UniqueIdentifier>{ba4740aa-26bf-4b38-9128-cdd68285acce}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Integration">
+      <UniqueIdentifier>{54ced9f5-d0e1-411f-9d94-4a9ac38e8e28}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Views">
+      <UniqueIdentifier>{e5ffe30c-05af-4653-87dc-19480b2e06e0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Benchmark">
+      <UniqueIdentifier>{3121dedb-382b-409e-92a4-0f6d6125b740}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="UnitTestApp.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="pch.cpp" />
+    <ClCompile Include="Benchmark\AlStackTextBoxAdapter.cpp">
+      <Filter>Benchmark</Filter>
+    </ClCompile>
+    <ClCompile Include="Benchmark\AssignStep.cpp">
+      <Filter>Benchmark</Filter>
+    </ClCompile>
+    <ClCompile Include="Benchmark\BenchmarkDocument.cpp">
+      <Filter>Benchmark</Filter>
+    </ClCompile>
+    <ClCompile Include="Benchmark\BenchmarkMetricCatalog.cpp">
+      <Filter>Benchmark</Filter>
+    </ClCompile>
+    <ClCompile Include="Benchmark\BenchmarkReport.cpp">
+      <Filter>Benchmark</Filter>
+    </ClCompile>
+    <ClCompile Include="Benchmark\BenchmarkRunner.cpp">
+      <Filter>Benchmark</Filter>
+    </ClCompile>
+    <ClCompile Include="Benchmark\BenchmarkStore.cpp">
+      <Filter>Benchmark</Filter>
+    </ClCompile>
+    <ClCompile Include="Benchmark\ClearStep.cpp">
+      <Filter>Benchmark</Filter>
+    </ClCompile>
+    <ClCompile Include="Benchmark\EditStep.cpp">
+      <Filter>Benchmark</Filter>
+    </ClCompile>
+    <ClCompile Include="Benchmark\NativeTextBoxAdapter.cpp">
+      <Filter>Benchmark</Filter>
+    </ClCompile>
+    <ClCompile Include="Benchmark\ProcessMemory.cpp">
+      <Filter>Benchmark</Filter>
+    </ClCompile>
+    <ClCompile Include="Benchmark\SampleStatistics.cpp">
+      <Filter>Benchmark</Filter>
+    </ClCompile>
+    <ClCompile Include="Benchmark\ScrollStep.cpp">
+      <Filter>Benchmark</Filter>
+    </ClCompile>
+    <ClCompile Include="Benchmark\SelectionStep.cpp">
+      <Filter>Benchmark</Filter>
+    </ClCompile>
+    <ClCompile Include="Benchmark\SettleStep.cpp">
+      <Filter>Benchmark</Filter>
+    </ClCompile>
+    <ClCompile Include="Views\DisplayProbe.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="Views\UiMonitor.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="TextProcessing\TextProcessingTests.cpp">
+      <Filter>TextProcessing</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Engine_TextModel_CorruptionTests.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Engine_TextModel_StateTests.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Engine_Unicode_StrictComplianceTests.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Engine_WordBoundary_Tests.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\TestEngine.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Engine_Hardening_BoundaryIntersections.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Engine_Hardening_CrashProofTests.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Engine_Hardening_WatchdogTests.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Engine_Internationalization_Tests.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Engine_LineOffsetIndexer_Tests.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Engine_Performance_BigOTests.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Engine_Performance_StressTests.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Engine_Stochastic_FuzzTests.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Engine_TextAnalysis_UnicodeTests.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Engine_TextModel_BoundaryTests.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Engine_TextModel_CacheDriftTests.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Integration\Engine_Interface_IntegrationTests.cpp">
+      <Filter>Integration</Filter>
+    </ClCompile>
+    <ClCompile Include="Integration\Engine_TextRenderer_IntegrationTests.cpp">
+      <Filter>Integration</Filter>
+    </ClCompile>
+    <ClCompile Include="Integration\Engine_TSF_IntegrationTests.cpp">
+      <Filter>Integration</Filter>
+    </ClCompile>
+    <ClCompile Include="Integration\Engine_DependencyProperties_Tests.cpp">
+      <Filter>Integration</Filter>
+    </ClCompile>
+    <ClCompile Include="Integration\Engine_Extremes_IntegrationTests.cpp">
+      <Filter>Integration</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="Benchmark\AlStackTextBoxAdapter.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\AssignStep.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\BenchmarkCaseContext.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\BenchmarkCaseResult.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\BenchmarkControl.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\BenchmarkDocument.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\BenchmarkMetric.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\BenchmarkMetricCatalog.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\BenchmarkMetricInfo.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\BenchmarkReport.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\BenchmarkReportRow.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\BenchmarkRunner.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\BenchmarkSession.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\BenchmarkSettings.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\BenchmarkStore.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\BenchmarkUnit.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\ClearStep.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\EditStep.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\IBenchmarkStep.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\ITextBoxAdapter.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\MemorySample.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\NativeTextBoxAdapter.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\ProcessMemory.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\SampleStatistics.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\ScrollStep.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\SelectionStep.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\SettleStep.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Benchmark\Stopwatch.h">
+      <Filter>Benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="Views\DisplayDetails.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="Views\DisplayProbe.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="Views\UiMonitor.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\TestEngine.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Xml Include="UnitTestApp.rd.xml" />
+    <Xml Include="Docs\en-US\AlStack.UnitTests.xml">
+      <Filter>Docs\en-US</Filter>
+    </Xml>
+    <Xml Include="Docs\es-AR\AlStack.UnitTests.xml">
+      <Filter>Docs\es-AR</Filter>
+    </Xml>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Assets\LockScreenLogo.scale-200.png">
+      <Filter>Assets</Filter>
+    </Image>
+    <Image Include="Assets\SplashScreen.scale-200.png">
+      <Filter>Assets</Filter>
+    </Image>
+    <Image Include="Assets\Square44x44Logo.scale-200.png">
+      <Filter>Assets</Filter>
+    </Image>
+    <Image Include="Assets\Square44x44Logo.targetsize-24_altform-unplated.png">
+      <Filter>Assets</Filter>
+    </Image>
+    <Image Include="Assets\Square150x150Logo.scale-200.png">
+      <Filter>Assets</Filter>
+    </Image>
+    <Image Include="Assets\StoreLogo.png">
+      <Filter>Assets</Filter>
+    </Image>
+    <Image Include="Assets\Wide310x150Logo.scale-200.png">
+      <Filter>Assets</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <AppxManifest Include="Package.appxmanifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <PRIResource Include="Strings\en-US\Resources.resw">
+      <Filter>Strings\en-US</Filter>
+    </PRIResource>
+    <PRIResource Include="Strings\es-AR\Resources.resw">
+      <Filter>Strings\es-AR</Filter>
+    </PRIResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Views\BenchmarkResultsDialog.xaml">
+      <Filter>Views</Filter>
+    </Page>
+    <Page Include="Views\MainPage.xaml">
+      <Filter>Views</Filter>
+    </Page>
+  </ItemGroup>
+</Project>

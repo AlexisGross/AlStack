@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="pch.cpp" />
+    <ClCompile Include="Encoding\StringConverter.cpp">
+      <Filter>Encoding</Filter>
+    </ClCompile>
+    <ClCompile Include="Encoding\Utf7Converter.cpp">
+      <Filter>Encoding</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\BaseNEngine.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="TextProcessing\UrlSafeConverter.cpp">
+      <Filter>TextProcessing</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="targetver.h" />
+    <ClInclude Include="Encoding\BaseNType.h">
+      <Filter>Encoding</Filter>
+    </ClInclude>
+    <ClInclude Include="Encoding\ComputeMode.h">
+      <Filter>Encoding</Filter>
+    </ClInclude>
+    <ClInclude Include="Encoding\StringConverter.h">
+      <Filter>Encoding</Filter>
+    </ClInclude>
+    <ClInclude Include="Encoding\TextEncoding.h">
+      <Filter>Encoding</Filter>
+    </ClInclude>
+    <ClInclude Include="Encoding\Utf7Converter.h">
+      <Filter>Encoding</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\BaseNEngine.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="TextProcessing\UrlSafeConverter.h">
+      <Filter>TextProcessing</Filter>
+    </ClInclude>
+    <ClInclude Include="Encoding\ConstSpan.h">
+      <Filter>Encoding</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Encoding">
+      <UniqueIdentifier>{c6200bf0-b039-4161-b03d-057f8fbb42fc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine">
+      <UniqueIdentifier>{4939dc40-5b54-45ae-8165-d000636fea77}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TextProcessing">
+      <UniqueIdentifier>{71b58fa5-6f19-4a61-9e32-4323641617de}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs">
+      <UniqueIdentifier>{b91a50db-c1b6-41af-8392-e15e5e850f7c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs\es-AR">
+      <UniqueIdentifier>{917e337f-75e3-49c1-b68e-5869847bb3af}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs\en-US">
+      <UniqueIdentifier>{f0d77a7e-c7df-48be-9f16-005e469a66a3}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Xml Include="Docs\en-US\AlStack.Data.Encoding.Native.xml">
+      <Filter>Docs\en-US</Filter>
+    </Xml>
+    <Xml Include="Docs\es-AR\AlStack.Data.Encoding.Native.xml">
+      <Filter>Docs\es-AR</Filter>
+    </Xml>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md" />
+  </ItemGroup>
+</Project>
