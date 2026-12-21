@@ -112,7 +112,8 @@
     <UseDebugLibraries>false</UseDebugLibraries>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <LinkIncremental>false</LinkIncremental>
-    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
+    <!-- .NET Native only for Release: in UnitTestRelease the VSTest host serializes its results with reflection that .NET Native does not allow. -->
+    <UseDotNetNativeToolchain Condition="'$(Configuration)'=='Release'">true</UseDotNetNativeToolchain>
   </PropertyGroup>
 
   <!-- Core C++ Properties, Extension Settings, Shared Items & Property Sheets -->
